@@ -24,7 +24,9 @@ const plateDevelopmentPages = new Set([
 function excludesAds(filePath, html) {
   const relativePath = path.relative(root, filePath);
   const directory = relativePath.split(path.sep)[0];
-  return supportPages.has(relativePath) || (
+  const isProvisionalReference = directory === 'engineering-reference-data' &&
+    html.includes('Numerical values are intentionally withheld until source verification is complete.');
+  return supportPages.has(relativePath) || isProvisionalReference || (
     contentDirectories.has(directory) &&
     /<main\b[^>]*class="(?:portal-main|knowledge-portal)"/i.test(html)
   );
