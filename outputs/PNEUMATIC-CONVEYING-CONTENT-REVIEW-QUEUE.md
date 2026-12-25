@@ -2,7 +2,7 @@
 
 Updated 25 December 2026.
 
-The initial scan found 61 HTML pages containing recurring template language. Four guides have now been revised. This queue covers the 57 remaining pages.
+The initial scan found 61 HTML pages containing recurring template language. Seven guides have now been revised. This queue covers the 54 remaining pages.
 
 Phrase hits count occurrences of three recurring patterns in the HTML: “is a foundational … topic within,” “Use an applicable source definition and a declared service basis,” and “This topic must be assessed in the context of its stated system boundary.” They can appear in metadata or visible content. Use them to locate generic text and review the useful technical sections as well.
 
@@ -14,16 +14,16 @@ Search Console data supplied for this work covers the pneumatic-conveying querie
 - [Bulk Solids Flow Properties](../engineering/material-handling-and-bulk-solids/bulk-material-properties/flow-behaviour/bulk-solids-flow-properties-angle-of-repose-cohesion-and-moisture/index.html). Added test selection, hopper diagnosis and a worked comparison of repose angle and consolidated strength.
 - [Gates and Airlocks](../engineering/material-handling-and-bulk-solids/feeding-and-discharge/flow-control/gates-airlocks-double-flap-valves-and-rotary-air-valves/index.html). Added device selection, pressure leakage diagnosis and a worked rotary valve gas balance.
 - [Compressed Air Systems](../engineering/process-engineering-and-industrial-utilities/industrial-utilities/compressed-air/compressed-air-system-generation-distribution-and-uses/index.html). Added a pressure diagnosis table, flow basis conversion and a receiver example.
+- [Hopper Design](../engineering/material-handling-and-bulk-solids/storage-systems/hoppers/hopper-design-valley-angle-and-material-flow/index.html). Added a worked calculator example for face angles, valley angle and height, with separate material flow checks.
+- [Silo and Bunker Design](../engineering/material-handling-and-bulk-solids/storage-systems/silos-and-bunkers/silo-and-bunker-design-fundamentals/index.html). Added a circular silo calculator example that separates geometric volume, effective volume, working inventory and stored mass.
+- [Segregation, Bridging and Ratholing](../engineering/material-handling-and-bulk-solids/bulk-material-properties/storage-behaviour/segregation-bridging-and-ratholing-in-bulk-solids/index.html). Added a troubleshooting table and a worked diagnosis using weight, feed and conveying trends.
 
 ## Priority 1 · Review next
 
-These seven pages continue the first review batch. Start with Hopper Design, then Silo and Bunker Design and Segregation, Bridging and Ratholing.
+These four pages complete the first review batch. Start with Mechanical Conveying Basics and the feeder guide, then review Bag Filters and Cyclone Separators.
 
 | Original order | Page | Phrase hits | What to review first |
 | --- | --- | ---: | --- |
-| 4 | [Hopper Design, Valley Angle and Material Flow](../engineering/material-handling-and-bulk-solids/storage-systems/hoppers/hopper-design-valley-angle-and-material-flow/index.html) | 9 | Connect hopper discharge reliability to the conveying feed and add a worked example using the hopper tool. |
-| 5 | [Silo and Bunker Design Fundamentals](../engineering/material-handling-and-bulk-solids/storage-systems/silos-and-bunkers/silo-and-bunker-design-fundamentals/index.html) | 9 | Link the sizing calculator and distinguish working capacity from geometric volume. |
-| 6 | [Segregation, Bridging and Ratholing in Bulk Solids](../engineering/material-handling-and-bulk-solids/bulk-material-properties/storage-behaviour/segregation-bridging-and-ratholing-in-bulk-solids/index.html) | 9 | Show how to distinguish a lack of feed from a conveying line problem. |
 | 7 | [Belt, Screw, Chain and Bucket Elevator Conveying Basics](../engineering/material-handling-and-bulk-solids/conveying-principles/mechanical-conveying/belt-screw-chain-and-bucket-elevator-conveying-basics/index.html) | 9 | Show when a mechanical conveyor suits the same route and material. |
 | 8 | [Belt, Screw, Apron and Vibratory Feeders](../engineering/material-handling-and-bulk-solids/feeding-and-discharge/feeders/belt-screw-apron-and-vibratory-feeders/index.html) | 9 | Compare how each feeder meters solids and where a separate pressure interface is needed. |
 | 9 | [Bag Filter: Working Principle and Components](../engineering/air-pollution-control-and-environmental-engineering/particulate-collection/bag-filters/bag-filter-working-principle-and-components/index.html) | 9 | Cover receiver vent filtration and differential pressure. Compare scope with the existing bag filter guide. |

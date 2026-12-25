@@ -8,10 +8,31 @@ const adsenseLoader = '<script async src="https://pagead2.googlesyndication.com/
 let updated = 0;
 let alreadyPresent = 0;
 let skippedPrototypes = 0;
+let adsExcluded = 0;
+
+const contentDirectories = new Set([
+  'engineering', 'engineering-reference-data', 'industrial-equipment', 'industrial-processes',
+]);
+const supportPages = new Set([
+  'contact.html', 'disclaimer.html', 'privacy.html', 'search.html', 'terms.html',
+  ...Array.from(contentDirectories, (directory) => directory + '.html'),
+]);
+const plateDevelopmentPages = new Set([
+  'rectangle-to-rectangle-transition.html', 'rectangle-to-round-transition.html', 'round-to-round-reducer.html',
+]);
+
+function excludesAds(filePath, html) {
+  const relativePath = path.relative(root, filePath);
+  const directory = relativePath.split(path.sep)[0];
+  return supportPages.has(relativePath) || (
+    contentDirectories.has(directory) &&
+    /<main\b[^>]*class="(?:portal-main|knowledge-portal)"/i.test(html)
+  );
+}
 
 function walk(directory) {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
-    if (entry.name === '.git' || entry.name === 'node_modules') continue;
+    if (['.git', 'node_modules', 'outputs', 'tmp'].includes(entry.name)) continue;
 
     const filePath = path.join(directory, entry.name);
     if (entry.isDirectory()) {
@@ -23,10 +44,21 @@ function walk(directory) {
       continue;
     }
     if (!entry.isFile() || !filePath.endsWith('.html')) continue;
+    if (plateDevelopmentPages.has(path.relative(root, filePath))) continue;
 
     let html = fs.readFileSync(filePath, 'utf8');
     const hasCmp = html.includes('fundingchoicesmessages.google.com/i/pub-1658062441623612?ers=1');
     const hasAdsense = html.includes('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1658062441623612');
+    if (excludesAds(filePath, html)) {
+      adsExcluded += 1;
+      const withoutAds = html.replace(/\r?\n[ \t]*(?=<script async src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js)/, '')
+        .replace(adsenseLoader, '');
+      if (withoutAds !== html) {
+        fs.writeFileSync(filePath, withoutAds);
+        updated += 1;
+      }
+      continue;
+    }
     if (hasCmp && hasAdsense) {
       alreadyPresent += 1;
       continue;
@@ -46,4 +78,4 @@ function walk(directory) {
 }
 
 walk(root);
-console.log(JSON.stringify({ updated, alreadyPresent, skippedPrototypes }));
+console.log(JSON.stringify({ updated, alreadyPresent, skippedPrototypes, adsExcluded }));
