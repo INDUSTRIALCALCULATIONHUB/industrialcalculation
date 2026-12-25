@@ -91,6 +91,27 @@
     return { panels: placed, lower, upper, boundary: [...lower, ...upper.slice().reverse()] };
   }
 
+  function chooseBySide(points, a, b, wantedSide) {
+    if (!points.length) throw new Error("The selected dimensions cannot be unfolded.");
+    const matching = points.find(p => side(a, b, p) * wantedSide > EPS);
+    return matching || points.reduce((best, p) => Math.abs(side(a, b, p)) > Math.abs(side(a, b, best)) ? p : best, points[0]);
+  }
+
+  function unfoldRoundPanels(panels) {
+    const placedBottom = [point2(0, 0)];
+    const firstGenerator = distance3(panels[0].bottom3d[0], panels[0].upper3d[0]);
+    const placedUpper = [point2(firstGenerator, 0)];
+    const placed = [];
+    panels.forEach((panel, index) => {
+      const bi = placedBottom[index], ti = placedUpper[index];
+      const bNext = chooseBySide(circleIntersections(bi, distance3(panel.bottom3d[0], panel.bottom3d[1]), ti, distance3(panel.upper3d[0], panel.bottom3d[1])), bi, ti, 1);
+      const previousSide = side(bNext, ti, bi);
+      const tNext = chooseBySide(circleIntersections(bNext, distance3(panel.bottom3d[1], panel.upper3d[1]), ti, distance3(panel.upper3d[0], panel.upper3d[1])), bNext, ti, -Math.sign(previousSide || 1));
+      placedBottom.push(bNext); placedUpper.push(tNext);
+      placed.push({ ...panel, placedBottom: [bi, bNext], placedUpper: [ti, tNext] });
+    });
+    return { panels: placed, lower: placedBottom, upper: placedUpper, boundary: [...placedBottom, ...placedUpper.slice().reverse()] };
+  }
   function validate(input) {
     const required = ["width", "depth", "diameter", "height", "divisions"];
     required.forEach(key => {
@@ -190,12 +211,12 @@
     const panels=Array.from({length:input.segments},(_,i)=>{
       const a0=-Math.PI/2+2*Math.PI*i/input.segments,a1=-Math.PI/2+2*Math.PI*(i+1)/input.segments;
       const bottom3d=[point3(rb*Math.cos(a0),rb*Math.sin(a0),0),point3(rb*Math.cos(a1),rb*Math.sin(a1),0)];
-      const am=(a0+a1)/2;const upper3d=[point3(input.offsetX+rt*Math.cos(a0),input.offsetY+rt*Math.sin(a0),input.height),point3(input.offsetX+rt*Math.cos(am),input.offsetY+rt*Math.sin(am),input.height),point3(input.offsetX+rt*Math.cos(a1),input.offsetY+rt*Math.sin(a1),input.height)];
-      const flat=flattenPanel(bottom3d,upper3d,1);
-      return{name:`Segment ${i+1}`,bottom3d,upper3d,flat,boundary:[flat.bottom[0],...flat.upper,flat.bottom[1]],generators:upper3d.map((p,k)=>({point:i+(k/2),from:k===0?"A":k===2?"B":"MID",length:distance3(bottom3d[k<1?0:1],p)}))};
+      const upper3d=[point3(input.offsetX+rt*Math.cos(a0),input.offsetY+rt*Math.sin(a0),input.height),point3(input.offsetX+rt*Math.cos(a1),input.offsetY+rt*Math.sin(a1),input.height)];
+      const flat=flattenPanel(bottom3d,upper3d,0);
+      return{name:`Segment ${i+1}`,bottom3d,upper3d,flat,boundary:[flat.bottom[0],...flat.upper,flat.bottom[1]],generators:[{point:i,from:"A",length:distance3(bottom3d[0],upper3d[0])},{point:i+1,from:"B",length:distance3(bottom3d[1],upper3d[1])}]};
     });
     const lengths=panels.flatMap(p=>p.generators.map(g=>g.length));
-    return{input,insideInput,panels,complete:stitchPanels(panels),summary:{minimumGenerator:Math.min(...lengths),maximumGenerator:Math.max(...lengths),bottomChord:2*rb*Math.sin(Math.PI/input.segments),topChord:2*rt*Math.sin(Math.PI/input.segments)}};
+    return{input,insideInput,panels,complete:unfoldRoundPanels(panels),summary:{minimumGenerator:Math.min(...lengths),maximumGenerator:Math.max(...lengths),bottomChord:2*rb*Math.sin(Math.PI/input.segments),topChord:2*rt*Math.sin(Math.PI/input.segments)}};
   }
 
   function bounds(points) {
