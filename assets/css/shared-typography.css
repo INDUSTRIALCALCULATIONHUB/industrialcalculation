@@ -1,0 +1,38 @@
+@font-face {
+  font-family: "ICH Inter";
+  src: url("../fonts/inter.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --ich-font: "ICH Inter", Arial, sans-serif;
+  --ich-text: 1rem;
+  --ich-small: .875rem;
+  --ich-label: .9375rem;
+  --ich-title: 1.75rem;
+  --ich-section: 1.375rem;
+  --ich-subheading: 1.125rem;
+}
+
+@media screen {
+  body { font-family: var(--ich-font) !important; font-size: var(--ich-text) !important; }
+  h1, h2, h3, h4, h5, h6, p, li, dt, dd, label, input, select, textarea, button,
+  table, .brand__name, .formula-card__equation, .calculator-method__equation,
+  .app-bar strong, .app-card, .app-categories, .app-settings, .app-nav, .section-heading {
+    font-family: var(--ich-font) !important;
+  }
+  h1 { font-size: var(--ich-title) !important; }
+  h2 { font-size: var(--ich-section) !important; }
+  h3, h4, h5, h6, .formula-card__equation, .calculator-method__equation {
+    font-size: var(--ich-subheading) !important;
+  }
+  p, li, dt, dd, input, select, textarea, table { font-size: var(--ich-text) !important; }
+  label, button, .brand__name, .brand__name strong, .app-bar strong {
+    font-size: var(--ich-label) !important;
+  }
+  small, .tool-page-meta, .tool-page-breadcrumb, .converter-results__precision, .converter-results__note,
+  .app-nav a, .app-empty, .app-card small, .app-settings small, .section-heading a {
+    font-size: var(--ich-small) !important;
+  }
+}

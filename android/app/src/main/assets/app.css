@@ -1,26 +1,26 @@
 :root {
-  --app-bg: #edf4fc;
+  --app-bg: #eff6f2;
   --app-panel: #ffffff;
-  --app-soft: #e5f0fc;
-  --app-text: #102740;
-  --app-muted: #47617e;
-  --app-line: #cbdcf0;
-  --app-primary: #005ebd;
-  --app-result: #e3f7ed;
-  --app-result-text: #146240;
-  --app-shadow: rgba(20, 61, 101, .12);
+  --app-soft: #e4f6ec;
+  --app-text: #14332c;
+  --app-muted: #4c645b;
+  --app-line: #d4e6dc;
+  --app-primary: #08785d;
+  --app-result: #d7f2e3;
+  --app-result-text: #086149;
+  --app-shadow: rgba(20, 51, 44, .12);
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --app-bg: #081727;
-  --app-panel: #10253c;
-  --app-soft: #142e48;
-  --app-text: #f1f7ff;
-  --app-muted: #b0c7e2;
-  --app-line: #294766;
-  --app-primary: #73c1ff;
-  --app-result: #10392f;
-  --app-result-text: #92ebbe;
+  --app-bg: #0c201a;
+  --app-panel: #132f26;
+  --app-soft: #1c3c31;
+  --app-text: #f0faf4;
+  --app-muted: #b5d2c3;
+  --app-line: #315747;
+  --app-primary: #9be3bf;
+  --app-result: #1b4434;
+  --app-result-text: #a8efc8;
   --app-shadow: rgba(0, 0, 0, .25);
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -45,6 +45,7 @@ body.app-home, body.app-tool {
   border-bottom: 1px solid var(--app-line);
 }
 .app-bar strong { flex: 1; font-size: 1.03rem; line-height: 1.15; }
+.app-brand-mark { width: 34px; height: 34px; flex: 0 0 34px; margin-right: 10px; }
 .app-icon {
   display: inline-flex;
   flex: 0 0 44px;
@@ -56,7 +57,7 @@ body.app-home, body.app-tool {
   background: transparent;
   color: var(--app-primary);
   border: 0;
-  font: 24px/1 system-ui, sans-serif;
+  font: 24px/1 system-ui, sans-serif; font-size: 24px !important;
 }
 .app-bar .app-icon { color: var(--app-primary); }
 .app-icon[aria-pressed="true"] { color: var(--app-primary); }
@@ -68,11 +69,11 @@ body.app-home, body.app-tool {
   min-height: 178px;
   margin: 0 -14px 18px;
   padding: 14px;
-  background: linear-gradient(180deg, rgba(9, 62, 113, .14), rgba(8, 50, 94, .62)),
-      #285987 url("assets/illustrations/hero-industrial-blueprint-v2.png") center 55% / cover no-repeat;
+  background: linear-gradient(180deg, rgba(8, 97, 73, .14), rgba(20, 51, 44, .62)),
+      #164a3b url("assets/illustrations/hero-industrial-blueprint-v2.png") center 55% / cover no-repeat;
 }
 [data-theme="dark"] .app-hero {
-  background-image: linear-gradient(180deg, rgba(3, 14, 35, .55), rgba(3, 14, 35, .92)),
+  background-image: linear-gradient(180deg, rgba(9, 28, 21, .55), rgba(9, 28, 21, .92)),
       url("assets/illustrations/hero-industrial-blueprint-v2.png");
 }
 .app-search {
@@ -146,7 +147,7 @@ body.app-home, body.app-tool {
   border-top: 1px solid var(--app-line);
   box-shadow: 0 -3px 12px var(--app-shadow);
 }
-.app-nav a { flex: 1; text-align: center; padding: 4px 1px 6px; font-size: .71rem; font-weight: 650; }
+.app-nav a { flex: 1 1 0; min-width: 0; text-align: center; padding: 4px 1px 6px; font-size: .71rem; font-weight: 650; overflow-wrap: break-word; }
 .app-nav a span { display: block; font-size: 23px; line-height: 1.25; }
 .app-nav a[aria-current="page"] { color: var(--app-primary); background: var(--app-soft); }
 .app-home :focus-visible, .app-tool :focus-visible { outline: 2px solid var(--app-primary); outline-offset: 2px; }

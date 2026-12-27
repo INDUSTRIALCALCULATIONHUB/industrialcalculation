@@ -11,6 +11,7 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
 import android.widget.Toast;
 
 import java.io.ByteArrayInputStream;
@@ -27,18 +28,29 @@ public final class ToolsActivity extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        FrameLayout content = new FrameLayout(this);
+        content.setBackgroundColor(getColor(R.color.cloud));
+        int systemUi = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+        if (Build.VERSION.SDK_INT >= 26) {
+            systemUi |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+        } else {
+            getWindow().setNavigationBarColor(getColor(R.color.ink));
+        }
+        getWindow().getDecorView().setSystemUiVisibility(systemUi);
+        if (Build.VERSION.SDK_INT >= 30) {
+            getWindow().setDecorFitsSystemWindows(false);
+            content.setOnApplyWindowInsetsListener((view, insets) -> {
+                android.graphics.Insets safeArea = insets.getInsetsIgnoringVisibility(
+                        android.view.WindowInsets.Type.systemBars()
+                                | android.view.WindowInsets.Type.displayCutout());
+                int keyboard = insets.getInsets(android.view.WindowInsets.Type.ime()).bottom;
+                view.setPadding(safeArea.left, safeArea.top, safeArea.right,
+                        Math.max(safeArea.bottom, keyboard));
+                return android.view.WindowInsets.CONSUMED;
+            });
+        }
         web = new WebView(this);
         web.setBackgroundColor(getColor(R.color.cloud));
-        web.setOnApplyWindowInsetsListener((view, insets) -> {
-            if (Build.VERSION.SDK_INT >= 30) {
-                android.graphics.Insets safeArea = insets.getInsets(
-                        android.view.WindowInsets.Type.systemBars()
-                                | android.view.WindowInsets.Type.displayCutout()
-                                | android.view.WindowInsets.Type.ime());
-                view.setPadding(safeArea.left, safeArea.top, safeArea.right, safeArea.bottom);
-            }
-            return insets;
-        });
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setDomStorageEnabled(true);
         web.getSettings().setAllowFileAccess(false);
@@ -76,7 +88,10 @@ public final class ToolsActivity extends Activity {
                 return true;
             }
         });
-        setContentView(web);
+        content.addView(web, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        setContentView(content);
+        content.requestApplyInsets();
         if (state == null || web.restoreState(state) == null) {
             web.loadUrl(HOME_PAGE);
         }
@@ -106,10 +121,12 @@ public final class ToolsActivity extends Activity {
             case "js" -> "application/javascript";
             case "svg" -> "image/svg+xml";
             case "png" -> "image/png";
+            case "ttf" -> "font/ttf";
             default -> "application/octet-stream";
         };
         try {
-            return new WebResourceResponse(mime, mime.equals("image/png") ? null : "UTF-8",
+            boolean binary = mime.equals("image/png") || mime.equals("font/ttf");
+            return new WebResourceResponse(mime, binary ? null : "UTF-8",
                     getAssets().open(path.substring(1)));
         } catch (IOException exception) {
             return emptyResponse(404, "Not Found");

@@ -83,7 +83,7 @@
         <aside class="converter-sidebar calculator-sidebar" aria-label="Air density calculator guidance">
           <section class="calculator-sidebar__section">
             <h3>Calculation basis</h3>
-            <p>The calculator estimates atmospheric pressure from altitude, then applies the dry-air relation <em>ρ = P / RT</em>.</p>
+            <p>The calculator estimates atmospheric pressure from altitude, then applies the dry-air relation <em>&rho; = P / (RT)</em>.</p>
           </section>
           <section class="calculator-sidebar__section">
             <h3>Accepted input range</h3>
@@ -114,9 +114,9 @@
         <h3>Formula and calculation method</h3>
         <p>The implemented calculation first estimates atmospheric pressure at altitude and then applies the ideal-gas relation for dry air:</p>
         <div class="formula-grid">
-          <article class="formula-card"><h3>Density relation</h3><p class="formula-card__equation">ρ = P / RT</p><p>ρ = air density; P = absolute pressure; R = specific gas constant for dry air; T = absolute temperature.</p></article>
+          <article class="formula-card"><h3>Density relation</h3><p class="formula-card__equation">&rho; = P / (RT)</p><p>&rho; = air density; P = absolute pressure; R = specific gas constant for dry air; T = absolute temperature.</p></article>
           <article class="formula-card"><h3>Temperature basis</h3><p class="formula-card__equation">T = t + 273.15</p><p>T is in kelvin and t is the entered Celsius temperature. Absolute temperature is required in the gas-law relation.</p></article>
-          <article class="formula-card"><h3>Altitude basis</h3><p class="formula-card__equation">P = P₀(Tₐ / T₀)ⁿ</p><p>The calculator uses its existing International Standard Atmosphere pressure relation within the stated altitude range.</p></article>
+          <article class="formula-card"><h3>Altitude basis</h3><p class="formula-card__equation">P = P<sub>0</sub>(T<sub>a</sub> / T<sub>0</sub>)<sup>n</sup></p><p>The calculator uses its existing International Standard Atmosphere pressure relation within the stated altitude range.</p></article>
         </div>
 
         <h3>Assumptions and limitations</h3>

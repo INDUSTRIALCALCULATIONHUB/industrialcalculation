@@ -1,3 +1,5 @@
+@import url("assets/css/shared-typography.css");
+
 :root {
     /* Shared website palette. Technical drawing colours are defined separately. */
     --ink: #164a3b;

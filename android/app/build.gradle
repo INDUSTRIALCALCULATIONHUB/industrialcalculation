@@ -7,10 +7,12 @@ def toolPages = ['air-density.html', 'area-conversion.html', 'length-conversion.
                  'pressure-conversion.html', 'temperature-conversion.html',
                  'volume-conversion.html', 'weight-conversion.html']
 def websiteAssets = tasks.register('bundleWebsiteTools', Sync) {
+    filteringCharset = 'UTF-8'
     from(rootProject.projectDir.parentFile) {
         include toolPages
         include 'android-privacy.html', 'style.css', 'favicon.png',
-                'assets/js/converter-results.js',
+                'assets/js/converter-results.js', 'assets/css/shared-typography.css',
+                'assets/fonts/inter.ttf', 'assets/fonts/inter-OFL.txt',
                 'assets/brand/industrial-calculation-hub-mark.svg',
                 'assets/illustrations/air-density-calculator-v2.png',
                 'assets/illustrations/hero-industrial-blueprint-v2.png'
@@ -34,8 +36,8 @@ android {
         applicationId 'com.industrialcalculation.hub'
         minSdk 24
         targetSdk 36
-        versionCode 7
-        versionName '1.6'
+        versionCode 8
+        versionName '1.7'
     }
 
     compileOptions {
