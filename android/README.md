@@ -1,6 +1,6 @@
 # Industrial Calculations Hub for Android
 
-The app opens to a tool directory styled with the website's green and mint palette. Air Density Calculator uses the website's ISA calculation. The area, length, pressure, temperature, volume, and weight and force converters use the units and formulas from their website counterparts. All seven tools work offline and include expandable engineering guidance from the website.
+The Android app uses the Design Concept 1 dashboard and app theme from `app/src/main/assets`. The build bundles the Air Density Calculator and the six unit converter pages from the repository root, adding the app theme while keeping the website calculations, descriptions, and tool images. All seven tools update live and run offline. Links to other website pages open in the device's browser. Appearance, recent tools, and favorites are stored on the device.
 
 Open this directory as a project in Android Studio with JDK 17, Gradle 8.13, and Android SDK Platform 36. Select an emulator or connected Android phone and run the `app` configuration.
 

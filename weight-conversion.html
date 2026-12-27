@@ -499,7 +499,7 @@ function convert() {
         unitColumn: "Mass or force unit",
         valueColumn: "Equivalent value",
         note: "Mass-to-force conversion uses standard gravity, gₙ = 9.80665 m/s². Do not use this converter where local gravity or a specified process acceleration is required.",
-        rows: Object.entries(results).map(([unitName, converted]) => ({ unit: unitName, value: converted }))
+        rows: Object.keys(results).map(unitName => ({ unit: unitName, value: results[unitName] }))
     });
 
 }

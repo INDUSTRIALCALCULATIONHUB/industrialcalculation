@@ -193,7 +193,7 @@ function convert() {
         context: "All values represent the same area as the value entered above.",
         unitColumn: "Area unit",
         valueColumn: "Equivalent area",
-        rows: Object.entries(results).map(([unitName, converted]) => ({ unit: unitName, value: converted }))
+        rows: Object.keys(results).map(unitName => ({ unit: unitName, value: results[unitName] }))
     });
 }
 

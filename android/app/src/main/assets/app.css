@@ -1,0 +1,204 @@
+:root {
+  --app-bg: #edf4fc;
+  --app-panel: #ffffff;
+  --app-soft: #e5f0fc;
+  --app-text: #102740;
+  --app-muted: #47617e;
+  --app-line: #cbdcf0;
+  --app-primary: #005ebd;
+  --app-result: #e3f7ed;
+  --app-result-text: #146240;
+  --app-shadow: rgba(20, 61, 101, .12);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --app-bg: #081727;
+  --app-panel: #10253c;
+  --app-soft: #142e48;
+  --app-text: #f1f7ff;
+  --app-muted: #b0c7e2;
+  --app-line: #294766;
+  --app-primary: #73c1ff;
+  --app-result: #10392f;
+  --app-result-text: #92ebbe;
+  --app-shadow: rgba(0, 0, 0, .25);
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body.app-home, body.app-tool {
+  min-width: 0;
+  margin: 0;
+  background: var(--app-bg);
+  color: var(--app-text);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.app-home a, .app-tool .app-bar a, .app-tool .app-nav a { color: inherit; text-decoration: none; }
+.app-home h1, .app-home h2 { margin: 12px 0; font-size: 1.16rem; line-height: 1.25; }
+.app-home h1 { font-size: 1.35rem; }
+.app-bar {
+  display: flex;
+  align-items: center;
+  min-height: 62px;
+  padding: 5px 11px;
+  background: var(--app-panel);
+  color: var(--app-text);
+  border-bottom: 1px solid var(--app-line);
+}
+.app-bar strong { flex: 1; font-size: 1.03rem; line-height: 1.15; }
+.app-icon {
+  display: inline-flex;
+  flex: 0 0 44px;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  background: transparent;
+  color: var(--app-primary);
+  border: 0;
+  font: 24px/1 system-ui, sans-serif;
+}
+.app-bar .app-icon { color: var(--app-primary); }
+.app-icon[aria-pressed="true"] { color: var(--app-primary); }
+.app-content, .app-tool .site-frame { max-width: 720px; margin: 0 auto; padding: 0 14px 86px; }
+.app-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 178px;
+  margin: 0 -14px 18px;
+  padding: 14px;
+  background: linear-gradient(180deg, rgba(9, 62, 113, .14), rgba(8, 50, 94, .62)),
+      #285987 url("assets/illustrations/hero-industrial-blueprint-v2.png") center 55% / cover no-repeat;
+}
+[data-theme="dark"] .app-hero {
+  background-image: linear-gradient(180deg, rgba(3, 14, 35, .55), rgba(3, 14, 35, .92)),
+      url("assets/illustrations/hero-industrial-blueprint-v2.png");
+}
+.app-search {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 14px;
+  color: var(--app-primary);
+  background: var(--app-panel);
+  border: 1px solid var(--app-line);
+  border-radius: 24px;
+  box-shadow: 0 4px 15px var(--app-shadow);
+}
+.app-search span { font-size: 22px; margin-right: 9px; }
+.app-search input { min-width: 0; flex: 1; color: var(--app-text); background: transparent; border: 0; font: inherit; }
+.app-search input::placeholder { color: var(--app-muted); opacity: 1; }
+.section-heading { display: flex; align-items: center; justify-content: space-between; }
+.section-heading a { color: var(--app-primary); font-size: .87rem; font-weight: 700; }
+.app-card, .app-settings, .app-categories a {
+  margin: 0 0 8px;
+  background: var(--app-panel);
+  color: var(--app-text);
+  border: 1px solid var(--app-line);
+  border-radius: 12px;
+  box-shadow: 0 2px 5px var(--app-shadow);
+}
+.app-card { display: flex; align-items: center; }
+.app-card a { display: flex; align-items: center; flex: 1; min-width: 0; padding: 9px 8px 9px 10px; }
+.app-card strong, .app-card small, .app-settings small { display: block; }
+.app-card small, .app-settings small, .app-empty { color: var(--app-muted); font-size: .83rem; }
+.tool-glyph {
+  flex: 0 0 38px;
+  width: 38px;
+  padding: 3px 0;
+  margin-right: 10px;
+  text-align: center;
+  font-size: 23px;
+  font-weight: 700;
+  color: var(--app-primary);
+  background: var(--app-soft);
+  border-radius: 8px;
+}
+.app-categories { display: flex; margin: 0 -4px; }
+.app-categories a { flex: 1; margin: 0 4px; text-align: center; padding: 12px 6px; font-weight: 700; }
+.app-categories span { display: block; color: var(--app-primary); font-size: 26px; }
+.app-filters { display: flex; flex-wrap: wrap; margin: 0 0 12px; }
+.app-filters button {
+  min-height: 40px;
+  margin: 0 6px 6px 0;
+  padding: 0 11px;
+  color: var(--app-primary);
+  background: var(--app-soft);
+  border: 1px solid var(--app-line);
+  border-radius: 9px;
+  font: 600 .8rem system-ui, sans-serif;
+}
+.app-filters button[aria-pressed="true"] { color: var(--app-bg); background: var(--app-primary); }
+.app-settings { display: flex; align-items: center; justify-content: space-between; padding: 12px; width: 100%; font: inherit; }
+.app-settings select { font: inherit; color: var(--app-text); background: var(--app-soft); border: 1px solid var(--app-line); padding: 6px; border-radius: 5px; }
+.app-nav {
+  display: flex;
+  position: fixed;
+  z-index: 50;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  min-height: 60px;
+  justify-content: space-around;
+  background: var(--app-panel);
+  color: var(--app-muted);
+  border-top: 1px solid var(--app-line);
+  box-shadow: 0 -3px 12px var(--app-shadow);
+}
+.app-nav a { flex: 1; text-align: center; padding: 4px 1px 6px; font-size: .71rem; font-weight: 650; }
+.app-nav a span { display: block; font-size: 23px; line-height: 1.25; }
+.app-nav a[aria-current="page"] { color: var(--app-primary); background: var(--app-soft); }
+.app-home :focus-visible, .app-tool :focus-visible { outline: 2px solid var(--app-primary); outline-offset: 2px; }
+
+/* The app skin restyles the bundled website calculations and guidance. */
+body.app-tool {
+  --ink: var(--app-text);
+  --ink-strong: var(--app-text);
+  --ink-soft: var(--app-muted);
+  --muted: var(--app-muted);
+  --text-soft: var(--app-muted);
+  --copper: var(--app-primary);
+  --copper-dark: var(--app-primary);
+  --focus: var(--app-primary);
+  --teal: var(--app-primary);
+  --sky: var(--app-soft);
+  --cloud: var(--app-bg);
+  --surface: var(--app-panel);
+  --white: var(--app-panel);
+  --line: var(--app-line);
+  --edge: var(--app-line);
+  --active: var(--app-primary);
+  --active-soft: var(--app-soft);
+  --mint: var(--app-soft);
+}
+.app-tool .site-frame { width: 100%; background: var(--app-bg); border: 0; border-radius: 0; box-shadow: none; overflow: visible; padding-left: 0; padding-right: 0; }
+.app-tool .tool-page-hero h1, .app-tool h2, .app-tool h3, .app-tool h4 { font-family: inherit; color: var(--app-text); }
+.app-tool .tool-page-hero, .app-tool .tool-page-main, .app-tool .site-footer { background: var(--app-bg); }
+.app-tool .tool-page-hero { padding: 18px 15px 5px; }
+.app-tool .tool-page-hero h1 { font-size: 1.45rem; line-height: 1.2; margin: 0 0 8px; }
+.app-tool .tool-page-breadcrumb, .app-tool .tool-page-kicker, .app-tool .tool-page-meta { display: none; }
+.app-tool .app-bar { position: sticky; top: 0; z-index: 40; }
+.app-tool .tool-workspace { padding: 12px 14px; }
+.app-tool .tool-page-trust, .app-tool .converter-panel, .app-tool .converter-sidebar, .app-tool .converter-knowledge, .app-tool .info-card, .app-tool .formula-card, .app-tool .converter-knowledge__guide, .app-tool .related-knowledge-link {
+  background: var(--app-panel);
+  color: var(--app-text);
+  border-color: var(--app-line);
+  border-radius: 12px;
+}
+.app-tool input, .app-tool select {
+  color: var(--app-text);
+  background: var(--app-soft);
+  border-color: var(--app-line);
+  min-height: 44px;
+}
+.app-tool .result-box > .result-card, .app-tool .result-box .converter-results__heading {
+  background: var(--app-result);
+  border-color: var(--app-line);
+  color: var(--app-result-text);
+}
+.app-tool .converter-results__value, .app-tool .result-card strong { color: var(--app-result-text); }
+.app-tool .result-table, .app-tool .result-table th, .app-tool .result-table td { border-color: var(--app-line); }
+[data-theme="dark"] .app-tool .result-table, [data-theme="dark"] .app-tool .result-table th,
+[data-theme="dark"] .app-tool .result-table td { background: var(--app-panel); color: var(--app-text); }
+.app-tool .result-table-wrap { overflow-x: auto; }

@@ -2,6 +2,30 @@ plugins {
     id 'com.android.application' version '8.13.2'
 }
 
+def bundledWebsiteDirectory = layout.buildDirectory.dir('generated/website-tools')
+def toolPages = ['air-density.html', 'area-conversion.html', 'length-conversion.html',
+                 'pressure-conversion.html', 'temperature-conversion.html',
+                 'volume-conversion.html', 'weight-conversion.html']
+def websiteAssets = tasks.register('bundleWebsiteTools', Sync) {
+    from(rootProject.projectDir.parentFile) {
+        include toolPages
+        include 'android-privacy.html', 'style.css', 'favicon.png',
+                'assets/js/converter-results.js',
+                'assets/brand/industrial-calculation-hub-mark.svg',
+                'assets/illustrations/air-density-calculator-v2.png',
+                'assets/illustrations/hero-industrial-blueprint-v2.png'
+        filesMatching(toolPages) {
+            filter { String line ->
+                if (line.contains('site-search.js')) {
+                    return null
+                }
+                return line.replace('</head>', '<link rel="stylesheet" href="app.css"><script src="app.js"></script></head>')
+            }
+        }
+    }
+    into bundledWebsiteDirectory
+}
+
 android {
     namespace 'com.industrialcalculation.hub'
     compileSdk 36
@@ -10,14 +34,20 @@ android {
         applicationId 'com.industrialcalculation.hub'
         minSdk 24
         targetSdk 36
-        versionCode 5
-        versionName '1.4'
+        versionCode 7
+        versionName '1.6'
     }
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
+
+    sourceSets.main.assets.srcDir(bundledWebsiteDirectory)
+}
+
+tasks.named('preBuild') {
+    dependsOn(websiteAssets)
 }
 
 tasks.withType(JavaCompile).configureEach {

@@ -343,7 +343,7 @@ function convert() {
         context: "All values represent the same length as the value entered above.",
         unitColumn: "Length unit",
         valueColumn: "Equivalent length",
-        rows: Object.entries(results).map(([unitName, converted]) => ({ unit: unitName, value: converted }))
+        rows: Object.keys(results).map(unitName => ({ unit: unitName, value: results[unitName] }))
     });
 }
 

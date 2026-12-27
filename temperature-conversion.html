@@ -411,7 +411,7 @@ function calculate() {
         unitColumn: "Temperature scale",
         valueColumn: "Equivalent temperature",
         note: "A difference of 1 °C equals 1 K, but Celsius and Kelvin temperature points do not share the same zero.",
-        rows: Object.entries(results).map(([unitName, converted]) => ({ unit: unitName, value: converted }))
+        rows: Object.keys(results).map(unitName => ({ unit: unitName, value: results[unitName] }))
     });
 
 }

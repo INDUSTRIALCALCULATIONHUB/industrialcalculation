@@ -219,6 +219,15 @@ button:hover { background: var(--copper-dark); }
 .tool-directory__heading span { flex: 0 0 auto; padding: 4px 8px; color: var(--copper-dark); font-size: .7rem; font-weight: 850; background: var(--sky); border: 1px solid var(--line); border-radius: 999px; }
 .tool-directory__links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .tool-directory__guide { display: inline-block; margin-top: 12px; }
+
+@supports not (display: grid) {
+  .brand__name { margin-left: .35rem; }
+  .brand__name strong { margin-right: .25em; }
+  .tool-directory__group + .tool-directory__group { margin-top: 12px; }
+  .quick-tools.tool-directory__links a { display: flex; align-items: center; min-height: 44px; }
+  .tool-directory__links .quick-tool-icon { display: inline-flex; align-items: center; justify-content: center; margin-right: .55rem; }
+  .footer-nav a + a { margin-left: .75rem; }
+}
 .portal-card--knowledge { margin-top: 15px; }
 
 /* Shared public interface for the six existing unit-converter pages. */

@@ -536,7 +536,7 @@ function convert() {
         unitColumn: "Volume unit",
         valueColumn: "Equivalent volume",
         note: "Gallon values are shown separately for US customary and Imperial units. The barrel is a 42-US-gallon petroleum barrel.",
-        rows: Object.entries(results).map(([unitName, converted]) => ({ unit: unitName, value: converted }))
+        rows: Object.keys(results).map(unitName => ({ unit: unitName, value: results[unitName] }))
     });
 
 }

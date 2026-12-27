@@ -6,19 +6,19 @@
 | Default language | English (United States) |
 | App category | Tools |
 | Package name | `com.industrialcalculation.hub` |
-| Version | 1.2 |
-| Version code | 3 |
+| Version | 1.5 |
+| Version code | 6 |
 | Support email | contact@industrialcalculation.com |
 | Website | https://industrialcalculation.com/ |
 | Privacy policy | https://industrialcalculation.com/android-privacy.html |
 
 ## Short description
 
-Calculate dry-air density and convert area and length units offline.
+Calculate dry-air density and convert six types of engineering units offline.
 
 ## Full description
 
-Industrial Calculations Hub includes an Air Density Calculator, Area Converter and Length Converter for preliminary engineering calculations. All tools work offline and update as you type.
+Industrial Calculations Hub includes an Air Density Calculator and six engineering unit converters for area, length, pressure, temperature, volume, and weight and force. All seven tools work offline and update as you type.
 
 Enter altitude in metres and air temperature in degrees Celsius. The calculator updates as you type and shows dry-air density in kg/m³ to three decimal places.
 
@@ -35,9 +35,11 @@ Length Converter shows equivalent values in micrometres, millimetres, centimetre
 
 ## Release notes
 
-Adds Length Converter with 10 units and updates the app to the website's green and mint colors.
+Uses the same green-and-mint tool pages, illustrations, and live calculations as the website. Includes Air Density Calculator and all six unit converters.
 
 ## Store assets
+
+The existing artwork and screenshots show the earlier Android layout. Capture the shared website screens and refresh the listing artwork before submitting version 1.5.
 
 - App icon in `icon-512.png`
 - Feature graphic in `feature-graphic.png`
@@ -49,7 +51,7 @@ Adds Length Converter with 10 units and updates the app to the website's green a
 ## Upload checklist
 
 - Deploy the Android privacy policy to the URL above and verify it opens publicly.
-- In Play Console, create the app using the package name above and configure Play App Signing. Upload the signed version 1.2 bundle.
+- In Play Console, create the app using the package name above and configure Play App Signing. Sign and upload the version 1.5 bundle.
 - Upload the icon, feature graphic and at least two screenshots of the Android app.
 - Complete the content rating questionnaire, target audience and distribution settings. The app has no ads or restricted screens. Its calculation is local and the release contains no analytics or data transmission, so the app itself collects and shares no user data. Review each Data safety answer in Play Console against the final release.
 - Use an internal or closed testing track to verify installation and behavior before submitting the production release.

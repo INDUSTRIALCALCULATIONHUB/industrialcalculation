@@ -355,7 +355,7 @@ function convert() {
         unitColumn: "Pressure unit",
         valueColumn: "Equivalent pressure",
         note: "Values display up to six decimal places; calculations use full conversion factors. Water-column values use conventional standard gravity. Millimetre-of-mercury values use the conventional 0 °C definition.",
-        rows: Object.entries(results).map(([unitName, converted]) => ({ unit: unitName, value: converted, display: formatPressureValue(converted) }))
+        rows: Object.keys(results).map(unitName => ({ unit: unitName, value: results[unitName], display: formatPressureValue(results[unitName]) }))
     });
 }
 
