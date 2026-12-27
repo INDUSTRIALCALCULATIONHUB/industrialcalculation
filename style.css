@@ -542,3 +542,119 @@ button:hover { background: var(--copper-dark); }
 .secondary-transition-svg{background:#fff}.secondary-transition-svg text{fill:#123c53;font:13px Arial,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:3px}.secondary-transition-svg .geometry-shape{fill:none;stroke:#19b95b;stroke-width:2}.secondary-transition-svg .guide-line,.secondary-transition-svg .corner-transition-line{stroke:#19b95b;stroke-width:1.5}.secondary-transition-svg .centre-line{stroke:#d11f2f;stroke-width:1.2;stroke-dasharray:12 4 2 4}.secondary-transition-svg .view-title{font-weight:700;text-decoration:underline}.secondary-development-svg{background:#fff}.secondary-development-svg .dev-outline{fill:none;stroke:#19b95b;stroke-width:2}.secondary-development-svg .panel-seam{stroke:#19b95b;stroke-width:1.2}.secondary-development-svg .dev-line{stroke:#d83ba8;stroke-width:.8}.secondary-development-svg .length-label{fill:#123c53;font:8px Arial,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:3px}.secondary-development-svg .drawing-heading{fill:#123c53;font:bold 14px Arial,sans-serif}.secondary-development-svg .drawing-note{fill:#123c53;font:11px Arial,sans-serif}
 .secondary-transition-svg .dimension-line{stroke:#164b73;stroke-width:1.2;marker-start:url(#dimArrow2);marker-end:url(#dimArrow2)}.secondary-transition-svg .dimension-extension{stroke:#164b73;stroke-width:1}.secondary-transition-svg .dimension-text{fill:#123c53;font-weight:700}.secondary-transition-svg .arrow-head{fill:#164b73;stroke:none}
 .secondary-development-svg .dimension-line{stroke:#164b73;stroke-width:1;marker-start:url(#dimArrow2);marker-end:url(#dimArrow2)}.secondary-development-svg .dimension-extension{stroke:#164b73;stroke-width:.8}.secondary-development-svg .arrow-head{fill:#164b73;stroke:none}.secondary-development-svg .plate-title{fill:#123c53;font:bold 12px Arial,sans-serif}.secondary-development-svg .plate-dimension{fill:#123c53;font:bold 9px Arial,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:3px}
+
+/* Website treatments shared with the v1.7 app design. */
+@media screen {
+  .hub-home .portal-main,
+  .hub-tools-directory .portal-main,
+  .hub-tool-page:not(.app-tool) .tool-page-main { background: var(--cloud); }
+
+  .hub-home .site-frame,
+  .hub-tools-directory .site-frame,
+  .hub-tool-page:not(.app-tool) .site-frame { border-color: var(--line); border-radius: 12px; }
+
+  .hub-home .public-header > .header-search { display: none; }
+  .hub-home .portal-hero { background: var(--surface); }
+  .hub-home .portal-hero h1 span { white-space: normal; }
+  .hub-home .portal-hero__art { isolation: isolate; }
+  .hub-home .portal-hero__art::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background: linear-gradient(180deg, rgba(8, 97, 73, .14), rgba(20, 51, 44, .62));
+    pointer-events: none;
+  }
+  .hub-hero-search {
+    position: absolute;
+    z-index: 1;
+    bottom: 16px;
+    left: 16px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 4px 0 15px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    box-shadow: 0 4px 15px rgba(var(--shadow-rgb), .12);
+  }
+  .hub-hero-search:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .hub-hero-search input {
+    flex: 1;
+    width: 0;
+    min-width: 0;
+    padding: 8px 0;
+    color: var(--ink-strong);
+    background: transparent;
+    border: 0;
+    outline: none;
+  }
+  .hub-hero-search input:focus-visible { outline: none; }
+  .hub-hero-search button {
+    display: grid;
+    place-items: center;
+    flex: 0 0 44px;
+    min-height: 44px;
+    padding: 0;
+    color: var(--teal);
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .hub-hero-search svg { width: 21px; height: 21px; }
+
+  .hub-home .portal-domain-card,
+  .hub-home .tool-directory__group,
+  .hub-tools-directory .tool-directory__group {
+    background: var(--white);
+    border-color: var(--line);
+    border-radius: 12px;
+    box-shadow: 0 2px 5px rgba(var(--shadow-rgb), .12);
+  }
+  .hub-home .tool-directory__links a,
+  .hub-tools-directory .tool-directory__links a { min-height: 46px; border-radius: 9px; }
+  .hub-home .tool-directory__links .quick-tool-icon,
+  .hub-tools-directory .tool-directory__links .quick-tool-icon {
+    color: var(--teal);
+    background: var(--active-soft);
+    border-color: var(--line);
+    border-radius: 8px;
+  }
+
+  .hub-tool-page:not(.app-tool) .tool-page-hero { background: var(--cloud); }
+  .hub-tool-page:not(.app-tool) .tool-page-trust,
+  .hub-tool-page:not(.app-tool) .converter-panel,
+  .hub-tool-page:not(.app-tool) .converter-sidebar,
+  .hub-tool-page:not(.app-tool) .converter-knowledge {
+    background: var(--white);
+    border-color: var(--line);
+    border-radius: 12px;
+  }
+  .hub-tool-page:not(.app-tool) .converter-panel > input,
+  .hub-tool-page:not(.app-tool) .converter-panel > select {
+    min-height: 44px;
+    color: var(--ink-strong);
+    background: var(--active-soft);
+    border-color: var(--line);
+    border-radius: 8px;
+  }
+  .hub-tool-page:not(.app-tool) .converter-results__heading,
+  .hub-tool-page:not(.app-tool) .calculator-panel .result-card h3 {
+    color: var(--copper-dark);
+    background: var(--mint);
+  }
+  .hub-tool-page:not(.app-tool) .converter-results__value { color: var(--copper-dark); }
+}
+
+@media screen and (max-width: 650px) {
+  .hub-home .portal-hero { display: flex; flex-direction: column; min-height: 0; }
+  .hub-home .portal-hero__art { position: relative; width: 100%; height: 190px; min-height: 0; }
+  .hub-home .portal-hero__art img { object-position: center 55%; }
+  .hub-home .portal-hero__copy { min-height: 0; padding: 22px 18px; background: var(--surface); }
+  .hub-home .portal-hero h1,
+  .hub-home .portal-hero__copy > p:not(.portal-kicker),
+  .hub-home .portal-hero__trust { max-width: none; }
+  .hub-home .portal-hero__trust { margin-top: 12px; }
+}
