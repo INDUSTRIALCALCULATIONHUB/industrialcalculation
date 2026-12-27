@@ -16,5 +16,15 @@ public final class ToolsActivity extends Activity {
                 startActivity(new Intent(this, AirDensityActivity.class)));
         findViewById(R.id.open_area_converter).setOnClickListener(view ->
                 startActivity(new Intent(this, AreaConverterActivity.class)));
+        findViewById(R.id.open_length_converter).setOnClickListener(view ->
+                startActivity(new Intent(this, LengthConverterActivity.class)));
+        findViewById(R.id.open_pressure_converter).setOnClickListener(view ->
+                startActivity(new Intent(this, PressureConverterActivity.class)));
+        findViewById(R.id.open_temperature_converter).setOnClickListener(view ->
+                startActivity(new Intent(this, TemperatureConverterActivity.class)));
+        findViewById(R.id.open_volume_converter).setOnClickListener(view ->
+                startActivity(new Intent(this, VolumeConverterActivity.class)));
+        findViewById(R.id.open_weight_force_converter).setOnClickListener(view ->
+                startActivity(new Intent(this, WeightForceConverterActivity.class)));
     }
 }

@@ -1,0 +1,82 @@
+Engineering knowledge
+
+Pressure Measurement and Unit Conversion
+
+↗
+
+Detailed engineering guide
+
+Review pressure units, absolute and gauge references, and the checks required for process, piping and equipment calculations.
+
+Read Pressure Measurement and Conversion →
+
+Pressure is one of the most important engineering parameters used to describe the force exerted per unit area. It plays a critical role in the design, operation, and safety of pressure vessels, boilers, piping systems, pumps, compressors, hydraulic equipment, pneumatic systems, HVAC installations, and air pollution control equipment. Accurate pressure conversion is essential because engineering projects often involve SI and Imperial units, and incorrect conversions can lead to equipment failure, safety hazards, and costly design errors.
+
+What is Pressure?
+
+Pressure is defined as the normal force acting uniformly on a unit area of a surface. In engineering, pressure is measured as either absolute pressure, referenced to a perfect vacuum, or gauge pressure, referenced to atmospheric pressure. Understanding this distinction is essential when selecting instruments, pumps, compressors, valves, and pressure-rated equipment.
+
+SI Unit and Engineering Standards
+
+The SI unit of pressure is the Pascal (Pa), which is equal to one Newton acting on one square metre of area.
+
+• SI Unit: Pascal (Pa)
+• Engineering Definition: 1 Pa = 1 N/m²
+• Dimensional Formula: M L−1 T−2
+• Physical Quantity: Derived SI Quantity
+• Engineering Standards: ISO 80000, SI Brochure (BIPM), ASME Boiler & Pressure Vessel Code (BPVC), API, ASTM, BIS and EN pressure equipment standards.
+
+Common Engineering Pressure Units
+
+• Pascal (Pa): SI base pressure unit used in scientific and engineering calculations.
+• Kilopascal (kPa): Frequently used for HVAC systems, compressed air and low-pressure applications.
+• Megapascal (MPa): Common in structural engineering, hydraulic systems and material strength calculations.
+• Bar: Widely used in industrial process plants, compressors, pumps and pressure vessels.
+• Millibar (mbar): Used in meteorology, gas distribution and low-pressure measurements.
+• PSI (lb/in²): Standard unit in American piping, oil & gas and mechanical engineering.
+• kgf/cm²: A kilogram-force per square centimetre, common in hydraulic equipment and older industrial installations.
+• Atmosphere (atm): Represents standard atmospheric pressure at sea level.
+• mm Water Column (mmWC): Used for fans, ducts, bag filters, FGD systems and HVAC applications.
+• mm Mercury (mmHg): Used in vacuum systems, laboratory equipment and instrumentation.
+
+Engineering Formulae Involving Pressure
+
+• Pressure: P = F / A
+• Hydrostatic Pressure: P = ρgh
+• Ideal Gas Law: PV = nRT
+• Bernoulli Equation: Pressure forms one of the primary energy terms in fluid flow.
+• Pump Head Relationship: Pressure is directly related to fluid head.
+
+Industrial Engineering Applications
+
+• Boiler and steam system design.
+• Pressure vessel and storage tank engineering.
+• Piping system pressure rating and stress analysis.
+• Hydraulic and pneumatic equipment design.
+• HVAC duct static pressure calculations.
+• Bag filters, ESP and FGD pressure drop calculations.
+• Compressed air systems and compressor selection.
+• Pump sizing and process equipment design.
+• Instrumentation and process control.
+• Safety valve sizing and pressure relief systems.
+
+Common Conversion Mistakes
+
+• Confusing gauge pressure with absolute pressure.
+• Using bar instead of barg (gauge pressure).
+• Mixing MPa, bar and psi in the same calculation.
+• Ignoring atmospheric pressure when converting vacuum values.
+• Using incorrect water density when converting mmWC.
+• Applying rounded conversion factors in critical engineering calculations.
+
+Worked Engineering Example
+
+A centrifugal blower develops a static pressure of 350 mmWC. To convert this pressure into Pascals:
+
+Pressure = 350 × 9.80665 = 3432.33 Pa
+
+This value is commonly used when selecting industrial fans, bag filters, duct systems, and FGD equipment to ensure adequate airflow and overcome system pressure losses.
+
+Summary
+
+Pressure conversion is an essential engineering activity that supports safe equipment design, accurate process calculations, reliable instrumentation, and compliance with international engineering standards. Using precise conversion factors ensures consistency across mechanical, process, HVAC, piping, boiler, hydraulic, and industrial EPC projects while minimizing design errors and improving operational safety.

@@ -1,0 +1,112 @@
+Calculation basis
+
+The calculator estimates atmospheric pressure from altitude, then applies the dry-air relation ρ = P / RT.
+
+Accepted input range
+
+• Altitude: 0 to 11,000 m above sea level
+• Air temperature: −50 °C to 60 °C
+• Result: dry-air density in kg/m³
+
+Continue learning
+
+Read the complete Air Density Engineering Guide →
+
+Open the Duct Flow Calculator →
+
+Engineering knowledge
+
+Air density, altitude and temperature
+
+Air density is the mass of air contained in a unit volume. It affects air volume flow, fan performance, duct pressure loss, combustion-air estimates and the conversion between mass flow and volumetric flow. For preliminary work, state the altitude, temperature and dry-air assumption with every result.
+
+↗
+
+Detailed engineering guide
+
+Learn the ideal-gas relation, the role of humidity, standard versus actual density, fan-law implications and engineering limitations before relying on a density value.
+
+Read Air Density: Formula, Factors & Engineering Applications →
+
+Input and result definitions
+
+AltitudeSite elevation above sea level, entered in metres. It is used to estimate atmospheric pressure in the implemented ISA range.
+
+Air temperatureActual dry-air temperature, entered in degrees Celsius and converted internally to kelvin for the gas-law relation.
+
+Air densityEstimated dry-air mass per unit volume, reported in kg/m³ for preliminary engineering use.
+
+Formula and calculation method
+
+The implemented calculation first estimates atmospheric pressure at altitude and then applies the ideal-gas relation for dry air:
+
+Density relation
+
+ρ = P / RT
+
+ρ = air density; P = absolute pressure; R = specific gas constant for dry air; T = absolute temperature.
+
+Temperature basis
+
+T = t + 273.15
+
+T is in kelvin and t is the entered Celsius temperature. Absolute temperature is required in the gas-law relation.
+
+Altitude basis
+
+P = P₀(Tₐ / T₀)ⁿ
+
+The calculator uses its existing International Standard Atmosphere pressure relation within the stated altitude range.
+
+Assumptions and limitations
+
+• The result represents dry air; humidity is not included.
+• Altitude is limited to 0–11,000 m and temperature to −50 °C to 60 °C by the existing calculator.
+• The atmospheric-pressure estimate is a standard-atmosphere approximation, not a substitute for measured local pressure.
+• For final fan selection, combustion design, safety work or performance guarantees, use the applicable project data, manufacturer information and actual operating conditions.
+
+Illustrative use case
+
+For a ventilation installation at 1,000 m altitude with 25 °C dry air, the calculator gives an estimated density of about 1.05 kg/m³. This is lower than the commonly quoted sea-level standard density of approximately 1.225 kg/m³ at 15 °C, so it can materially affect preliminary fan-volume and mass-flow checks.
+
+Common industrial applications
+
+• Preliminary correction of air volume flow and mass flow in HVAC and ventilation systems.
+• Fan, blower and duct-system studies where site conditions differ from standard conditions.
+• Combustion-air estimation for boilers, furnaces and thermal equipment.
+• Air-pollution-control and pneumatic-conveying preliminary calculations.
+
+Frequently asked questions
+
+Why does air density decrease with altitude?
+
+Atmospheric pressure decreases with altitude. With less mass of air in a given volume, the density decreases.
+
+Does this calculator include humidity?
+
+No. It uses a dry-air basis. Humidity can affect density and should be included through an appropriate psychrometric or moist-air method when it is important to the work.
+
+Can this result be used directly for final design?
+
+No. It is intended for education and preliminary checks. Final decisions require controlled project conditions, relevant standards and qualified engineering review.
+
+Related Engineering Resources
+
+Use the following existing pages to review the engineering principles, equipment context and supporting tools associated with air density.
+
+EngineeringParent knowledge domain Air Density Engineering GuidePrinciples, factors and applications Duct Flow CalculatorAirflow and velocity checks Pipe Flow BasicsFlow, velocity and pressure-loss principles Pumps, Fans, Blowers and CompressorsEquipment family context Industrial Utility ProcessesCompressed-air and utility-system context Material PropertiesReference-data collection
+
+References
+
+• Çengel, Y. A. and Cimbala, J. M. Fluid Mechanics: Fundamentals and Applications. 4th ed. McGraw-Hill Education. 2018.
+• White, F. M. Fluid Mechanics. 8th ed. McGraw-Hill Education. 2016.
+
+This is an original educational summary. It does not reproduce book wording, tables or figures. Use current approved project data where an engineering decision depends on air properties.
+
+Review information
+
+Content type: existing engineering calculator with knowledge module.Interface reviewed: 26 August 2026. Technical review is required before project use, procurement, construction, operation, compliance or safety decisions.
+
+Engineering disclaimer
+
+Educational and preliminary engineering-reference use only.This calculator does not replace project specifications, detailed design, manufacturer information, applicable standards, safety requirements or review by a qualified engineer. Verify all values, assumptions and decisions for the actual service conditions.

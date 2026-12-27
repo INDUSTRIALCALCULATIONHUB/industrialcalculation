@@ -20,8 +20,6 @@ import java.text.NumberFormat;
 import java.text.ParsePosition;
 
 public final class AirDensityActivity extends Activity {
-    private static final int INK = 0xff123047;
-    private static final int MUTED = 0xff425a6a;
     private NumberFormat numbers;
     private EditText altitude;
     private EditText temperature;
@@ -37,7 +35,7 @@ public final class AirDensityActivity extends Activity {
 
         ScrollView scroll = new ScrollView(this);
         scroll.setFillViewport(true);
-        scroll.setBackgroundColor(0xfff5f8fa);
+        scroll.setBackgroundColor(getColor(R.color.cloud));
         getWindow().getDecorView().setSystemUiVisibility(
                 View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
         scroll.setOnApplyWindowInsetsListener((view, insets) -> {
@@ -61,14 +59,16 @@ public final class AirDensityActivity extends Activity {
         back.setAllCaps(false);
         back.setOnClickListener(view -> finish());
         content.addView(back);
-        addText(content, getString(R.string.air_density_title), 30, INK);
-        addText(content, "Estimate dry-air density from altitude and air temperature.", 16, MUTED);
-        altitude = addField(content, "Altitude (m)", "0 to 11,000", 1, false);
-        temperature = addField(content, "Air temperature (°C)", "−50 to 60", 2, true);
-        addText(content, "Air density", 16, INK);
-        result = addText(content, "", 26, INK);
+        addText(content, getString(R.string.air_density_title), 30, getColor(R.color.ink));
+        addText(content, "Estimate dry-air density from site altitude and air temperature using an International Standard Atmosphere method. Use it for preliminary HVAC, ventilation, fan, combustion and industrial-air-system checks.", 16, getColor(R.color.muted));
+        addText(content, "Enter the site altitude and actual air temperature. The calculator updates the estimated density of dry air in kilograms per cubic metre.", 16, getColor(R.color.muted));
+        altitude = addField(content, "Altitude Above Sea Level (m)", "Example: 500", 1, false);
+        temperature = addField(content, "Air Temperature (°C)", "Example: 25", 2, true);
+        addText(content, "Air Density", 16, getColor(R.color.ink));
+        result = addText(content, "", 26, getColor(R.color.ink));
         result.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
-        addText(content, "International Standard Atmosphere (ISA) · Dry air · Preliminary estimates", 14, MUTED);
+        addText(content, "Calculation Method: International Standard Atmosphere (ISA)", 14, getColor(R.color.muted));
+        ToolGuide.addTo(content, "air-density.txt");
         Button privacy = new Button(this, null, android.R.attr.borderlessButtonStyle);
         privacy.setText("Privacy policy");
         privacy.setOnClickListener(view -> {
@@ -128,7 +128,7 @@ public final class AirDensityActivity extends Activity {
     }
 
     private EditText addField(LinearLayout content, String label, String hint, int id, boolean signed) {
-        TextView title = addText(content, label, 16, INK);
+        TextView title = addText(content, label, 16, getColor(R.color.ink));
         title.setLabelFor(id);
         EditText field = new EditText(this);
         field.setId(id);

@@ -1,0 +1,18 @@
+<resources>
+    <color name="cloud">#EFF6F2</color>
+    <color name="surface">#F6FBF8</color>
+    <color name="mint">#D7F2E3</color>
+    <color name="ink">#164A3B</color>
+    <color name="muted">#4C645B</color>
+    <color name="green">#08785D</color>
+    <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/cloud</item>
+        <item name="android:colorBackground">@color/cloud</item>
+        <item name="android:colorAccent">@color/green</item>
+        <item name="android:textColorPrimary">@color/ink</item>
+        <item name="android:textColorSecondary">@color/muted</item>
+        <item name="android:colorButtonNormal">@color/mint</item>
+        <item name="android:statusBarColor">@color/cloud</item>
+        <item name="android:navigationBarColor">@color/cloud</item>
+    </style>
+</resources>

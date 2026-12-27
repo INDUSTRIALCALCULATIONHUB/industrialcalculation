@@ -1,0 +1,84 @@
+Engineering knowledge
+
+Mass, Weight, Force and Unit Conversion
+
+↗
+
+Detailed engineering guide
+
+Review the distinction between mass and force, the gravity basis and correct load-unit use for mechanical and structural work.
+
+Read Mass, Weight and Force Conversion →
+
+Weight conversion requires a clear understanding of the difference between mass and force. In everyday usage, the term "weight" is commonly used for mass; however, in engineering, weight is the gravitational force acting on a mass. Accurate conversion between kilogram, Newton, kilonewton, tonne, and pound units is essential for mechanical design, structural analysis, lifting equipment, fabrication, and industrial project calculations.
+
+What is Weight?
+
+Weight is the force produced by the gravitational attraction acting on an object. It depends on both the object's mass and the local gravitational acceleration. The relationship between mass and weight is expressed as:
+
+Weight Force (W) = Mass (m) × Gravitational Acceleration (g)
+
+Where:
+
+•  W: Weight force in Newton (N)
+•  m: Mass in kilogram (kg)
+•  g: Gravitational acceleration (9.80665 m/s² standard value)
+
+Mass and Force Difference
+
+Quantity   SI Unit   Engineering Meaning
+
+Mass   Kilogram (kg)   Amount of matter in an object
+
+Weight   Newton (N)   Gravitational force acting on mass
+
+Force   Newton (N)   Push or pull acting on an object
+
+Load   N or kN   Applied force considered in design calculations
+
+Standard Weight Conversion Factors
+
+Conversion   Equivalent Value   Common Application
+
+1 kg mass   9.80665 N   Mechanical and structural load calculations
+
+1 kilogram-force (kgf)   9.80665 N   Legacy engineering calculations
+
+1 kilonewton (kN)   1000 N   Structural and industrial equipment loads
+
+1 Metric Tonne (t)   1000 kg   Material handling and logistics
+
+1 Pound-force (lbf)   4.44822 N   Imperial mechanical systems
+
+Engineering Applications
+
+•  Structural load calculations for buildings, platforms, and support structures.
+•  Mechanical equipment foundation design and static loading analysis.
+•  Crane, hoist, lifting equipment and material handling calculations.
+•  Pressure vessel, tank and piping support load estimation.
+•  Steel fabrication and component weight estimation.
+•  Boiler, FGD, ESP and industrial equipment handling calculations.
+•  Transportation and logistics weight measurement.
+•  Manufacturing and machine design applications.
+
+Common Weight Conversion Mistakes
+
+•  Confusing kilogram mass (kg) with kilogram-force (kgf).
+•  Using tonnes as a force unit without converting to Newton or kilonewton.
+•  Ignoring gravitational acceleration while converting mass to force.
+•  Mixing Imperial pound (lb) and pound-force (lbf) units.
+•  Applying loads without considering design safety factors.
+
+Worked Engineering Example
+
+A mechanical component has a mass of 500 kg. Calculate the corresponding weight force under standard gravity.
+
+W = m × g
+
+W = 500 × 9.80665 = 4903.33 N
+
+Therefore, the component weight is approximately 4.90 kN. This conversion is commonly used for equipment supports, lifting arrangements, foundation loads, and structural design calculations.
+
+Summary
+
+Accurate weight and force conversion is essential in mechanical, structural, fabrication, and industrial engineering applications. Understanding the difference between mass and weight helps engineers select correct units, apply appropriate safety factors, and avoid errors in equipment design, load calculations, and project execution.
