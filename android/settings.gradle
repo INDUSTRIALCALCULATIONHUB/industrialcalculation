@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = 'Industrial Calculation Hub'
+rootProject.name = 'Industrial Calculations Hub'
 include ':app'

@@ -56,8 +56,12 @@ public final class AirDensityActivity extends Activity {
         content.setFocusableInTouchMode(true);
         scroll.addView(content);
 
-        addText(content, "Industrial Calculation Hub", 15, MUTED);
-        addText(content, "Air Density Calculator", 30, INK);
+        Button back = new Button(this, null, android.R.attr.borderlessButtonStyle);
+        back.setText(R.string.all_tools);
+        back.setAllCaps(false);
+        back.setOnClickListener(view -> finish());
+        content.addView(back);
+        addText(content, getString(R.string.air_density_title), 30, INK);
         addText(content, "Estimate dry-air density from altitude and air temperature.", 16, MUTED);
         altitude = addField(content, "Altitude (m)", "0 to 11,000", 1, false);
         temperature = addField(content, "Air temperature (°C)", "−50 to 60", 2, true);

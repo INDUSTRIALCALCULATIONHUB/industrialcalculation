@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Industrial Calculations Hub</string>
+    <string name="tools_title">Engineering tools</string>
+    <string name="air_density_title">Air Density Calculator</string>
+    <string name="unit_converters_title">Unit converters</string>
+    <string name="area_converter_title">Area Converter</string>
+    <string name="all_tools">All tools</string>
+</resources>

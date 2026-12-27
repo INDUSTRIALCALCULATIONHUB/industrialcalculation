@@ -2,23 +2,23 @@
 
 | Field | Value |
 | --- | --- |
-| App name | Industrial Calculation Hub |
+| App name | Industrial Calculations Hub |
 | Default language | English (United States) |
 | App category | Tools |
 | Package name | `com.industrialcalculation.hub` |
-| Version | 1.0 |
-| Version code | 1 |
+| Version | 1.1 |
+| Version code | 2 |
 | Support email | contact@industrialcalculation.com |
 | Website | https://industrialcalculation.com/ |
 | Privacy policy | https://industrialcalculation.com/android-privacy.html |
 
 ## Short description
 
-Calculate dry-air density from altitude and temperature, even offline.
+Calculate dry-air density and convert between 10 area units offline.
 
 ## Full description
 
-Industrial Calculation Hub includes an Air Density Calculator for preliminary HVAC, ventilation and engineering calculations.
+Industrial Calculations Hub includes an Air Density Calculator and an Area Converter for preliminary engineering calculations. Both tools work offline and update as you type.
 
 Enter altitude in metres and air temperature in degrees Celsius. The calculator updates as you type and shows dry-air density in kg/m³ to three decimal places.
 
@@ -29,19 +29,24 @@ Enter altitude in metres and air temperature in degrees Celsius. The calculator 
 
 The calculation assumes dry air and standard atmospheric pressure at the entered altitude. Use measured conditions and applicable project data for final engineering decisions.
 
+Area Converter shows equivalent values in square metres, square feet, square inches, square yards, square centimetres, square millimetres, square kilometres, square miles, acres and hectares.
+
 ## Release notes
 
-First release with the offline Air Density Calculator. Enter altitude and temperature to calculate dry-air density as you type.
+Includes Air Density Calculator and Area Converter. Calculate dry-air density from altitude and temperature or convert between 10 area units offline.
 
 ## Store assets
 
 - App icon in `icon-512.png`
 - Feature graphic in `feature-graphic.png`
+- Tool directory screenshot in `phone-tools.png`
+- Air Density Calculator screenshot in `phone-air-density.png`
+- Area Converter screenshot in `phone-area-converter.png`
 
 ## Upload checklist
 
 - Deploy the Android privacy policy to the URL above and verify it opens publicly.
-- In Play Console, create the app using the package name above and configure Play App Signing. Upload the signed version 1.0 bundle.
+- In Play Console, create the app using the package name above and configure Play App Signing. Upload the signed version 1.1 bundle.
 - Upload the icon, feature graphic and at least two screenshots of the Android app.
 - Complete the content rating questionnaire, target audience and distribution settings. The app has no ads or restricted screens. Its calculation is local and the release contains no analytics or data transmission, so the app itself collects and shares no user data. Review each Data safety answer in Play Console against the final release.
 - Use an internal or closed testing track to verify installation and behavior before submitting the production release.
