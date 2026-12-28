@@ -15,10 +15,13 @@ def websiteAssets = tasks.register('bundleWebsiteTools', Sync) {
     from(rootProject.projectDir.parentFile) {
         include toolPages
         include 'apc-*.html', 'air-pollution-control-calculators.html'
+        include 'engineering-*.html', 'fabrication-bom-creator.html'
+        exclude 'engineering-reference-data.html'
         include 'android-privacy.html', 'style.css', 'favicon.png',
                 'assets/js/converter-results.js', 'assets/js/transition-geometry.js',
                 'assets/js/rectangle-round-transition.js', 'assets/js/secondary-transition-tools.js',
-                'assets/js/apc-tools.js', 'assets/js/apc-calculator.js',
+                'assets/js/apc-tools.js', 'assets/js/apc-calculator.js', 'assets/js/engineering-tools.js',
+                'assets/js/fabrication-bom.js',
                 'assets/css/shared-typography.css', 'assets/css/apc-tools.css',
                 'assets/fonts/inter.ttf', 'assets/fonts/inter-OFL.txt',
                 'assets/brand/industrial-calculation-hub-mark.svg',
@@ -34,7 +37,7 @@ def websiteAssets = tasks.register('bundleWebsiteTools', Sync) {
                 'assets/illustrations/silo-bunker-sizing-calculator-v2.png',
                 'assets/illustrations/thermal-expansion-calculator-v1.png',
                 'assets/illustrations/hero-industrial-blueprint-v2.png'
-        filesMatching(toolPages + ['apc-*.html', 'air-pollution-control-calculators.html']) {
+        filesMatching(toolPages + ['apc-*.html', 'air-pollution-control-calculators.html', 'engineering-*.html', 'fabrication-bom-creator.html']) {
             filter { String line ->
                 return line
                         .replaceAll(/<script defer src="assets\/js\/site-search\.js[^"]*"><\/script>/, '')
@@ -76,8 +79,8 @@ android {
         applicationId 'com.industrialcalculation.hub'
         minSdk 24
         targetSdk 36
-        versionCode 12
-        versionName '2.1'
+        versionCode 15
+        versionName '2.4'
     }
 
     compileOptions {

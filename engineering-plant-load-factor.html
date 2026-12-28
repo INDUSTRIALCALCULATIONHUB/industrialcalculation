@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plant Load Factor Calculator | Industrial Calculation Hub</title>
+  <meta name="description" content="Compare generated energy with maximum energy over the period.">
+  <link rel="canonical" href="https://industrialcalculation.com/engineering-plant-load-factor.html">
+  <link rel="icon" href="assets/brand/industrial-calculation-hub-mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/css/apc-tools.css">
+  <script defer src="assets/js/engineering-tools.js"></script>
+  <script defer src="assets/js/apc-calculator.js"></script>
+</head>
+<body class="public-page">
+  <div class="site-frame">
+    <header class="public-header">
+      <a class="brand" href="index.html">
+        <img class="brand__mark" src="assets/brand/industrial-calculation-hub-mark.svg" alt="">
+        <span class="brand__name"><strong>Industrial</strong><span>Calculation Hub</span></span>
+      </a>
+      <a class="header-search" href="engineering-calculators-directory.html">Engineering tools</a>
+    </header>
+    <main class="tool-page-main">
+      <section class="tool-page-hero">
+        <p class="tool-page-breadcrumb"><a href="index.html#tools">Tools</a> / <a href="engineering-calculators-directory.html#engineering-10">Boiler &amp; Power Plant Engineering</a></p>
+        <h1>Plant Load Factor Calculator</h1>
+        <p class="tool-page-summary">Compare generated energy with maximum energy over the period.</p>
+      </section>
+      <div class="tool-workspace">
+        <section class="section converter-panel calculator-panel" aria-labelledby="inputs-heading">
+          <h2 id="inputs-heading">Inputs</h2>
+          <p>Replace the example values with your data.</p>
+          <form id="apc-form">
+            <div id="apc-inputs" class="apc-inputs"></div>
+            <button class="apc-reset" type="reset">Reset example</button>
+          </form>
+          <p class="apc-error" id="apc-error" role="status"></p>
+          <div id="apc-results" class="result-box" aria-live="polite" aria-atomic="true"></div>
+          <noscript><p>Enable JavaScript to use the calculator.</p></noscript>
+        </section>
+        <aside class="converter-sidebar calculator-sidebar" aria-labelledby="basis-heading">
+          <section class="calculator-sidebar__section">
+            <h2 id="basis-heading">Calculation basis</h2>
+            <span class="apc-formula" id="engineering-formula">Load factor = 100E/(P rated × hours)</span>
+            <p>Use the same gross or net basis for capacity and generation.</p>
+            <a class="inline-link" href="https://www.energy.gov/sites/default/files/2014/05/f15/steamhandbook.pdf">US Department of Energy Boiler Energy Efficiency Handbook</a>
+          </section>
+        </aside>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <nav class="footer-nav" aria-label="Legal and support navigation">
+        <a href="index.html">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy</a><a href="disclaimer.html">Disclaimer</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>

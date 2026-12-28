@@ -1,280 +1,75 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-<meta charset="utf-8"><meta name="robots" content="noindex,follow">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Fabrication BOM Creator | Industrial Calculation Hub</title>
-
-<meta name="description" content="Create fabrication BOM and export to Excel">
-<meta name="keywords" content="BOM creator, fabrication BOM">
-
-<!-- CMP -->
-<script async src="https://fundingchoicesmessages.google.com/i/pub-1658062441623612?ers=1"></script>
-
-<!-- AdSense -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1658062441623612"
-crossorigin="anonymous"></script>
-
-<link rel="stylesheet" href="style.css">
-    
-<link rel="icon" type="image/svg+xml" href="assets/brand/industrial-calculation-hub-mark.svg?v=20260824-colors">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fabrication BOM Creator | Industrial Calculation Hub</title>
+  <meta name="description" content="Build a fabrication bill of materials, calculate line and total mass, and export a CSV.">
+  <link rel="canonical" href="https://industrialcalculation.com/fabrication-bom-creator.html">
+  <link rel="icon" href="assets/brand/industrial-calculation-hub-mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/css/apc-tools.css">
+  <script defer src="assets/js/fabrication-bom.js"></script>
 </head>
-
-<body>
-
-<!-- ================= TOP BAR (2 LINES) ================= -->
-<div class="topbar">
-
-    <div class="topbar-line">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="disclaimer.html">Disclaimer</a>
-        <a href="terms.html">Terms</a>
-    </div>
-
-    <div class="topbar-line">
-        <a href="index.html#tools">Engineering Tools</a>
-        <a href="index.html#tools">Unit Conversion</a>
-        <a href="index.html#knowledge">Engineering Knowledge</a>
-    </div>
-
-</div>
-
-
-<div class="wrapper">
-
-<div class="header">
-    <h1>Fabrication BOM Creator</h1>
-</div>
-
-
-    
-
-<!-- ================= INPUT ================= -->
-<div class="section">
-
-<div class="bom-form">
-
-...
-(all input fields)
-
-</div>
-
-<div class="bom-buttons">
-<button onclick="addItem()">Add Item</button>
-<button onclick="exportCSV()">Export CSV</button>
-<button onclick="clearAll()">Clear</button>
-</div>
-
-</div>
-
-<!-- ================= TABLE ================= -->
-<div class="section">
-
-<table id="bomTable" class="result-table"></table>
-
-<h3>Total Weight:
-<span id="totalWeight">0</span> kg
-</h3>
-
-</div>
-
-</div>
-
-<!-- ================= DATALISTS ================= -->
-
-<datalist id="descriptionList">
-<option value="Cone Plate">
-<option value="Pipe">
-<option value="Angle">
-<option value="Channel">
-<option value="Beam">
-<option value="Rod">
-<option value="Flange">
-</datalist>
-
-<datalist id="materialList"></datalist>
-
-
-
-<!-- ================= FOOTER (2 LINES) ================= -->
-<div class="footer">
-
-    <div>© 2026 Industrial Calculation Hub | Engineering Tools Portal</div>
-
-    <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="disclaimer.html">Disclaimer</a>
-        <a href="terms.html">Terms</a>
-    </div>
-
-</div>
-
-    
-<!-- ================= SCRIPT ================= -->
-<script>
-
-let bomData = [];
-let MATERIAL_DB = {};
-
-/* ================= ADD ITEM ================= */
-function addItem() {
-
-    let qty = document.getElementById("qty").value;
-    let description = document.getElementById("description").value;
-    let material = document.getElementById("material").value;
-    let thk = document.getElementById("thk").value;
-    let length = document.getElementById("length").value;
-    let width = document.getElementById("width").value;
-    let weight = document.getElementById("weight").value;
-
-    if (!description || !qty) {
-        alert("Description and Quantity required");
-        return;
-    }
-
-    bomData.push({
-        qty,
-        description,
-        material,
-        thk,
-        length,
-        width,
-        weight
-    });
-
-    renderTable();
-    clearInputs();
-}
-
-/* ================= RENDER TABLE ================= */
-function renderTable() {
-
-    let html = `
-    <tr>
-        <th>SR</th>
-        <th>QTY</th>
-        <th>DESCRIPTION</th>
-        <th>MATERIAL</th>
-        <th>THK</th>
-        <th>LENGTH</th>
-        <th>WIDTH</th>
-        <th>UNIT WT</th>
-    </tr>`;
-
-    let total = 0;
-
-    bomData.forEach((row, i) => {
-
-        total += Number(row.weight) || 0;
-
-        html += `
-        <tr>
-            <td>${i + 1}</td>
-            <td>${row.qty}</td>
-            <td>${row.description}</td>
-            <td>${row.material}</td>
-            <td>${row.thk}</td>
-            <td>${row.length}</td>
-            <td>${row.width}</td>
-            <td>${row.weight}</td>
-        </tr>`;
-    });
-
-    document.getElementById("bomTable").innerHTML = html;
-    document.getElementById("totalWeight").innerText = total.toFixed(2);
-}
-
-/* ================= CLEAR INPUTS ================= */
-function clearInputs() {
-
-    document.getElementById("qty").value = "";
-    document.getElementById("description").value = "";
-    document.getElementById("material").value = "";
-    document.getElementById("thk").value = "";
-    document.getElementById("length").value = "";
-    document.getElementById("width").value = "";
-    document.getElementById("weight").value = "";
-}
-
-/* ================= EXPORT CSV ================= */
-function exportCSV() {
-
-    if (bomData.length === 0) {
-        alert("No data to export");
-        return;
-    }
-
-    let csv = "Qty,Description,Material,THK,Length,Width,Weight\n";
-
-    bomData.forEach(row => {
-        csv += `${row.qty},${row.description},${row.material},${row.thk},${row.length},${row.width},${row.weight}\n`;
-    });
-
-    let blob = new Blob([csv], { type: "text/csv" });
-    let url = URL.createObjectURL(blob);
-
-    let a = document.createElement("a");
-    a.href = url;
-    a.download = "fabrication_bom.csv";
-    a.click();
-}
-
-/* ================= CLEAR ALL ================= */
-function clearAll() {
-    bomData = [];
-    renderTable();
-}
-
-/* ================= LOAD MATERIAL DB ================= */
-
-/* LOAD MATERIAL DB */
-
-fetch("./material-db.json")
-.then(res => res.json())
-.then(data => {
-
-    MATERIAL_DB = data;
-
-    let materialList = document.getElementById("materialList");
-    materialList.innerHTML = "";
-
-    function addMaterials(section){
-
-        if(!section || !section.items) return;
-
-        section.items.forEach(item=>{
-
-            let opt=document.createElement("option");
-            opt.value=item.grade;
-            materialList.appendChild(opt);
-
-        });
-
-    }
-
-    addMaterials(MATERIAL_DB.plate_sheet_material_recommended);
-    addMaterials(MATERIAL_DB.pipe_material_recommended);
-    addMaterials(MATERIAL_DB.angle_material_recommended);
-    addMaterials(MATERIAL_DB.channel_material_recommended);
-    addMaterials(MATERIAL_DB.beam_material_recommended);
-    addMaterials(MATERIAL_DB.round_bar_material_recommended);
-
-    console.log("Material DB loaded");
-
-})
-.catch(err=>console.error(err));
-
-
-</script>
-
-
+<body class="public-page">
+  <div class="site-frame">
+    <header class="public-header">
+      <a class="brand" href="index.html">
+        <img class="brand__mark" src="assets/brand/industrial-calculation-hub-mark.svg" alt="">
+        <span class="brand__name"><strong>Industrial</strong><span>Calculation Hub</span></span>
+      </a>
+      <a class="header-search" href="engineering-calculators-directory.html">Engineering tools</a>
+    </header>
+    <main class="tool-page-main">
+      <section class="tool-page-hero">
+        <p class="tool-page-breadcrumb"><a href="index.html#tools">Tools</a> / <a href="engineering-calculators-directory.html#engineering-5">Mechanical &amp; Fabrication Engineering</a></p>
+        <h1>Fabrication BOM Creator</h1>
+        <p class="tool-page-summary">Build a fabrication bill of materials, calculate line and total mass, and export a CSV.</p>
+      </section>
+      <div class="tool-workspace">
+        <section class="section converter-panel calculator-panel">
+          <h2>Add a line item</h2>
+          <form id="bom-form">
+            <div class="apc-inputs">
+              <div><label for="bom-description">Description</label><input id="bom-description" maxlength="160" required></div>
+              <div><label for="bom-material">Material</label><input id="bom-material" maxlength="100"></div>
+              <div><label for="bom-quantity">Quantity</label><input id="bom-quantity" type="number" min="1" max="1000000000" step="1" value="1" required></div>
+              <div><label for="bom-unit-mass">Unit mass (kg)</label><input id="bom-unit-mass" type="number" min="0" max="1000000000" step="any" required></div>
+              <div><label for="bom-thickness">Thickness (mm, optional)</label><input id="bom-thickness" type="number" min="0" step="any"></div>
+              <div><label for="bom-length">Length (mm, optional)</label><input id="bom-length" type="number" min="0" step="any"></div>
+              <div><label for="bom-width">Width (mm, optional)</label><input id="bom-width" type="number" min="0" step="any"></div>
+            </div>
+            <p id="bom-preview" class="result-box" aria-live="polite"></p>
+            <button class="apc-reset" type="submit">Add item</button>
+          </form>
+        </section>
+        <aside class="converter-sidebar calculator-sidebar">
+          <section class="calculator-sidebar__section">
+            <h2>Bill of materials</h2>
+            <p>Enter the mass of one piece. Each line mass equals quantity × unit mass.</p>
+            <p>Calculate unit mass using the <a href="engineering-calculators-directory.html#engineering-5">fabrication weight tools</a>.</p>
+            <p id="bom-total" aria-live="polite">Total mass: 0 kg</p>
+            <button class="apc-reset" type="button" id="bom-export" disabled>Download CSV</button>
+          </section>
+        </aside>
+      </div>
+      <section class="section">
+        <h2>Line items</h2>
+        <div class="result-table-wrap" style="overflow-x:auto">
+          <table class="result-table">
+            <thead><tr><th scope="col">Description</th><th scope="col">Material</th><th scope="col">Qty</th><th scope="col">Dimensions (mm)</th><th scope="col">Unit mass (kg)</th><th scope="col">Line mass (kg)</th><th scope="col">Action</th></tr></thead>
+            <tbody id="bom-items"></tbody>
+          </table>
+        </div>
+        <p id="bom-empty">No line items yet.</p>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <nav class="footer-nav" aria-label="Legal and support navigation">
+        <a href="index.html">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy</a><a href="disclaimer.html">Disclaimer</a>
+      </nav>
+    </footer>
+  </div>
 </body>
 </html>

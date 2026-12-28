@@ -13,3 +13,6 @@
 .apc-formula { display: block; line-height: 1.8; font: inherit; overflow-wrap: anywhere; }
 [data-theme="dark"] .apc-inputs input { color: var(--app-text); background: var(--app-panel); border-color: var(--app-line); }
 [data-theme="dark"] .apc-error { color: #ffb19c; }
+.apc-inputs select, .apc-mode select { display: block; width: 100%; min-height: 44px; padding: .55rem; font: inherit; color: var(--ink-strong); background: var(--surface, white); border: 1px solid var(--edge); border-radius: .45rem; }
+.apc-mode { display: block; max-width: 24rem; margin-bottom: 1rem; font-weight: 650; }
+[data-theme="dark"] .apc-inputs select, [data-theme="dark"] .apc-mode select { color: var(--app-text); background: var(--app-panel); border-color: var(--app-line); }

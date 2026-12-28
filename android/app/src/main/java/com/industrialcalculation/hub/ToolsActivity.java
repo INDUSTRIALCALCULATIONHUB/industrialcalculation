@@ -30,19 +30,19 @@ public final class ToolsActivity extends Activity {
     private static final String ASSET_HOST = "appassets.androidplatform.net";
     private static final String SITE_HOST = "industrialcalculation.com";
     private static final String HOME_PAGE = "https://" + ASSET_HOST + "/calculator-tools.html";
-    private static final int SAVE_PLATE_DXF = 40;
-    private static final int MAX_DXF_SIZE = 2 * 1024 * 1024;
+    private static final int SAVE_DOCUMENT = 40;
+    private static final int MAX_EXPORT_SIZE = 2 * 1024 * 1024;
 
     private WebView web;
-    private File pendingDxf;
+    private File pendingExport;
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         if (state != null) {
-            String pendingName = state.getString("pendingDxf");
-            if (pendingName != null && pendingName.matches("plate-export-[0-9]+\\.dxf")) {
-                pendingDxf = new File(getCacheDir(), pendingName);
+            String pendingName = state.getString("pendingExport");
+            if (pendingName != null && pendingName.matches("tool-export-[0-9]+\\.(dxf|csv)")) {
+                pendingExport = new File(getCacheDir(), pendingName);
             }
         }
         FrameLayout content = new FrameLayout(this);
@@ -183,10 +183,24 @@ public final class ToolsActivity extends Activity {
     private final class PlateExport {
         @JavascriptInterface
         public void saveDxf(String drawing) {
-            if (drawing == null || drawing.length() > MAX_DXF_SIZE
+            if (drawing == null || drawing.length() > MAX_EXPORT_SIZE
                     || !drawing.startsWith("0\nSECTION\n2\nHEADER\n")
                     || !drawing.endsWith("0\nEOF\n")) return;
-            runOnUiThread(() -> chooseDxfDestination(drawing));
+            runOnUiThread(() -> chooseExportDestination(drawing, plateExportName(), "application/dxf", ".dxf"));
+        }
+
+        @JavascriptInterface
+        public void saveBomCsv(String csv) {
+            if (csv == null || csv.length() > MAX_EXPORT_SIZE
+                    || !csv.startsWith("Description,Material,Quantity,")) return;
+            runOnUiThread(() -> {
+                String url = web.getUrl();
+                if (url == null) return;
+                Uri uri = Uri.parse(url);
+                if (isLocal(uri) && "/fabrication-bom-creator.html".equals(uri.getPath())) {
+                    chooseExportDestination(csv, "fabrication_bom.csv", "text/csv", ".csv");
+                }
+            });
         }
 
         @JavascriptInterface
@@ -204,51 +218,51 @@ public final class ToolsActivity extends Activity {
         }
     }
 
-    private void chooseDxfDestination(String drawing) {
-        String name = plateExportName();
-        if (name == null || isFinishing() || pendingDxf != null) return;
+    private void chooseExportDestination(String payload, String name, String mimeType, String suffix) {
+        if (name == null || isFinishing() || pendingExport != null) return;
         try {
-            pendingDxf = File.createTempFile("plate-export-", ".dxf", getCacheDir());
-            try (OutputStream out = new FileOutputStream(pendingDxf)) {
-                out.write(drawing.getBytes(StandardCharsets.UTF_8));
+            pendingExport = File.createTempFile("tool-export-", suffix, getCacheDir());
+            try (OutputStream out = new FileOutputStream(pendingExport)) {
+                out.write(payload.getBytes(StandardCharsets.UTF_8));
             }
             Intent picker = new Intent(Intent.ACTION_CREATE_DOCUMENT)
                     .addCategory(Intent.CATEGORY_OPENABLE)
-                    .setType("application/dxf")
+                    .setType(mimeType)
                     .putExtra(Intent.EXTRA_TITLE, name);
-            startActivityForResult(picker, SAVE_PLATE_DXF);
+            startActivityForResult(picker, SAVE_DOCUMENT);
         } catch (IOException | ActivityNotFoundException failure) {
-            clearPendingDxf();
-            Toast.makeText(this, R.string.plate_export_failed, Toast.LENGTH_SHORT).show();
+            clearPendingExport();
+            Toast.makeText(this, ".csv".equals(suffix) ? R.string.bom_export_failed : R.string.plate_export_failed, Toast.LENGTH_SHORT).show();
         }
     }
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode != SAVE_PLATE_DXF || pendingDxf == null) return;
+        if (requestCode != SAVE_DOCUMENT || pendingExport == null) return;
+        boolean csv = pendingExport.getName().endsWith(".csv");
         try {
             if (resultCode == RESULT_OK && data != null && data.getData() != null) {
-                try (InputStream in = new FileInputStream(pendingDxf);
+                try (InputStream in = new FileInputStream(pendingExport);
                      OutputStream out = getContentResolver().openOutputStream(data.getData(), "wt")) {
-                    if (out == null) throw new IOException("No output stream for DXF");
+                    if (out == null) throw new IOException("No output stream for export");
                     byte[] buffer = new byte[8192];
                     int count;
                     while ((count = in.read(buffer)) != -1) out.write(buffer, 0, count);
                 }
-                Toast.makeText(this, R.string.plate_export_saved, Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, csv ? R.string.bom_export_saved : R.string.plate_export_saved, Toast.LENGTH_SHORT).show();
             }
         } catch (IOException | SecurityException failure) {
-            Toast.makeText(this, R.string.plate_export_failed, Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, csv ? R.string.bom_export_failed : R.string.plate_export_failed, Toast.LENGTH_SHORT).show();
         } finally {
-            clearPendingDxf();
+            clearPendingExport();
         }
     }
 
-    private void clearPendingDxf() {
-        if (pendingDxf != null) {
-            pendingDxf.delete();
-            pendingDxf = null;
+    private void clearPendingExport() {
+        if (pendingExport != null) {
+            pendingExport.delete();
+            pendingExport = null;
         }
     }
 
@@ -256,7 +270,7 @@ public final class ToolsActivity extends Activity {
     protected void onSaveInstanceState(Bundle state) {
         super.onSaveInstanceState(state);
         web.saveState(state);
-        if (pendingDxf != null) state.putString("pendingDxf", pendingDxf.getName());
+        if (pendingExport != null) state.putString("pendingExport", pendingExport.getName());
     }
 
     @Override
@@ -271,7 +285,7 @@ public final class ToolsActivity extends Activity {
 
     @Override
     protected void onDestroy() {
-        if (isFinishing()) clearPendingDxf();
+        if (isFinishing()) clearPendingExport();
         setContentView(new View(this));
         web.destroy();
         super.onDestroy();

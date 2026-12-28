@@ -15,6 +15,7 @@
     ["duct-flow-calculator.html", "Duct Flow Calculator", "Airflow, velocity and size for rectangular and circular ducts", "↝", "Engineering"],
     ["duct-weight.html", "Duct Weight Calculator", "Sheet area, weight per metre and total duct weight", "▤", "Engineering"],
     ["flange-weight.html", "Flange Weight Calculator", "Rectangular and circular flange weight", "◉", "Engineering"],
+    ["fabrication-bom-creator.html", "Fabrication BOM Creator", "Build a bill of materials and export a CSV", "▤", "Engineering"],
     ["heat-transfer.html", "Heat Transfer Calculator", "Conduction through a wall and insulation layer", "Δ", "Engineering"],
     ["hopper-valley-angle-calculator.html", "Hopper Valley Angle Calculator", "Valley angle from two hopper wall slopes", "∠", "Engineering"],
     ["pipe-flow-calculator.html", "Pipe Flow Rate Calculator", "Flow rate, velocity and internal pipe diameter", "⌁", "Engineering"],
@@ -34,6 +35,25 @@
   ];
   var apcCategory = "Air Pollution Control";
   var apcGroups = ["Electrostatic Precipitator (ESP)", "Bag Filter", "Cyclone Separator", "General APC"];
+  var engineeringGroups = ["Basic Engineering & Geometry", "Fluid Mechanics", "Thermal Engineering",
+    "Mechanical & Fabrication Engineering", "Fans & Blowers", "Flue Gas Desulphurization (FGD)",
+    "Material Handling Systems", "Boiler & Power Plant Engineering", "Industrial Chimney & Duct Design",
+    "Structural Engineering", "Electrical Engineering", "Other Engineering"];
+  var conversionGroups = ["Basic Units", "Advanced Units"];
+  var existingGroups = {
+    "air-density.html": "Fluid Mechanics",
+    "duct-flow-calculator.html": "Fluid Mechanics",
+    "pipe-flow-calculator.html": "Fluid Mechanics",
+    "pump-power-calculator.html": "Fluid Mechanics",
+    "heat-transfer.html": "Thermal Engineering",
+    "thermal-expansion.html": "Thermal Engineering",
+    "plate-weight.html": "Mechanical & Fabrication Engineering",
+    "duct-weight.html": "Mechanical & Fabrication Engineering",
+    "flange-weight.html": "Mechanical & Fabrication Engineering",
+    "hopper-valley-angle-calculator.html": "Material Handling Systems",
+    "silo-bunker-sizing.html": "Material Handling Systems",
+    "fabrication-bom-creator.html": "Mechanical & Fabrication Engineering"
+  };
   var tabs = [
     ["home", "⌂", "Home"], ["tools", "▦", "Tools"], ["history", "◷", "History"],
     ["favorites", "☆", "Favorites"], ["settings", "⚙", "Settings"]
@@ -188,15 +208,19 @@
           button.setAttribute("aria-pressed", String(button.textContent === category));
         });
         var toolList = document.getElementById("app-tools");
-        if (category === apcCategory) {
+        var groups = category === apcCategory ? apcGroups
+          : category === "Engineering" ? engineeringGroups
+          : category === "Unit Converters" ? conversionGroups
+          : null;
+        if (groups) {
           toolList.textContent = "";
-          apcGroups.forEach(function (group) {
+          groups.forEach(function (group) {
             var heading = document.createElement("h2");
             heading.textContent = group;
             toolList.appendChild(heading);
             var list = document.createElement("div");
             toolList.appendChild(list);
-            renderCards(tools.filter(function (tool) { return tool[5] === group; }), list, "");
+            renderCards(tools.filter(function (tool) { return tool[4] === category && tool[5] === group; }), list, "");
           });
           return;
         }
@@ -230,6 +254,18 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    tools.forEach(function (entry) {
+      if (entry[4] === "Engineering") entry[5] = existingGroups[entry[0]] || "Other Engineering";
+      if (entry[4] === "Unit Converters") entry[5] = "Basic Units";
+    });
+    if (window.EngineeringTools) {
+      tools = tools.concat(window.EngineeringTools.map(function (entry) {
+        var section = Number(entry.id.split(".")[0]);
+        var units = section === 1;
+        return [entry.file, entry.title, entry.description, units ? "↔" : "◇",
+          units ? "Unit Converters" : "Engineering", units ? "Advanced Units" : engineeringGroups[section - (section < 7 ? 2 : 3)]];
+      }));
+    }
     if (window.ApcTools) {
       tools = tools.concat(window.ApcTools.map(function (entry) {
         return [entry.file, entry.title, entry.description, "≋", apcCategory, apcGroups[Number(entry.id.split(".")[1]) - 1]];
@@ -243,7 +279,7 @@
       return;
     }
     var file = location.pathname.split("/").pop();
-    if (file === "air-pollution-control-calculators.html") {
+    if (file === "air-pollution-control-calculators.html" || file === "engineering-calculators-directory.html") {
       document.body.classList.add("app-tool");
       navigation(true);
       return;
