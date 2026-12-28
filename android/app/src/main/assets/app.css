@@ -116,9 +116,11 @@ body.app-home, body.app-tool {
   background: var(--app-soft);
   border-radius: 8px;
 }
-.app-categories { display: flex; margin: 0 -4px; }
-.app-categories a { flex: 1; margin: 0 4px; text-align: center; padding: 12px 6px; font-weight: 700; }
+.app-categories { display: flex; flex-wrap: wrap; margin: 0 -4px; }
+.app-categories a { flex: 1 0 120px; margin: 0 4px 8px; text-align: center; padding: 12px 6px; font-weight: 700; }
 .app-categories span { display: block; color: var(--app-primary); font-size: 26px; }
+#app-recent .section-heading h1 { font-size: 1rem; }
+#app-recents a { display: inline-flex; align-items: center; min-height: 44px; color: var(--app-primary); font-weight: 600; }
 .app-filters { display: flex; flex-wrap: wrap; margin: 0 0 12px; }
 .app-filters button {
   min-height: 40px;
@@ -193,7 +195,8 @@ body.app-tool {
   border-color: var(--app-line);
   min-height: 44px;
 }
-.app-tool .result-box > .result-card, .app-tool .result-box .converter-results__heading {
+.app-tool .result-box > .result-card, .app-tool .result-box .converter-results__heading,
+.app-tool .calculator-panel .result-card h3 {
   background: var(--app-result);
   border-color: var(--app-line);
   color: var(--app-result-text);
@@ -203,3 +206,18 @@ body.app-tool {
 [data-theme="dark"] .app-tool .result-table, [data-theme="dark"] .app-tool .result-table th,
 [data-theme="dark"] .app-tool .result-table td { background: var(--app-panel); color: var(--app-text); }
 .app-tool .result-table-wrap { overflow-x: auto; }
+
+.app-tool.transition-tool-page .transition-field-grid input,
+.app-tool.transition-tool-page .transition-summary div {
+  color: var(--app-text);
+  background: var(--app-panel);
+}
+.app-tool.transition-tool-page .transition-actions button {
+  color: var(--app-bg);
+  background: var(--app-primary);
+}
+@media print {
+  .app-nav { display: none !important; }
+  .app-tool.transition-tool-page .site-frame { max-width: none; padding: 0; }
+  .app-tool.transition-tool-page .transition-table-wrap { max-height: none; overflow: visible; }
+}

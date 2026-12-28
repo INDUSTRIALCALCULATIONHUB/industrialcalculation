@@ -1,8 +1,30 @@
 (function () {
   "use strict";
 
+  var platePage = /^\/(?:rectangle-to-round-transition|rectangle-to-rectangle-transition|round-to-round-reducer)\.html$/.test(location.pathname);
+  if (platePage && !Array.prototype.flatMap) {
+    Object.defineProperty(Array.prototype, "flatMap", {
+      value: function (callback) {
+        return Array.prototype.concat.apply([], this.map(callback));
+      }
+    });
+  }
+
   var tools = [
     ["air-density.html", "Air Density Calculator", "Dry-air density from altitude and temperature", "ρ", "Engineering"],
+    ["duct-flow-calculator.html", "Duct Flow Calculator", "Airflow, velocity and size for rectangular and circular ducts", "↝", "Engineering"],
+    ["duct-weight.html", "Duct Weight Calculator", "Sheet area, weight per metre and total duct weight", "▤", "Engineering"],
+    ["flange-weight.html", "Flange Weight Calculator", "Rectangular and circular flange weight", "◉", "Engineering"],
+    ["heat-transfer.html", "Heat Transfer Calculator", "Conduction through a wall and insulation layer", "Δ", "Engineering"],
+    ["hopper-valley-angle-calculator.html", "Hopper Valley Angle Calculator", "Valley angle from two hopper wall slopes", "∠", "Engineering"],
+    ["pipe-flow-calculator.html", "Pipe Flow Rate Calculator", "Flow rate, velocity and internal pipe diameter", "⌁", "Engineering"],
+    ["plate-weight.html", "Plate or Sheet Weight Calculator", "Plate and sheet weight by dimensions and material", "▭", "Engineering"],
+    ["pump-power-calculator.html", "Pump Motor Selection Calculator", "Hydraulic power, motor input power and motor rating", "◍", "Engineering"],
+    ["silo-bunker-sizing.html", "Silo & Bunker Sizing Calculator", "Storage volume and effective capacity", "◒", "Engineering"],
+    ["thermal-expansion.html", "Thermal Expansion Calculator", "Linear expansion or contraction with temperature", "↔", "Engineering"],
+    ["rectangle-to-round-transition.html", "Rectangle / Square-to-Round", "Live transition drawings and dimensioned DXF", "⌗", "Plate Development"],
+    ["rectangle-to-rectangle-transition.html", "Rectangle-to-Rectangle", "Four developed plates for centered or offset openings", "⌗", "Plate Development"],
+    ["round-to-round-reducer.html", "Round-to-Round Reducer", "One developed plate for concentric or offset round reducers", "⌗", "Plate Development"],
     ["area-conversion.html", "Area Converter", "Square units, acres and hectares", "□", "Unit Converters"],
     ["length-conversion.html", "Length Converter", "Metric and imperial distance units", "↔", "Unit Converters"],
     ["pressure-conversion.html", "Pressure Converter", "Pascal, bar, psi and column units", "◌", "Unit Converters"],
@@ -10,6 +32,8 @@
     ["volume-conversion.html", "Volume Converter", "Cubic units, litres, gallons and barrels", "◫", "Unit Converters"],
     ["weight-conversion.html", "Weight & Force Converter", "Mass and force at standard gravity", "⚖", "Unit Converters"]
   ];
+  var apcCategory = "Air Pollution Control";
+  var apcGroups = ["Electrostatic Precipitator (ESP)", "Bag Filter", "Cyclone Separator", "General APC"];
   var tabs = [
     ["home", "⌂", "Home"], ["tools", "▦", "Tools"], ["history", "◷", "History"],
     ["favorites", "☆", "Favorites"], ["settings", "⚙", "Settings"]
@@ -131,16 +155,23 @@
     if (page === "home") {
       screen.innerHTML = '<div class="app-hero"><label class="app-search"><span aria-hidden="true">⌕</span><input type="search" placeholder="Search calculators and converters" aria-label="Search calculators and converters"></label></div>' +
         '<section id="app-search-results" hidden><h1>Search results</h1><div id="app-matches"></div></section>' +
-        '<section id="app-recent"><div class="section-heading"><h1>Recent tools</h1><a href="#history">View all ›</a></div><div id="app-recents"></div></section>' +
-        '<section id="app-categories"><h2>Calculation categories</h2><div class="app-categories"><a href="#tools" data-category="Engineering"><span aria-hidden="true">ρ</span>Engineering</a><a href="#tools" data-category="Unit Converters"><span aria-hidden="true">↔</span>Unit Converters</a></div></section>';
-      renderCards(history().slice(0, 2), document.getElementById("app-recents"), "Tools you open will appear here.");
+        '<section id="app-categories"><h2>Calculation categories</h2><div class="app-categories"><a href="#tools" data-category="Engineering"><span aria-hidden="true">ρ</span>Engineering</a><a href="#tools" data-category="Unit Converters"><span aria-hidden="true">↔</span>Unit Converters</a><a href="#tools" data-category="Plate Development"><span aria-hidden="true">⌗</span>Plate Development</a><a href="#tools" data-category="Air Pollution Control"><span aria-hidden="true">≋</span>Air Pollution Control</a></div></section>' +
+        '<section id="app-recent"><div class="section-heading"><h1>Recent tools</h1><a href="#history">View all ›</a></div><div id="app-recents"></div></section>';
+      var lastTool = history()[0];
+      document.getElementById("app-recent").hidden = !lastTool;
+      if (lastTool) {
+        var recentLink = document.createElement("a");
+        recentLink.href = lastTool[0];
+        recentLink.textContent = lastTool[1];
+        document.getElementById("app-recents").appendChild(recentLink);
+      }
       screen.querySelector("input").addEventListener("input", function () {
         var term = this.value.trim().toLowerCase();
         document.getElementById("app-search-results").hidden = !term;
-        document.getElementById("app-recent").hidden = !!term;
+        document.getElementById("app-recent").hidden = !!term || !lastTool;
         document.getElementById("app-categories").hidden = !!term;
         renderCards(tools.filter(function (tool) {
-          return (tool[1] + " " + tool[2]).toLowerCase().indexOf(term) !== -1;
+          return (tool[1] + " " + tool[2] + " " + tool[4] + " " + (tool[5] || "")).toLowerCase().indexOf(term) !== -1;
         }), document.getElementById("app-matches"), "No matching tools.");
       });
       Array.prototype.forEach.call(screen.querySelectorAll("[data-category]"), function (link) {
@@ -150,14 +181,26 @@
       });
     } else if (page === "tools") {
       screen.innerHTML = '<h1>Tools</h1><div class="app-filters" aria-label="Filter tools">' +
-        '<button type="button">All</button><button type="button">Engineering</button><button type="button">Unit Converters</button></div><div id="app-tools"></div>';
+        '<button type="button">All</button><button type="button">Engineering</button><button type="button">Unit Converters</button><button type="button">Plate Development</button><button type="button">Air Pollution Control</button></div><div id="app-tools"></div>';
       var buttons = screen.querySelectorAll(".app-filters button");
       function filter(category) {
         Array.prototype.forEach.call(buttons, function (button) {
           button.setAttribute("aria-pressed", String(button.textContent === category));
         });
-        renderCards(tools.filter(function (tool) { return category === "All" || tool[4] === category; }),
-          document.getElementById("app-tools"), "");
+        var toolList = document.getElementById("app-tools");
+        if (category === apcCategory) {
+          toolList.textContent = "";
+          apcGroups.forEach(function (group) {
+            var heading = document.createElement("h2");
+            heading.textContent = group;
+            toolList.appendChild(heading);
+            var list = document.createElement("div");
+            toolList.appendChild(list);
+            renderCards(tools.filter(function (tool) { return tool[5] === group; }), list, "");
+          });
+          return;
+        }
+        renderCards(tools.filter(function (tool) { return category === "All" || tool[4] === category; }), toolList, "");
       }
       filter(read("category", "All"));
       write("category", "All");
@@ -172,7 +215,7 @@
       screen.innerHTML = '<h1>Settings</h1><section class="app-settings"><label for="appearance"><strong>Appearance</strong><small>Choose the app color mode</small></label>' +
         '<select id="appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></section>' +
         '<button class="app-settings" id="clear-history" type="button">Clear tool history</button>' +
-        '<p id="app-status" role="status"></p><a class="app-settings" href="android-privacy.html">Privacy policy ›</a>';
+        '<p id="app-status" role="status"></p><a class="app-settings" href="android-privacy.html">Privacy policy ›</a><a class="app-settings" href="about.html">About ›</a><a class="app-settings" href="contact.html">Contact ›</a><a class="app-settings" href="disclaimer.html">Disclaimer ›</a>';
       var selector = document.getElementById("appearance");
       selector.value = read("appearance", "system");
       selector.addEventListener("change", function () {
@@ -187,6 +230,11 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    if (window.ApcTools) {
+      tools = tools.concat(window.ApcTools.map(function (entry) {
+        return [entry.file, entry.title, entry.description, "≋", apcCategory, apcGroups[Number(entry.id.split(".")[1]) - 1]];
+      }));
+    }
     screen = document.getElementById("screen");
     if (screen) {
       nav = navigation(false);
@@ -195,17 +243,43 @@
       return;
     }
     var file = location.pathname.split("/").pop();
+    if (file === "air-pollution-control-calculators.html") {
+      document.body.classList.add("app-tool");
+      navigation(true);
+      return;
+    }
     var tool = byFile(file);
     if (!tool) return;
     write("history", [file].concat(read("history", []).filter(function (item) { return item !== file; })));
     document.body.classList.add("app-tool");
     var header = document.querySelector(".public-header");
+    if (platePage) {
+      var actions = document.querySelector(".transition-actions");
+      var lengths = document.querySelector(".transition-lengths");
+      lengths.parentNode.insertBefore(actions, lengths);
+      var menu = header.querySelector(".public-menu-toggle");
+      var destinations = header.querySelector(".public-nav");
+      menu.addEventListener("click", function () {
+        var open = destinations.getAttribute("data-open") !== "true";
+        destinations.setAttribute("data-open", String(open));
+        menu.setAttribute("aria-expanded", String(open));
+      });
+      navigation(true);
+      return;
+    }
     header.className = "app-bar";
     header.innerHTML = '<a class="app-icon" href="calculator-tools.html#tools" aria-label="Back to tools">‹</a><strong></strong><button class="app-icon end" type="button"></button>';
     header.querySelector("strong").textContent = tool[1];
     var favorite = header.querySelector("button");
     star(favorite, read("favorites", []).indexOf(file) !== -1, tool[1]);
     favorite.addEventListener("click", function () { star(favorite, toggleFavorite(file), tool[1]); });
+    if (file === "duct-flow-calculator.html") {
+      ["mode", "ductType"].forEach(function (id) {
+        document.getElementById(id).addEventListener("change", function () {
+          document.getElementById("output").textContent = "";
+        });
+      });
+    }
     navigation(true);
   });
 }());

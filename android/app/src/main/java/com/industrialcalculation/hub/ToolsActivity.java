@@ -6,7 +6,9 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.print.PrintManager;
 import android.view.View;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
@@ -15,19 +17,34 @@ import android.widget.FrameLayout;
 import android.widget.Toast;
 
 import java.io.ByteArrayInputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.Collections;
 
 public final class ToolsActivity extends Activity {
     private static final String ASSET_HOST = "appassets.androidplatform.net";
     private static final String SITE_HOST = "industrialcalculation.com";
     private static final String HOME_PAGE = "https://" + ASSET_HOST + "/calculator-tools.html";
+    private static final int SAVE_PLATE_DXF = 40;
+    private static final int MAX_DXF_SIZE = 2 * 1024 * 1024;
 
     private WebView web;
+    private File pendingDxf;
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        if (state != null) {
+            String pendingName = state.getString("pendingDxf");
+            if (pendingName != null && pendingName.matches("plate-export-[0-9]+\\.dxf")) {
+                pendingDxf = new File(getCacheDir(), pendingName);
+            }
+        }
         FrameLayout content = new FrameLayout(this);
         content.setBackgroundColor(getColor(R.color.cloud));
         int systemUi = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
@@ -56,6 +73,9 @@ public final class ToolsActivity extends Activity {
         web.getSettings().setAllowFileAccess(false);
         web.getSettings().setAllowContentAccess(false);
         web.getSettings().setUseWideViewPort(true);
+        web.getSettings().setBuiltInZoomControls(true);
+        web.getSettings().setDisplayZoomControls(false);
+        web.addJavascriptInterface(new PlateExport(), "AndroidPlateExport");
         web.setWebViewClient(new WebViewClient() {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
@@ -101,14 +121,15 @@ public final class ToolsActivity extends Activity {
         return "https".equals(uri.getScheme()) && ASSET_HOST.equals(uri.getEncodedAuthority());
     }
 
-    private static boolean isBundledPage(String path) {
-        return path != null && switch (path) {
-            case "/calculator-tools.html", "/air-density.html", "/area-conversion.html",
-                    "/length-conversion.html", "/pressure-conversion.html",
-                    "/temperature-conversion.html", "/volume-conversion.html",
-                    "/weight-conversion.html", "/android-privacy.html" -> true;
-            default -> false;
-        };
+    private boolean isBundledPage(String path) {
+        if (path == null || !path.matches("/[a-z][a-z0-9-]*\\.html")) {
+            return false;
+        }
+        try (InputStream page = getAssets().open(path.substring(1))) {
+            return true;
+        } catch (IOException exception) {
+            return false;
+        }
     }
 
     private WebResourceResponse readAsset(String path) {
@@ -146,23 +167,111 @@ public final class ToolsActivity extends Activity {
         }
     }
 
-    @Override
-    protected void onSaveInstanceState(Bundle state) {
-        super.onSaveInstanceState(state);
-        web.saveState(state);
+    private String plateExportName() {
+        String url = web.getUrl();
+        if (url == null) return null;
+        Uri uri = Uri.parse(url);
+        if (!isLocal(uri) || uri.getPath() == null) return null;
+        return switch (uri.getPath()) {
+            case "/rectangle-to-round-transition.html" -> "rectangle-round-complete-development-dimensioned.dxf";
+            case "/rectangle-to-rectangle-transition.html" -> "rectangle-to-rectangle-development.dxf";
+            case "/round-to-round-reducer.html" -> "round-to-round-reducer-development.dxf";
+            default -> null;
+        };
     }
 
-    @Override
-    public void onBackPressed() {
-        if (web.canGoBack()) {
-            web.goBack();
-        } else {
-            super.onBackPressed();
+    private final class PlateExport {
+        @JavascriptInterface
+        public void saveDxf(String drawing) {
+            if (drawing == null || drawing.length() > MAX_DXF_SIZE
+                    || !drawing.startsWith("0\nSECTION\n2\nHEADER\n")
+                    || !drawing.endsWith("0\nEOF\n")) return;
+            runOnUiThread(() -> chooseDxfDestination(drawing));
+        }
+
+        @JavascriptInterface
+        public void printDrawing() {
+            runOnUiThread(() -> {
+                if (plateExportName() == null || isFinishing()) return;
+                PrintManager printer = getSystemService(PrintManager.class);
+                if (printer == null) {
+                    Toast.makeText(ToolsActivity.this, R.string.plate_print_unavailable, Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                String title = getString(R.string.plate_print_title);
+                printer.print(title, web.createPrintDocumentAdapter(title), null);
+            });
+        }
+    }
+
+    private void chooseDxfDestination(String drawing) {
+        String name = plateExportName();
+        if (name == null || isFinishing() || pendingDxf != null) return;
+        try {
+            pendingDxf = File.createTempFile("plate-export-", ".dxf", getCacheDir());
+            try (OutputStream out = new FileOutputStream(pendingDxf)) {
+                out.write(drawing.getBytes(StandardCharsets.UTF_8));
+            }
+            Intent picker = new Intent(Intent.ACTION_CREATE_DOCUMENT)
+                    .addCategory(Intent.CATEGORY_OPENABLE)
+                    .setType("application/dxf")
+                    .putExtra(Intent.EXTRA_TITLE, name);
+            startActivityForResult(picker, SAVE_PLATE_DXF);
+        } catch (IOException | ActivityNotFoundException failure) {
+            clearPendingDxf();
+            Toast.makeText(this, R.string.plate_export_failed, Toast.LENGTH_SHORT).show();
         }
     }
 
     @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode != SAVE_PLATE_DXF || pendingDxf == null) return;
+        try {
+            if (resultCode == RESULT_OK && data != null && data.getData() != null) {
+                try (InputStream in = new FileInputStream(pendingDxf);
+                     OutputStream out = getContentResolver().openOutputStream(data.getData(), "wt")) {
+                    if (out == null) throw new IOException("No output stream for DXF");
+                    byte[] buffer = new byte[8192];
+                    int count;
+                    while ((count = in.read(buffer)) != -1) out.write(buffer, 0, count);
+                }
+                Toast.makeText(this, R.string.plate_export_saved, Toast.LENGTH_SHORT).show();
+            }
+        } catch (IOException | SecurityException failure) {
+            Toast.makeText(this, R.string.plate_export_failed, Toast.LENGTH_SHORT).show();
+        } finally {
+            clearPendingDxf();
+        }
+    }
+
+    private void clearPendingDxf() {
+        if (pendingDxf != null) {
+            pendingDxf.delete();
+            pendingDxf = null;
+        }
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle state) {
+        super.onSaveInstanceState(state);
+        web.saveState(state);
+        if (pendingDxf != null) state.putString("pendingDxf", pendingDxf.getName());
+    }
+
+    @Override
+    public void onBackPressed() {
+        String current = web.getUrl();
+        if (current != null && !HOME_PAGE.equals(current) && !(HOME_PAGE + "#home").equals(current)) {
+            web.loadUrl(HOME_PAGE);
+            return;
+        }
+        super.onBackPressed();
+    }
+
+    @Override
     protected void onDestroy() {
+        if (isFinishing()) clearPendingDxf();
         setContentView(new View(this));
         web.destroy();
         super.onDestroy();

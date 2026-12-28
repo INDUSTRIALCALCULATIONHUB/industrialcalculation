@@ -1,0 +1,15 @@
+.apc-directory { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 1rem; }
+.apc-directory ul { padding-inline-start: 1.2rem; }
+.apc-directory li { margin-block: .55rem; }
+.apc-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .85rem; }
+.apc-inputs label { display: block; font-weight: 650; margin-bottom: .3rem; }
+.apc-inputs input { width: 100%; min-height: 44px; padding: .55rem; font: inherit; color: var(--ink-strong); background: var(--surface, white); border: 1px solid var(--edge); border-radius: .45rem; }
+.apc-inputs input[aria-invalid="true"] { border-color: #b44833; }
+.apc-reset { padding: .5rem .75rem; margin-top: .9rem; font: inherit; cursor: pointer; }
+.apc-output { display: grid; grid-template-columns: 1fr auto; gap: .6rem 1rem; align-items: baseline; margin: 0; }
+.apc-output dd { margin: 0; font-weight: 750; text-align: end; }
+.apc-error { color: #a22b21; margin-bottom: .5rem; }
+.apc-error:empty { display: none; }
+.apc-formula { display: block; line-height: 1.8; font: inherit; overflow-wrap: anywhere; }
+[data-theme="dark"] .apc-inputs input { color: var(--app-text); background: var(--app-panel); border-color: var(--app-line); }
+[data-theme="dark"] .apc-error { color: #ffb19c; }
