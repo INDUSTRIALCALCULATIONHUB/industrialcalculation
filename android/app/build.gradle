@@ -76,11 +76,11 @@ android {
     compileSdk 36
 
     defaultConfig {
-        applicationId 'com.industrialcalculation.hub'
+        applicationId 'com.industrialcalculation'
         minSdk 24
         targetSdk 36
-        versionCode 15
-        versionName '2.4'
+        versionCode 16
+        versionName '1.0.0'
     }
 
     compileOptions {

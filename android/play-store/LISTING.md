@@ -2,60 +2,49 @@
 
 | Field | Value |
 | --- | --- |
-| App name | Industrial Calculations Hub |
+| App name | Industrial Calculation |
 | Default language | English (United States) |
-| App category | Tools |
-| Package name | `com.industrialcalculation.hub` |
-| Version | 1.5 |
-| Version code | 6 |
+| Type and category | App · Tools |
+| Pricing | Free |
+| Package name | `com.industrialcalculation` |
+| Release name | 1.0.0 |
+| Version code | 16 |
 | Support email | contact@industrialcalculation.com |
 | Website | https://industrialcalculation.com/ |
 | Privacy policy | https://industrialcalculation.com/android-privacy.html |
 
 ## Short description
 
-Calculate dry-air density and convert six types of engineering units offline.
+Offline industrial engineering calculators, unit converters, DXF and CSV tools.
 
 ## Full description
 
-Industrial Calculations Hub includes an Air Density Calculator and six engineering unit converters for area, length, pressure, temperature, volume, and weight and force. All seven tools work offline and update as you type.
+Industrial Calculation brings 168 offline engineering tools into one app. Enter values to see results update as you type. Each calculator displays its units, calculation basis and applicable assumptions.
 
-Enter altitude in metres and air temperature in degrees Celsius. The calculator updates as you type and shows dry-air density in kg/m³ to three decimal places.
+- Convert engineering units and calculate common geometry, fluid flow, pressure loss, pump head and heat transfer.
+- Estimate material weight, shaft torque, fan duty, conveying capacity and boiler performance.
+- Explore ESP, bag filter, cyclone, emissions and flue gas desulphurization calculations.
+- Calculate duct and chimney geometry, basic structural quantities and electrical power.
+- View plate-development drawings and export dimensioned DXF files. Create a fabrication bill of materials and save it as CSV.
 
-- Altitude from 0 to 11,000 m
-- Air temperature from −50 °C to 60 °C
-- International Standard Atmosphere (ISA) pressure estimate
-- Offline calculations with no account required
+Find tools using search, reopen recent tools, or mark frequently used tools as favorites. The app works offline and does not require an account.
 
-The calculation assumes dry air and standard atmospheric pressure at the entered altitude. Use measured conditions and applicable project data for final engineering decisions.
+These tools support education and preliminary engineering estimates. Verify applicable standards and project data before final design or fabrication.
 
-Area Converter shows equivalent values in square metres, square feet, square inches, square yards, square centimetres, square millimetres, square kilometres, square miles, acres and hectares.
+## Closed testing release notes
 
-Length Converter shows equivalent values in micrometres, millimetres, centimetres, metres, kilometres, inches, feet, yards, miles and nautical miles.
-
-## Release notes
-
-Uses the same green-and-mint tool pages, illustrations, and live calculations as the website. Includes Air Density Calculator and all six unit converters.
+Initial Google Play release. Includes 168 offline engineering tools, live results, plate development drawings with DXF export, fabrication BOM CSV export, search and favorites.
 
 ## Store assets
 
-The existing artwork and screenshots show the earlier Android layout. Capture the shared website screens and refresh the listing artwork before submitting version 1.5.
+- [App icon](icon-512.png)
+- [Feature graphic](feature-graphic.png)
+- [Home and tool categories screenshot](v1-home.png)
+- [Beam deflection calculator screenshot](v1-beam-deflection.png)
 
-- App icon in `icon-512.png`
-- Feature graphic in `feature-graphic.png`
-- Tool directory screenshot in `phone-tools.png`
-- Air Density Calculator screenshot in `phone-air-density.png`
-- Area Converter screenshot in `phone-area-converter.png`
-- Length Converter screenshot in `phone-length-converter.png`
+## Closed testing setup
 
-## Upload checklist
-
-- Deploy the Android privacy policy to the URL above and verify it opens publicly.
-- In Play Console, create the app using the package name above and configure Play App Signing. Sign and upload the version 1.5 bundle.
-- Upload the icon, feature graphic and at least two screenshots of the Android app.
-- Complete the content rating questionnaire, target audience and distribution settings. The app has no ads or restricted screens. Its calculation is local and the release contains no analytics or data transmission, so the app itself collects and shares no user data. Review each Data safety answer in Play Console against the final release.
-- Use an internal or closed testing track to verify installation and behavior before submitting the production release.
-
-The upload keystore and its Windows-user-encrypted password are stored under the ignored `android/.toolchain/release-signing/` directory. Preserve them and arrange a secure backup before relying on this workspace for future releases.
-
-[Play Console listing requirements](https://support.google.com/googleplay/android-developer/answer/9859152) · [Play preview asset requirements](https://support.google.com/googleplay/android-developer/answer/9866151)
+- Use the signed `industrial-calculation-1.0.0-signed.aab` with Play App Signing.
+- Complete the content rating, audience, and distribution forms. All calculator functionality is available without signing in. The app build contains no ad or analytics SDK, no Internet permission, and no account creation. Calculator data is processed locally. External links open in the device browser.
+- Review the Data safety answers against the signed release. For this build, the app does not collect or share user data.
+- Add tester email addresses or a Google Group, then share the opt-in link after the closed test is available.

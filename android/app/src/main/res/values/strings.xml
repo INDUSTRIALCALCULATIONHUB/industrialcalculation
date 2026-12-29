@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Industrial Calculations Hub</string>
+    <string name="app_name">Industrial Calculation</string>
     <string name="browser_unavailable">No app is available to open this link.</string>
     <string name="plate_export_failed">The DXF could not be saved.</string>
     <string name="plate_export_saved">DXF saved.</string>
