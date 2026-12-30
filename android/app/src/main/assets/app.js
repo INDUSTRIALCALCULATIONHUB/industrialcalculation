@@ -335,7 +335,7 @@
       return;
     }
     header.className = "app-bar";
-    header.innerHTML = '<a class="app-icon" href="calculator-tools.html#tools" aria-label="Back to tools">‹</a><strong></strong><button class="app-icon end" type="button"></button>';
+    header.innerHTML = '<a class="app-icon" href="calculator-tools.html#tools" aria-label="Back to tools">‹</a><img class="app-brand-mark" src="assets/brand/industrial-calculation-hub-mark.svg" alt=""><strong></strong><button class="app-icon end" type="button"></button>';
     header.querySelector("strong").textContent = tool[1];
     var favorite = header.querySelector("button");
     star(favorite, read("favorites", []).indexOf(file) !== -1, tool[1]);
