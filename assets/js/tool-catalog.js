@@ -1,9 +1,13 @@
 window.toolCatalog = [
   {
     "name": "Unit Conversion",
+    "image": "engineering-unit-conversion.svg",
+    "summary": "Convert dimensions, flow rates and material properties between engineering units.",
     "items": [
       {
         "name": "Basic units",
+        "image": "engineering-unit-conversion.svg",
+        "summary": "Convert length, area, volume, mass, force, pressure and temperature.",
         "items": [
           {
             "name": "Length Conversion",
@@ -40,6 +44,8 @@ window.toolCatalog = [
       },
       {
         "name": "Advanced units",
+        "image": "engineering-unit-conversion.svg",
+        "summary": "Convert flow, velocity, power, energy, density, viscosity and torque.",
         "items": [
           {
             "name": "Velocity Conversion",
@@ -89,9 +95,13 @@ window.toolCatalog = [
   },
   {
     "name": "Basic Engineering & Geometry",
+    "image": "domain-engineering-beam-v2.png",
+    "summary": "Calculate dimensions and use common mathematical relationships in engineering work.",
     "items": [
       {
         "name": "Geometry",
+        "image": "hopper-valley-angle-diagram-v4.svg",
+        "summary": "Find areas, volumes and dimensions of common flat shapes and solids.",
         "items": [
           {
             "name": "Area Calculator",
@@ -138,6 +148,8 @@ window.toolCatalog = [
       },
       {
         "name": "Engineering mathematics",
+        "image": "domain-engineering-beam-v2.png",
+        "summary": "Work out percentages, interpolate between known values and convert slopes to angles.",
         "items": [
           {
             "name": "Percentage Calculator",
@@ -162,9 +174,13 @@ window.toolCatalog = [
   },
   {
     "name": "Fluid Mechanics",
+    "image": "l2-fluid-mechanics-piping-system-v1.png",
+    "summary": "Evaluate fluid properties, flow rates, pressure losses and pump requirements.",
     "items": [
       {
         "name": "Fluid properties",
+        "image": "air-density-calculator-v2.png",
+        "summary": "Estimate density and viscosity and use the Reynolds number to assess the flow regime.",
         "items": [
           {
             "name": "Air Density Calculator",
@@ -191,6 +207,8 @@ window.toolCatalog = [
       },
       {
         "name": "Flow calculations",
+        "image": "pipe-flow-calculator-v1.png",
+        "summary": "Relate flow rate, velocity and cross-sectional area in pipes and ducts.",
         "items": [
           {
             "name": "Duct Flow Rate Calculator",
@@ -230,6 +248,8 @@ window.toolCatalog = [
       },
       {
         "name": "Pressure calculations",
+        "image": "duct-flow-calculator-v1.png",
+        "summary": "Estimate pressure losses through pipes, ducts and fittings or flow through an orifice.",
         "items": [
           {
             "name": "Pipe Pressure Drop Calculator",
@@ -256,6 +276,8 @@ window.toolCatalog = [
       },
       {
         "name": "Pumps",
+        "image": "pump-motor-selection-calculator-v1.png",
+        "summary": "Estimate pump head, motor power and available net positive suction head.",
         "items": [
           {
             "name": "Pump Motor Power Calculator",
@@ -280,9 +302,13 @@ window.toolCatalog = [
   },
   {
     "name": "Thermal Engineering",
+    "image": "l2-thermal-engineering-boiler-system-v1.png",
+    "summary": "Estimate heat transfer, temperature changes and energy requirements.",
     "items": [
       {
         "name": "Heat transfer",
+        "image": "heat-transfer-calculator-v1.png",
+        "summary": "Calculate conduction, convection, radiation and heat exchanger performance.",
         "items": [
           {
             "name": "Heat Conduction Calculator",
@@ -314,6 +340,8 @@ window.toolCatalog = [
       },
       {
         "name": "Temperature & energy",
+        "image": "thermal-expansion-calculator-v1.png",
+        "summary": "Estimate thermal expansion, heating and cooling loads, and changes in heat content.",
         "items": [
           {
             "name": "Thermal Expansion Calculator",
@@ -353,9 +381,13 @@ window.toolCatalog = [
   },
   {
     "name": "Mechanical & Fabrication Engineering",
+    "image": "l2-mechanical-engineering-fabrication-v1.png",
+    "summary": "Estimate material weights, prepare fabrication quantities and check mechanical dimensions.",
     "items": [
       {
         "name": "Material weight",
+        "image": "plate-weight-calculator-v1.png",
+        "summary": "Estimate the mass of plates, bars, tubes and rolled sections from dimensions and density.",
         "items": [
           {
             "name": "Plate Weight Calculator",
@@ -397,6 +429,8 @@ window.toolCatalog = [
       },
       {
         "name": "Fabricated equipment",
+        "image": "duct-weight-calculator-v2.png",
+        "summary": "Estimate equipment weights and prepare a bill of materials for fabricated components.",
         "items": [
           {
             "name": "Duct Weight Calculator",
@@ -438,6 +472,8 @@ window.toolCatalog = [
       },
       {
         "name": "Mechanical design",
+        "image": "mechanics-and-fabrication-blueprint-v1.png",
+        "summary": "Check bolt loads, shaft dimensions, weld quantities and surface area for painting.",
         "items": [
           {
             "name": "Bolt Load Calculator",
@@ -472,9 +508,13 @@ window.toolCatalog = [
   },
   {
     "name": "Fans & Blowers",
+    "image": "industrial-ventilation-duct-fan-blueprint-v1.png",
+    "summary": "Estimate fan duty and assess how changes in speed and resistance affect performance.",
     "items": [
       {
         "name": "Fan selection",
+        "image": "rotating-equipment-pump-fan-blower-compressor-blueprint-v1.png",
+        "summary": "Estimate airflow, pressure, efficiency and motor power at the required duty point.",
         "items": [
           {
             "name": "Fan Capacity Calculator",
@@ -511,6 +551,8 @@ window.toolCatalog = [
       },
       {
         "name": "Fan performance",
+        "image": "industrial-ventilation-duct-fan-blueprint-v1.png",
+        "summary": "Check tip speed, pulley ratios and system resistance at different operating speeds.",
         "items": [
           {
             "name": "Fan Tip Speed Calculator",
@@ -540,9 +582,13 @@ window.toolCatalog = [
   },
   {
     "name": "Air Pollution Control",
+    "image": "l2-air-pollution-control-equipment-v1.png",
+    "summary": "Size dust collectors and estimate removal efficiency, airflow and emissions.",
     "items": [
       {
         "name": "Electrostatic Precipitator (ESP)",
+        "image": "esp-electrostatic-precipitator-blueprint-v1.png",
+        "summary": "Estimate collecting area, gas residence time and electrical requirements for an ESP.",
         "items": [
           {
             "name": "ESP Sizing Calculator",
@@ -594,6 +640,8 @@ window.toolCatalog = [
       },
       {
         "name": "Bag Filter",
+        "image": "bag-filter-pulse-jet-blueprint-v1.png",
+        "summary": "Estimate filter area, bag count and gas velocities from airflow and bag dimensions.",
         "items": [
           {
             "name": "Air-to-Cloth Ratio Calculator",
@@ -635,6 +683,8 @@ window.toolCatalog = [
       },
       {
         "name": "Cyclone Separator",
+        "image": "cyclone-separator-blueprint-v1.png",
+        "summary": "Estimate cyclone dimensions, pressure drop and particle collection efficiency.",
         "items": [
           {
             "name": "Cyclone Preliminary Sizing Calculator",
@@ -656,6 +706,8 @@ window.toolCatalog = [
       },
       {
         "name": "General APC",
+        "image": "continuous-emission-monitoring-system-blueprint-v1.png",
+        "summary": "Calculate dust collection rates, emission concentrations and extraction airflow.",
         "items": [
           {
             "name": "Dust Collection Rate Calculator",
@@ -685,9 +737,13 @@ window.toolCatalog = [
   },
   {
     "name": "Flue Gas Desulphurization (FGD)",
+    "image": "wet-fgd-absorber-blueprint-v1.png",
+    "summary": "Estimate reagent use, sulphur dioxide removal and by-product quantities for flue gas treatment.",
     "items": [
       {
         "name": "Wet FGD",
+        "image": "wet-fgd-absorber-blueprint-v1.png",
+        "summary": "Estimate absorber diameter, limestone and water demand, slurry density and gypsum production for wet scrubbing.",
         "items": [
           {
             "name": "SO₂ Removal Efficiency Calculator",
@@ -729,6 +785,8 @@ window.toolCatalog = [
       },
       {
         "name": "Dry & Semi-Dry FGD",
+        "image": "l2-air-pollution-control-processes-v1.png",
+        "summary": "Estimate hydrated lime demand, reactor size and waste production for dry and semi-dry treatment.",
         "items": [
           {
             "name": "Hydrated Lime Consumption Calculator",
@@ -758,9 +816,13 @@ window.toolCatalog = [
   },
   {
     "name": "Material Handling Systems",
+    "image": "bulk-conveying-systems-blueprint-v1.png",
+    "summary": "Size storage equipment and estimate capacity and power for bulk material transport.",
     "items": [
       {
         "name": "Storage systems",
+        "image": "silo-bunker-sizing-calculator-v2.png",
+        "summary": "Calculate silo and hopper capacity, storage volume and hopper valley angles.",
         "items": [
           {
             "name": "Silo & Bunker Sizing Calculator",
@@ -787,6 +849,8 @@ window.toolCatalog = [
       },
       {
         "name": "Mechanical conveying",
+        "image": "bulk-conveying-systems-blueprint-v1.png",
+        "summary": "Estimate conveyor capacity, drive power and the throughput of elevators and rotary valves.",
         "items": [
           {
             "name": "Belt Conveyor Capacity Calculator",
@@ -823,6 +887,8 @@ window.toolCatalog = [
       },
       {
         "name": "Pneumatic conveying",
+        "image": "l2-conveying-systems-v1.png",
+        "summary": "Calculate conveying air demand, solids loading and velocity for pneumatic transport.",
         "items": [
           {
             "name": "Conveying Air Requirement Calculator",
@@ -857,9 +923,13 @@ window.toolCatalog = [
   },
   {
     "name": "Boiler & Power Plant Engineering",
+    "image": "combined-cycle-power-plant-blueprint-v1.png",
+    "summary": "Evaluate boiler efficiency, fuel demand, steam generation and plant performance.",
     "items": [
       {
         "name": "Boiler calculations",
+        "image": "water-tube-boiler-system-blueprint-v1.png",
+        "summary": "Estimate combustion air, fuel use, steam production and flue gas flow.",
         "items": [
           {
             "name": "Boiler Efficiency Calculator",
@@ -896,6 +966,8 @@ window.toolCatalog = [
       },
       {
         "name": "Power plant calculations",
+        "image": "combined-cycle-power-plant-blueprint-v1.png",
+        "summary": "Assess heat rate, fuel consumption, load factor and auxiliary power demand.",
         "items": [
           {
             "name": "Plant Heat Rate Calculator",
@@ -930,9 +1002,13 @@ window.toolCatalog = [
   },
   {
     "name": "Industrial Chimney & Duct Design",
+    "image": "industrial-ventilation-duct-fan-blueprint-v1.png",
+    "summary": "Size gas passages and check stack draft, duct proportions and thermal movement.",
     "items": [
       {
         "name": "Chimney",
+        "image": "continuous-emission-monitoring-system-blueprint-v1.png",
+        "summary": "Estimate chimney diameter, exit velocity, natural draft and flue gas buoyancy.",
         "items": [
           {
             "name": "Chimney Diameter Calculator",
@@ -959,6 +1035,8 @@ window.toolCatalog = [
       },
       {
         "name": "Duct design",
+        "image": "duct-flow-calculator-v1.png",
+        "summary": "Check equivalent diameters, aspect ratios, transitions and expansion joint movement.",
         "items": [
           {
             "name": "Equivalent Duct Diameter Calculator",
@@ -993,9 +1071,13 @@ window.toolCatalog = [
   },
   {
     "name": "Structural Engineering",
+    "image": "l2-structural-steel-supports-access-equipment-v1.png",
+    "summary": "Determine section properties and estimate member stresses, deflection and loads.",
     "items": [
       {
         "name": "Section properties",
+        "image": "domain-engineering-beam-v2.png",
+        "summary": "Find the second moment of area, section modulus and radius of gyration.",
         "items": [
           {
             "name": "Moment of Inertia Calculator",
@@ -1017,6 +1099,8 @@ window.toolCatalog = [
       },
       {
         "name": "Structural calculations",
+        "image": "l2-structural-steel-supports-access-equipment-v1.png",
+        "summary": "Estimate beam deflection, bending and shear stresses, column buckling and wind loads.",
         "items": [
           {
             "name": "Beam Deflection Calculator",
@@ -1051,9 +1135,13 @@ window.toolCatalog = [
   },
   {
     "name": "Electrical Engineering",
+    "image": "l2-electrical-engineering-v1.png",
+    "summary": "Calculate circuit quantities and estimate electrical equipment requirements.",
     "items": [
       {
         "name": "Electrical fundamentals",
+        "image": "l2-electrical-engineering-v1.png",
+        "summary": "Relate voltage, current, resistance and power in single-phase and three-phase circuits.",
         "items": [
           {
             "name": "Ohm's Law Calculator",
@@ -1085,6 +1173,8 @@ window.toolCatalog = [
       },
       {
         "name": "Industrial electrical",
+        "image": "l2-electrical-instrumentation-equipment-v1.png",
+        "summary": "Estimate energy use, cable voltage drop, transformer capacity and power factor correction.",
         "items": [
           {
             "name": "Electrical Energy Consumption Calculator",
@@ -1114,9 +1204,13 @@ window.toolCatalog = [
   },
   {
     "name": "Plate Development",
+    "image": "mechanics-and-fabrication-blueprint-v1.png",
+    "summary": "Develop flat patterns for rectangular and circular transitions using plate mid-surface dimensions.",
     "items": [
       {
         "name": "Transition development",
+        "image": "duct-weight-calculator-v2.png",
+        "summary": "Choose the inlet and outlet shapes to develop a transition or reducer and export its drawing.",
         "items": [
           {
             "name": "Rectangle / Square-to-Round",

@@ -304,6 +304,33 @@
 
   const icon = (paths) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">${paths}</svg>`;
 
+  function completeWebsiteFooter() {
+    const footer = document.querySelector(".site-footer");
+    if (!footer) return;
+    const symbols = {
+      "index.html": '<path d="m3 11 9-8 9 8v10H3z"/><path d="M9 21v-6h6v6"/>',
+      "about.html": '<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/>',
+      "contact.html": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
+      "privacy.html": '<path d="M12 3l7 4v5c0 5-3.2 8-7 9-3.8-1-7-4-7-9V7l7-4z"/>',
+      "disclaimer.html": '<path d="M12 3 2.5 20h19z"/><path d="M12 9v5m0 3h.01"/>',
+      "terms.html": '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v5h5M9 13h6m-6 4h6"/>'
+    };
+    footer.querySelectorAll(".footer-nav a").forEach(link => {
+      const file = link.pathname.split("/").pop() || "index.html";
+      const existing = link.querySelector("svg");
+      if (existing) existing.setAttribute("aria-hidden", "true");
+      else if (Object.hasOwnProperty.call(symbols, file)) {
+        link.insertAdjacentHTML("afterbegin", icon(symbols[file]));
+      }
+    });
+    if (!footer.querySelector(".footer-copyright")) {
+      const copyright = document.createElement("div");
+      copyright.className = "footer-copyright";
+      copyright.textContent = "© 2026 Industrial Calculation Hub. All Rights Reserved.";
+      footer.appendChild(copyright);
+    }
+  }
+
   const installSiteNavigationEnhancements = () => {
     const header = document.querySelector(".public-header");
     if (!header) return;
@@ -324,9 +351,16 @@
       topButton.setAttribute("aria-label", "Back to top of page");
       topButton.setAttribute("title", "Back to top");
       topButton.innerHTML = icon('<path d="m6 14 6-6 6 6"></path><path d="M12 8v11"></path>');
-      topButton.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+      topButton.addEventListener("click", () => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }));
       document.body.append(topButton);
-      const updateTopButton = () => topButton.classList.toggle("is-visible", window.scrollY > Math.max(360, window.innerHeight * 0.55));
+      const updateTopButton = () => {
+        const distance = document.documentElement.scrollHeight - window.innerHeight;
+        const visible = window.scrollY > 0 && window.scrollY >= Math.min(360, distance / 2);
+        topButton.classList.toggle("is-visible", visible);
+        topButton.tabIndex = visible ? 0 : -1;
+        topButton.setAttribute("aria-hidden", String(!visible));
+      };
+      window.addEventListener("resize", updateTopButton);
       window.addEventListener("scroll", updateTopButton, { passive: true });
       updateTopButton();
     }
@@ -356,6 +390,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("a.header-search").forEach(installHeaderSearch);
     installSearchPage();
+    completeWebsiteFooter();
     installSiteNavigationEnhancements();
   });
 

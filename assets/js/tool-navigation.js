@@ -24,7 +24,33 @@
     icon.appendChild(svg);
   }
 
+  function updateDirectory(group, sub, index) {
+    const current = sub || group;
+    const trail = document.getElementById("directory-trail");
+    trail.textContent = "";
+    function crumb(name, href) {
+      if (trail.childNodes.length) trail.appendChild(document.createTextNode(" / "));
+      const part = document.createElement(href ? "a" : "span");
+      if (href) part.href = href;
+      else part.setAttribute("aria-current", "page");
+      part.textContent = name;
+      trail.appendChild(part);
+    }
+    crumb("Home", "index.html");
+    crumb("Tools", group ? "#tools" : "");
+    if (group) crumb(group.name, sub ? "#tools/" + index : "");
+    if (sub) crumb(sub.name);
+    const title = current ? current.name : "Calculators & Converters";
+    document.querySelector(".directory-intro h1").textContent = title;
+    document.title = title + " | Industrial Calculation Hub";
+    document.getElementById("directory-summary").textContent = current
+      ? current.summary : "Browse engineering tools by discipline or search for a calculation by name.";
+    document.getElementById("directory-image").src = "assets/illustrations/" +
+      (current ? current.image : "hero-industrial-blueprint-v2.png");
+  }
+
   function mount(root, app, favorite) {
+    const directory = root.hasAttribute("data-directory");
     root.className = "catalog";
     root.innerHTML = '<a class="catalog-back"></a><div class="catalog-heading"><div><h2 id="tools-title"></h2><p aria-live="polite"></p></div><input type="search" placeholder="Search calculators and converters" aria-label="Search all calculators and converters"></div><div class="catalog-grid"></div>';
     const search = root.querySelector("input");
@@ -39,7 +65,8 @@
       link.innerHTML = '<span class="catalog-icon"></span><span><strong></strong><small></small></span>';
       drawIcon(link.firstChild, item);
       link.querySelector("strong").textContent = item.name;
-      link.querySelector("small").textContent = detail;
+      if (detail) link.querySelector("small").textContent = detail;
+      else link.querySelector("small").remove();
       row.appendChild(link);
       if (favorite && item.url) row.appendChild(favorite(item));
       grid.appendChild(row);
@@ -52,7 +79,14 @@
       const term = search.value.trim().toLowerCase();
       const matches = term ? entries.filter(({tool, group, sub}) =>
         [tool.name, group.name, sub.name].join(" ").toLowerCase().includes(term)) : [];
-      back.hidden = !group;
+      back.hidden = directory || !group;
+      if (directory) {
+        if (root.dataset.currentRoute !== location.hash) {
+          updateDirectory(group, sub, index);
+          root.dataset.currentRoute = location.hash;
+        }
+        root.querySelector("h2").hidden = !term;
+      }
       back.href = sub ? route + "/" + index : route;
       back.textContent = "‹ " + (sub ? group.name : "All categories");
       root.querySelector("h2").textContent = term ? "Search results" : sub ? sub.name : group ? group.name : "Calculation categories";
@@ -64,7 +98,7 @@
       if (term || sub) {
         const results = term ? matches : entries.filter(entry => entry.sub === sub);
         results.forEach(({tool, group, sub}) => card(tool,
-          group.name + " / " + sub.name + (tool.mode ? " · Shared mode" : ""),
+          [term ? group.name + " / " + sub.name : "", tool.mode ? "Shared mode" : ""].filter(Boolean).join(" · "),
           tool.url + (tool.mode ? "#mode-" + tool.mode : "")));
       } else if (group) {
         group.items.forEach((s, i) => card(s, s.items.length + " calculations", route + "/" + index + "/" + (i + 1)));
@@ -74,11 +108,11 @@
       }
     }
     search.addEventListener("input", render);
-    if (!app && root.hasAttribute("data-directory")) {
+    if (directory) {
       window.addEventListener("hashchange", () => {
         search.value = "";
         render();
-        window.scrollTo(0, 0);
+        window.scrollTo({ top: 0, behavior: "instant" });
       });
     }
     render();

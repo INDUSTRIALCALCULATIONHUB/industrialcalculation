@@ -673,3 +673,8 @@ button:hover { background: var(--copper-dark); }
   .tool-symbol-art svg { width: 64px; height: 64px; }
 }
 @media print { .tool-symbol-art { display: none; } }
+@media (max-width: 900px) {
+  .has-mobile-quick-nav > .site-footer { margin-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .has-mobile-quick-nav .site-footer { padding-inline: 62px; }
+}
+@media print { .scroll-top-button, .mobile-quick-nav { display: none !important; } }

@@ -31,4 +31,23 @@
   .catalog-list { grid-template-columns:1fr }
 }
 .portal-section > .catalog { padding: 0 0 28px; }
-.catalog-title { font-size: 1rem; color: var(--teal); margin: 0 0 12px; }
+.directory-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(240px, 1fr);
+  gap: 28px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.directory-intro h1 { margin: 0 0 10px; line-height: 1.2; }
+.directory-intro p { margin: 0; max-width: 65ch; color: var(--muted); }
+.directory-intro img { width: 100%; height: clamp(145px, 15vw, 210px); object-fit: contain; background: white; border: 1px solid var(--line); border-radius: 12px; }
+[data-directory] .catalog-heading p { margin: 0; }
+[data-directory] .catalog-heading input { width: min(100%, 510px); }
+@media (max-width: 940px) {
+  [data-directory] .catalog-heading { flex-direction: column; }
+  [data-directory] .catalog-heading input { width: 100%; }
+}
+@media (max-width: 640px) {
+  .directory-intro { grid-template-columns: 1fr; gap: 12px; }
+  .directory-intro img { height: 132px; }
+}
