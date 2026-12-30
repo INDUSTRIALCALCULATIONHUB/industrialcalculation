@@ -33,26 +33,37 @@
     ["volume-conversion.html", "Volume Converter", "Cubic units, litres, gallons and barrels", "◫", "Unit Converters"],
     ["weight-conversion.html", "Weight & Force Converter", "Mass and force at standard gravity", "⚖", "Unit Converters"]
   ];
-  var apcCategory = "Air Pollution Control";
+  var categories = [
+    null,
+    ["Unit Conversion", "↔"],
+    ["Basic Engineering & Geometry", "∠"],
+    ["Fluid Mechanics", "ρ"],
+    ["Thermal Engineering", "Δ"],
+    ["Mechanical & Fabrication Engineering", "⚙"],
+    ["Fans & Blowers", "↻"],
+    ["Air Pollution Control", "≋"],
+    ["Flue Gas Desulphurization (FGD)", "◫"],
+    ["Material Handling Systems", "▤"],
+    ["Boiler & Power Plant Engineering", "♨"],
+    ["Industrial Chimney & Duct Design", "⌁"],
+    ["Structural Engineering", "▥"],
+    ["Electrical Engineering", "ϟ"],
+    ["Plate Development", "⌗"]
+  ];
   var apcGroups = ["Electrostatic Precipitator (ESP)", "Bag Filter", "Cyclone Separator", "General APC"];
-  var engineeringGroups = ["Basic Engineering & Geometry", "Fluid Mechanics", "Thermal Engineering",
-    "Mechanical & Fabrication Engineering", "Fans & Blowers", "Flue Gas Desulphurization (FGD)",
-    "Material Handling Systems", "Boiler & Power Plant Engineering", "Industrial Chimney & Duct Design",
-    "Structural Engineering", "Electrical Engineering", "Other Engineering"];
-  var conversionGroups = ["Basic Units", "Advanced Units"];
-  var existingGroups = {
-    "air-density.html": "Fluid Mechanics",
-    "duct-flow-calculator.html": "Fluid Mechanics",
-    "pipe-flow-calculator.html": "Fluid Mechanics",
-    "pump-power-calculator.html": "Fluid Mechanics",
-    "heat-transfer.html": "Thermal Engineering",
-    "thermal-expansion.html": "Thermal Engineering",
-    "plate-weight.html": "Mechanical & Fabrication Engineering",
-    "duct-weight.html": "Mechanical & Fabrication Engineering",
-    "flange-weight.html": "Mechanical & Fabrication Engineering",
-    "hopper-valley-angle-calculator.html": "Material Handling Systems",
-    "silo-bunker-sizing.html": "Material Handling Systems",
-    "fabrication-bom-creator.html": "Mechanical & Fabrication Engineering"
+  var existingSections = {
+    "air-density.html": 3,
+    "duct-flow-calculator.html": 3,
+    "pipe-flow-calculator.html": 3,
+    "pump-power-calculator.html": 3,
+    "heat-transfer.html": 4,
+    "thermal-expansion.html": 4,
+    "plate-weight.html": 5,
+    "duct-weight.html": 5,
+    "flange-weight.html": 5,
+    "fabrication-bom-creator.html": 5,
+    "hopper-valley-angle-calculator.html": 9,
+    "silo-bunker-sizing.html": 9
   };
   var tabs = [
     ["home", "⌂", "Home"], ["tools", "▦", "Tools"], ["history", "◷", "History"],
@@ -166,7 +177,8 @@
   }
 
   function render() {
-    var page = location.hash.slice(1) || "home";
+    var route = location.hash.slice(1).split("/");
+    var page = route[0] || "home";
     if (!tabs.some(function (tab) { return tab[0] === page; })) page = "home";
     Array.prototype.forEach.call(nav.querySelectorAll("a"), function (link) {
       if (link.hash === "#" + page) link.setAttribute("aria-current", "page");
@@ -175,8 +187,22 @@
     if (page === "home") {
       screen.innerHTML = '<div class="app-hero"><label class="app-search"><span aria-hidden="true">⌕</span><input type="search" placeholder="Search calculators and converters" aria-label="Search calculators and converters"></label></div>' +
         '<section id="app-search-results" hidden><h1>Search results</h1><div id="app-matches"></div></section>' +
-        '<section id="app-categories"><h2>Calculation categories</h2><div class="app-categories"><a href="#tools" data-category="Engineering"><span aria-hidden="true">ρ</span>Engineering</a><a href="#tools" data-category="Unit Converters"><span aria-hidden="true">↔</span>Unit Converters</a><a href="#tools" data-category="Plate Development"><span aria-hidden="true">⌗</span>Plate Development</a><a href="#tools" data-category="Air Pollution Control"><span aria-hidden="true">≋</span>Air Pollution Control</a></div></section>' +
+        '<section id="app-categories"><h2>Calculation categories</h2><div class="app-categories"></div></section>' +
         '<section id="app-recent"><div class="section-heading"><h1>Recent tools</h1><a href="#history">View all ›</a></div><div id="app-recents"></div></section>';
+      var grid = screen.querySelector(".app-categories");
+      categories.slice(1).forEach(function (category, index) {
+        var link = document.createElement("a");
+        link.href = "#tools/" + (index + 1);
+        var icon = document.createElement("span");
+        icon.className = "category-icon";
+        icon.setAttribute("aria-hidden", "true");
+        icon.textContent = category[1];
+        var title = document.createElement("strong");
+        title.textContent = category[0];
+        link.appendChild(icon);
+        link.appendChild(title);
+        grid.appendChild(link);
+      });
       var lastTool = history()[0];
       document.getElementById("app-recent").hidden = !lastTool;
       if (lastTool) {
@@ -191,46 +217,48 @@
         document.getElementById("app-recent").hidden = !!term || !lastTool;
         document.getElementById("app-categories").hidden = !!term;
         renderCards(tools.filter(function (tool) {
-          return (tool[1] + " " + tool[2] + " " + tool[4] + " " + (tool[5] || "")).toLowerCase().indexOf(term) !== -1;
+          return (tool[1] + " " + tool[2] + " " + categories[tool[4]][0] + " " + (tool[5] || "")).toLowerCase().indexOf(term) !== -1;
         }), document.getElementById("app-matches"), "No matching tools.");
       });
-      Array.prototype.forEach.call(screen.querySelectorAll("[data-category]"), function (link) {
-        link.addEventListener("click", function () {
-          write("category", link.getAttribute("data-category"));
-        });
-      });
     } else if (page === "tools") {
-      screen.innerHTML = '<h1>Tools</h1><div class="app-filters" aria-label="Filter tools">' +
-        '<button type="button">All</button><button type="button">Engineering</button><button type="button">Unit Converters</button><button type="button">Plate Development</button><button type="button">Air Pollution Control</button></div><div id="app-tools"></div>';
-      var buttons = screen.querySelectorAll(".app-filters button");
-      function filter(category) {
-        Array.prototype.forEach.call(buttons, function (button) {
-          button.setAttribute("aria-pressed", String(button.textContent === category));
-        });
-        var toolList = document.getElementById("app-tools");
-        var groups = category === apcCategory ? apcGroups
-          : category === "Engineering" ? engineeringGroups
-          : category === "Unit Converters" ? conversionGroups
-          : null;
-        if (groups) {
-          toolList.textContent = "";
-          groups.forEach(function (group) {
-            var heading = document.createElement("h2");
-            heading.textContent = group;
-            toolList.appendChild(heading);
-            var list = document.createElement("div");
-            toolList.appendChild(list);
-            renderCards(tools.filter(function (tool) { return tool[4] === category && tool[5] === group; }), list, "");
-          });
-          return;
-        }
-        renderCards(tools.filter(function (tool) { return category === "All" || tool[4] === category; }), toolList, "");
-      }
-      filter(read("category", "All"));
-      write("category", "All");
-      Array.prototype.forEach.call(buttons, function (button) {
-        button.addEventListener("click", function () { filter(button.textContent); });
+      screen.innerHTML = '<h1>Tools</h1><div class="app-category-picker"><label for="app-category-filter">Category</label>' +
+        '<select id="app-category-filter"><option value="0">All tools</option></select></div><div id="app-tools"></div>';
+      var categoryPicker = document.getElementById("app-category-filter");
+      var toolList = document.getElementById("app-tools");
+      categories.slice(1).forEach(function (category, index) {
+        var option = document.createElement("option");
+        option.value = String(index + 1);
+        option.textContent = category[0];
+        categoryPicker.appendChild(option);
       });
+      var section = Number(route[1]);
+      categoryPicker.value = categories[section] ? String(section) : "0";
+      categoryPicker.addEventListener("change", function () {
+        location.hash = this.value === "0" ? "tools" : "tools/" + this.value;
+      });
+      function showGroup(title, items) {
+        var heading = document.createElement("h2");
+        heading.textContent = title;
+        toolList.appendChild(heading);
+        var list = document.createElement("div");
+        toolList.appendChild(list);
+        renderCards(items, list, "");
+      }
+      if (!categories[section]) {
+        categories.slice(1).forEach(function (category, index) {
+          showGroup(category[0], tools.filter(function (tool) { return tool[4] === index + 1; }));
+        });
+      } else {
+        var scoped = tools.filter(function (tool) { return tool[4] === section; });
+        var groups = section === 1 ? ["Basic Units", "Advanced Units"] : section === 7 ? apcGroups : null;
+        if (groups) {
+          groups.forEach(function (group) {
+            showGroup(group, scoped.filter(function (tool) { return tool[5] === group; }));
+          });
+        } else {
+          showGroup(categories[section][0], scoped);
+        }
+      }
     } else if (page === "history" || page === "favorites") {
       screen.innerHTML = '<h1>' + (page === "history" ? "History" : "Favorites") + '</h1><div id="app-tools"></div>';
       renderCards(page === "history" ? history() : read("favorites", []).map(byFile).filter(Boolean),
@@ -255,20 +283,23 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     tools.forEach(function (entry) {
-      if (entry[4] === "Engineering") entry[5] = existingGroups[entry[0]] || "Other Engineering";
-      if (entry[4] === "Unit Converters") entry[5] = "Basic Units";
+      if (entry[4] === "Unit Converters") {
+        entry[4] = 1;
+        entry[5] = "Basic Units";
+      } else {
+        entry[4] = entry[4] === "Plate Development" ? 14 : existingSections[entry[0]];
+      }
     });
     if (window.EngineeringTools) {
       tools = tools.concat(window.EngineeringTools.map(function (entry) {
         var section = Number(entry.id.split(".")[0]);
-        var units = section === 1;
-        return [entry.file, entry.title, entry.description, units ? "↔" : "◇",
-          units ? "Unit Converters" : "Engineering", units ? "Advanced Units" : engineeringGroups[section - (section < 7 ? 2 : 3)]];
+        return [entry.file, entry.title, entry.description, categories[section][1],
+          section, section === 1 ? "Advanced Units" : ""];
       }));
     }
     if (window.ApcTools) {
       tools = tools.concat(window.ApcTools.map(function (entry) {
-        return [entry.file, entry.title, entry.description, "≋", apcCategory, apcGroups[Number(entry.id.split(".")[1]) - 1]];
+        return [entry.file, entry.title, entry.description, categories[7][1], 7, apcGroups[Number(entry.id.split(".")[1]) - 1]];
       }));
     }
     screen = document.getElementById("screen");

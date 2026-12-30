@@ -66,7 +66,7 @@ body.app-home, body.app-tool {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  min-height: 178px;
+  min-height: 124px;
   margin: 0 -14px 18px;
   padding: 14px;
   background: linear-gradient(180deg, rgba(8, 97, 73, .14), rgba(20, 51, 44, .62)),
@@ -117,22 +117,24 @@ body.app-home, body.app-tool {
   border-radius: 8px;
 }
 .app-categories { display: flex; flex-wrap: wrap; margin: 0 -4px; }
-.app-categories a { flex: 1 0 120px; margin: 0 4px 8px; text-align: center; padding: 12px 6px; font-weight: 700; }
-.app-categories span { display: block; color: var(--app-primary); font-size: 26px; }
+.app-categories a { display: flex; align-items: center; flex: 0 0 calc(100% - 8px); min-height: 62px; margin: 0 4px 8px; padding: 9px; box-sizing: border-box; }
+.app-categories a strong { min-width: 0; font-size: .88rem; line-height: 1.3; overflow-wrap: break-word; }
+.category-icon { flex: 0 0 30px; margin-right: 8px; padding: 3px 0; text-align: center; color: var(--app-primary); background: var(--app-soft); border-radius: 7px; font-size: 19px; font-weight: 700; }
+@media (min-width: 380px) { .app-categories a { flex-basis: calc(50% - 8px); } }
+@media (min-width: 720px) { .app-categories a { flex-basis: calc(33.333% - 8px); } }
 #app-recent .section-heading h1 { font-size: 1rem; }
 #app-recents a { display: inline-flex; align-items: center; min-height: 44px; color: var(--app-primary); font-weight: 600; }
-.app-filters { display: flex; flex-wrap: wrap; margin: 0 0 12px; }
-.app-filters button {
-  min-height: 40px;
-  margin: 0 6px 6px 0;
-  padding: 0 11px;
-  color: var(--app-primary);
-  background: var(--app-soft);
+.app-category-picker { display: flex; flex-direction: column; max-width: 28rem; margin: 0 0 18px; }
+.app-category-picker label { margin-bottom: 5px; font-weight: 700; }
+.app-category-picker select {
+  min-height: 44px;
+  padding: 8px;
+  color: var(--app-text);
+  background: var(--app-panel);
   border: 1px solid var(--app-line);
   border-radius: 9px;
-  font: 600 .8rem system-ui, sans-serif;
+  font: inherit;
 }
-.app-filters button[aria-pressed="true"] { color: var(--app-bg); background: var(--app-primary); }
 .app-settings { display: flex; align-items: center; justify-content: space-between; padding: 12px; width: 100%; font: inherit; }
 .app-settings select { font: inherit; color: var(--app-text); background: var(--app-soft); border: 1px solid var(--app-line); padding: 6px; border-radius: 5px; }
 .app-nav {

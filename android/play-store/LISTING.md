@@ -7,8 +7,8 @@
 | Type and category | App · Tools |
 | Pricing | Free |
 | Package name | `com.industrialcalculation` |
-| Release name | 1.0.0 |
-| Version code | 16 |
+| Release name | 1.0.1 |
+| Version code | 17 |
 | Support email | contact@industrialcalculation.com |
 | Website | https://industrialcalculation.com/ |
 | Privacy policy | https://industrialcalculation.com/android-privacy.html |
@@ -33,7 +33,7 @@ These tools support education and preliminary engineering estimates. Verify appl
 
 ## Closed testing release notes
 
-Initial Google Play release. Includes 168 offline engineering tools, live results, plate development drawings with DXF export, fabrication BOM CSV export, search and favorites.
+New Industrial Calculation icon and a Home screen that shows all 14 tool categories. Choose a category to see its tools. Includes 168 offline engineering tools, live results, DXF and CSV export, search and favorites.
 
 ## Store assets
 
@@ -44,7 +44,7 @@ Initial Google Play release. Includes 168 offline engineering tools, live result
 
 ## Closed testing setup
 
-- Use the signed `industrial-calculation-1.0.0-signed.aab` with Play App Signing.
+- Use the signed `industrial-calculation-1.0.1-signed.aab` with Play App Signing.
 - Complete the content rating, audience, and distribution forms. All calculator functionality is available without signing in. The app build contains no ad or analytics SDK, no Internet permission, and no account creation. Calculator data is processed locally. External links open in the device browser.
 - Review the Data safety answers against the signed release. For this build, the app does not collect or share user data.
 - Add tester email addresses or a Google Group, then share the opt-in link after the closed test is available.

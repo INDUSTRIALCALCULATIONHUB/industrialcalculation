@@ -66,14 +66,14 @@
           <h2 id="calculator-inputs-title">Calculator inputs and result</h2>
           <p>Select the unknown quantity, choose the duct shape and enter the remaining values. Results update as valid values are entered.</p>
 
-          <label>Select Calculation Mode</label>
+          <label for="mode">Select Calculation Mode</label>
           <select id="mode">
             <option value="flow">Flow Rate (Q)</option>
             <option value="velocity">Velocity (V)</option>
             <option value="size">Duct Size</option>
           </select>
 
-          <label>Duct Type</label>
+          <label for="ductType">Duct Type</label>
           <select id="ductType">
             <option value="rect">Rectangular</option>
             <option value="circular">Circular</option>
@@ -162,42 +162,42 @@ function renderInputs(){
     if(mode === "flow"){
         if(type === "rect"){
             html = `
-Width (mm): <input type="number" id="w" placeholder="Enter width in mm">
-Height (mm): <input type="number" id="h" placeholder="Enter height in mm">
-Velocity (m/s): <input type="number" id="v" placeholder="Enter velocity">
+<label for="w">Width (mm):</label> <input type="number" id="w" placeholder="Enter width in mm">
+<label for="h">Height (mm):</label> <input type="number" id="h" placeholder="Enter height in mm">
+<label for="v">Velocity (m/s):</label> <input type="number" id="v" placeholder="Enter velocity">
 `;
         } else {
             html = `
-Diameter (mm): <input type="number" id="d" placeholder="Enter diameter in mm">
-Velocity (m/s): <input type="number" id="v" placeholder="Enter velocity">
+<label for="d">Diameter (mm):</label> <input type="number" id="d" placeholder="Enter diameter in mm">
+<label for="v">Velocity (m/s):</label> <input type="number" id="v" placeholder="Enter velocity">
 `;
         }
     } else if(mode === "velocity"){
         if(type === "rect"){
             html = `
-Width (mm): <input type="number" id="w" placeholder="Enter width in mm">
-Height (mm): <input type="number" id="h" placeholder="Enter height in mm">
+<label for="w">Width (mm):</label> <input type="number" id="w" placeholder="Enter width in mm">
+<label for="h">Height (mm):</label> <input type="number" id="h" placeholder="Enter height in mm">
 
-Flow Rate (m³/hr): <input type="number" id="q" placeholder="Enter flow rate in m³/hr">
+<label for="q">Flow Rate (m³/hr):</label> <input type="number" id="q" placeholder="Enter flow rate in m³/hr">
 `;
         } else {
             html = `
-Diameter (mm): <input type="number" id="d" placeholder="Enter diameter in mm">
+<label for="d">Diameter (mm):</label> <input type="number" id="d" placeholder="Enter diameter in mm">
 
-Flow Rate (m³/hr): <input type="number" id="q" placeholder="Enter flow rate in m³/hr">
+<label for="q">Flow Rate (m³/hr):</label> <input type="number" id="q" placeholder="Enter flow rate in m³/hr">
 `;
         }
     } else {
         if(type === "rect"){
             html = `
-Flow Rate (m³/hr): <input type="number" id="q" placeholder="Enter flow rate in m³/hr">
-Velocity (m/s): <input type="number" id="v" placeholder="Enter velocity">
-Width (mm): <input type="number" id="w" placeholder="Enter width in mm">
+<label for="q">Flow Rate (m³/hr):</label> <input type="number" id="q" placeholder="Enter flow rate in m³/hr">
+<label for="v">Velocity (m/s):</label> <input type="number" id="v" placeholder="Enter velocity">
+<label for="w">Width (mm):</label> <input type="number" id="w" placeholder="Enter width in mm">
 `;
         } else {
             html = `
-Flow Rate (m³/hr): <input type="number" id="q" placeholder="Enter flow rate in m³/hr">
-Velocity (m/s): <input type="number" id="v" placeholder="Enter velocity">
+<label for="q">Flow Rate (m³/hr):</label> <input type="number" id="q" placeholder="Enter flow rate in m³/hr">
+<label for="v">Velocity (m/s):</label> <input type="number" id="v" placeholder="Enter velocity">
 `;
         }
     }
