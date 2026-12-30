@@ -49,7 +49,7 @@
 
     <main class="tool-page-main">
       <section class="tool-page-hero" aria-labelledby="calculator-title">
-        <p class="tool-page-breadcrumb"><a href="index.html">Home</a> / <a href="index.html#tools">Tools</a> / Engineering Calculators / Duct Flow Calculator</p>
+        <p class="tool-page-breadcrumb"><a href="index.html">Home</a> / <a href="calculator-tools.html">Tools</a> / <a href="calculator-tools.html#tools/3">Fluid Mechanics</a> / <a href="calculator-tools.html#tools/3/2">Flow calculations</a> / Duct Flow Calculator</p>
         <div class="tool-page-hero__grid calculator-hero__grid">
           <div>
             <p class="tool-page-kicker">Existing engineering calculator</p>
@@ -324,5 +324,17 @@ function calculate(){
     publicMenuToggle.setAttribute('aria-expanded', String(!isOpen));
   });
 </script>
-</body>
+<script>
+function selectLinkedMode() {
+  const mode = document.getElementById("mode");
+  const value = location.hash.slice(6);
+  if (location.hash.startsWith("#mode-") && Array.from(mode.options).some(option => option.value === value)) {
+    mode.value = value;
+    mode.dispatchEvent(new Event("change"));
+    document.getElementById("output").textContent = "";
+  }
+}
+window.addEventListener("hashchange", selectLinkedMode);
+window.addEventListener("DOMContentLoaded", selectLinkedMode);
+</script></body>
 </html>

@@ -1,0 +1,89 @@
+(function () {
+  "use strict";
+  const groups = window.toolCatalog;
+  const entries = [];
+  groups.forEach(group => {
+    group.items.forEach(sub => {
+      sub.items.forEach(tool => entries.push({ tool, group, sub }));
+    });
+  });
+
+  function drawIcon(icon, item) {
+    icon.setAttribute("aria-hidden", "true");
+    if (!item.drawing) {
+      icon.textContent = item.symbol;
+      if (item.symbol.length > 2) icon.classList.add("unit-symbol");
+      return;
+    }
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    const path = document.createElementNS(ns, "path");
+    path.setAttribute("d", item.drawing);
+    svg.appendChild(path);
+    icon.appendChild(svg);
+  }
+
+  function mount(root, app, favorite) {
+    root.className = "catalog";
+    root.innerHTML = '<a class="catalog-back"></a><div class="catalog-heading"><div><h2 id="tools-title"></h2><p aria-live="polite"></p></div><input type="search" placeholder="Search calculators and converters" aria-label="Search all calculators and converters"></div><div class="catalog-grid"></div>';
+    const search = root.querySelector("input");
+    const grid = root.querySelector(".catalog-grid");
+    const back = root.querySelector(".catalog-back");
+    const route = app ? "#tools" : "calculator-tools.html#tools";
+    function card(item, detail, href) {
+      const row = document.createElement("div");
+      row.className = "catalog-row";
+      const link = document.createElement("a");
+      link.href = href;
+      link.innerHTML = '<span class="catalog-icon"></span><span><strong></strong><small></small></span>';
+      drawIcon(link.firstChild, item);
+      link.querySelector("strong").textContent = item.name;
+      link.querySelector("small").textContent = detail;
+      row.appendChild(link);
+      if (favorite && item.url) row.appendChild(favorite(item));
+      grid.appendChild(row);
+    }
+    function render() {
+      const parts = location.hash.split("/");
+      const index = Number(parts[1]);
+      const group = parts[0] === "#tools" && groups[index - 1];
+      const sub = group && group.items[Number(parts[2]) - 1];
+      const term = search.value.trim().toLowerCase();
+      const matches = term ? entries.filter(({tool, group, sub}) =>
+        [tool.name, group.name, sub.name].join(" ").toLowerCase().includes(term)) : [];
+      back.hidden = !group;
+      back.href = sub ? route + "/" + index : route;
+      back.textContent = "‹ " + (sub ? group.name : "All categories");
+      root.querySelector("h2").textContent = term ? "Search results" : sub ? sub.name : group ? group.name : "Calculation categories";
+      root.querySelector("p").textContent = term ? matches.length + " matching calculations" :
+        sub ? sub.items.length + " calculations" : group ? group.items.length + " subcategories" :
+        groups.length + " categories · " + groups.reduce((n,g) => n + g.items.length, 0) + " subcategories · " + entries.length + " calculations";
+      grid.textContent = "";
+      grid.classList.toggle("catalog-list", !!(group || term));
+      if (term || sub) {
+        const results = term ? matches : entries.filter(entry => entry.sub === sub);
+        results.forEach(({tool, group, sub}) => card(tool,
+          group.name + " / " + sub.name + (tool.mode ? " · Shared mode" : ""),
+          tool.url + (tool.mode ? "#mode-" + tool.mode : "")));
+      } else if (group) {
+        group.items.forEach((s, i) => card(s, s.items.length + " calculations", route + "/" + index + "/" + (i + 1)));
+      } else {
+        groups.forEach((g, i) => card(g, g.items.length + " subcategories · " +
+          entries.filter(entry => entry.group === g).length + " calculations", route + "/" + (i + 1)));
+      }
+    }
+    search.addEventListener("input", render);
+    if (!app && root.hasAttribute("data-directory")) {
+      window.addEventListener("hashchange", () => {
+        search.value = "";
+        render();
+        window.scrollTo(0, 0);
+      });
+    }
+    render();
+  }
+  window.mountToolCatalog = mount;
+  const root = document.querySelector("[data-tool-catalog]");
+  if (root) mount(root, false);
+})();
