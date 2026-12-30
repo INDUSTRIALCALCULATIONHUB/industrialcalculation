@@ -14,6 +14,7 @@ def websiteAssets = tasks.register('bundleWebsiteTools', Sync) {
     filteringCharset = 'UTF-8'
     from(rootProject.projectDir.parentFile) {
         include toolPages
+        include 'assets/css/tool-navigation.css', 'assets/js/tool-catalog.js', 'assets/js/tool-navigation.js'
         include 'apc-*.html', 'air-pollution-control-calculators.html'
         include 'engineering-*.html', 'fabrication-bom-creator.html'
         exclude 'engineering-reference-data.html'

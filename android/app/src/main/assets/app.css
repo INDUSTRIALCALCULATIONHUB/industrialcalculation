@@ -223,3 +223,5 @@ body.app-tool {
   .app-tool.transition-tool-page .site-frame { max-width: none; padding: 0; }
   .app-tool.transition-tool-page .transition-table-wrap { max-height: none; overflow: visible; }
 }
+.app-home .catalog { margin-top: 16px; }
+.app-tool .tool-symbol-art { color: var(--app-primary); background: var(--app-soft); border-color: var(--app-line); }

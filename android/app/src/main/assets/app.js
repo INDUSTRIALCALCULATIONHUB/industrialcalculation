@@ -184,80 +184,26 @@
       if (link.hash === "#" + page) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     });
-    if (page === "home") {
-      screen.innerHTML = '<div class="app-hero"><label class="app-search"><span aria-hidden="true">⌕</span><input type="search" placeholder="Search calculators and converters" aria-label="Search calculators and converters"></label></div>' +
-        '<section id="app-search-results" hidden><h1>Search results</h1><div id="app-matches"></div></section>' +
-        '<section id="app-categories"><h2>Calculation categories</h2><div class="app-categories"></div></section>' +
-        '<section id="app-recent"><div class="section-heading"><h1>Recent tools</h1><a href="#history">View all ›</a></div><div id="app-recents"></div></section>';
-      var grid = screen.querySelector(".app-categories");
-      categories.slice(1).forEach(function (category, index) {
-        var link = document.createElement("a");
-        link.href = "#tools/" + (index + 1);
-        var icon = document.createElement("span");
-        icon.className = "category-icon";
-        icon.setAttribute("aria-hidden", "true");
-        icon.textContent = category[1];
-        var title = document.createElement("strong");
-        title.textContent = category[0];
-        link.appendChild(icon);
-        link.appendChild(title);
-        grid.appendChild(link);
-      });
-      var lastTool = history()[0];
-      document.getElementById("app-recent").hidden = !lastTool;
-      if (lastTool) {
-        var recentLink = document.createElement("a");
-        recentLink.href = lastTool[0];
-        recentLink.textContent = lastTool[1];
-        document.getElementById("app-recents").appendChild(recentLink);
-      }
-      screen.querySelector("input").addEventListener("input", function () {
-        var term = this.value.trim().toLowerCase();
-        document.getElementById("app-search-results").hidden = !term;
-        document.getElementById("app-recent").hidden = !!term || !lastTool;
-        document.getElementById("app-categories").hidden = !!term;
-        renderCards(tools.filter(function (tool) {
-          return (tool[1] + " " + tool[2] + " " + categories[tool[4]][0] + " " + (tool[5] || "")).toLowerCase().indexOf(term) !== -1;
-        }), document.getElementById("app-matches"), "No matching tools.");
-      });
-    } else if (page === "tools") {
-      screen.innerHTML = '<h1>Tools</h1><div class="app-category-picker"><label for="app-category-filter">Category</label>' +
-        '<select id="app-category-filter"><option value="0">All tools</option></select></div><div id="app-tools"></div>';
-      var categoryPicker = document.getElementById("app-category-filter");
-      var toolList = document.getElementById("app-tools");
-      categories.slice(1).forEach(function (category, index) {
-        var option = document.createElement("option");
-        option.value = String(index + 1);
-        option.textContent = category[0];
-        categoryPicker.appendChild(option);
-      });
-      var section = Number(route[1]);
-      categoryPicker.value = categories[section] ? String(section) : "0";
-      categoryPicker.addEventListener("change", function () {
-        location.hash = this.value === "0" ? "tools" : "tools/" + this.value;
-      });
-      function showGroup(title, items) {
-        var heading = document.createElement("h2");
-        heading.textContent = title;
-        toolList.appendChild(heading);
-        var list = document.createElement("div");
-        toolList.appendChild(list);
-        renderCards(items, list, "");
-      }
-      if (!categories[section]) {
-        categories.slice(1).forEach(function (category, index) {
-          showGroup(category[0], tools.filter(function (tool) { return tool[4] === index + 1; }));
+    if (page === "home" || page === "tools") {
+      screen.innerHTML = '<section id="app-catalog"></section>';
+      window.mountToolCatalog(document.getElementById("app-catalog"), true, function (item) {
+        var button = document.createElement("button");
+        button.className = "app-icon";
+        button.type = "button";
+        star(button, read("favorites", []).indexOf(item.url) !== -1, item.name);
+        button.addEventListener("click", function () {
+          star(button, toggleFavorite(item.url), item.name);
         });
-      } else {
-        var scoped = tools.filter(function (tool) { return tool[4] === section; });
-        var groups = section === 1 ? ["Basic Units", "Advanced Units"] : section === 7 ? apcGroups : null;
-        if (groups) {
-          groups.forEach(function (group) {
-            showGroup(group, scoped.filter(function (tool) { return tool[5] === group; }));
-          });
-        } else {
-          showGroup(categories[section][0], scoped);
-        }
+        return button;
+      });
+      var recent = history()[0];
+      if (page === "home" && recent) {
+        var section = document.createElement("section");
+        section.innerHTML = '<div class="section-heading"><h2>Recent tools</h2><a href="#history">View all ›</a></div><a class="recent-tool"></a>';
+        var link = section.querySelector(".recent-tool");
+        link.href = recent[0];
+        link.textContent = recent[1];
+        screen.appendChild(section);
       }
     } else if (page === "history" || page === "favorites") {
       screen.innerHTML = '<h1>' + (page === "history" ? "History" : "Favorites") + '</h1><div id="app-tools"></div>';
@@ -337,6 +283,8 @@
     header.className = "app-bar";
     header.innerHTML = '<a class="app-icon" href="calculator-tools.html#tools" aria-label="Back to tools">‹</a><img class="app-brand-mark" src="assets/brand/industrial-calculation-hub-mark.svg" alt=""><strong></strong><button class="app-icon end" type="button"></button>';
     header.querySelector("strong").textContent = tool[1];
+    var parent = document.querySelector(".tool-page-breadcrumb a:last-of-type");
+    if (parent) header.querySelector("a").href = parent.getAttribute("href");
     var favorite = header.querySelector("button");
     star(favorite, read("favorites", []).indexOf(file) !== -1, tool[1]);
     favorite.addEventListener("click", function () { star(favorite, toggleFavorite(file), tool[1]); });
