@@ -66,7 +66,7 @@
     "silo-bunker-sizing.html": 9
   };
   var tabs = [
-    ["home", "⌂", "Home"], ["tools", "▦", "Tools"], ["history", "◷", "History"],
+    ["home", "⌂", "Home"], ["history", "◷", "History"],
     ["favorites", "☆", "Favorites"], ["settings", "⚙", "Settings"]
   ];
   var screen;
@@ -153,6 +153,63 @@
     });
   }
 
+  function installToolHeader(header, tool) {
+    header.className = "app-bar";
+    header.innerHTML = '<img class="app-brand-mark" src="assets/brand/industrial-calculation-hub-mark.svg" alt=""><strong>Industrial Calculation Hub</strong>';
+    var controls = document.createElement("div");
+    controls.className = "tool-navigation";
+    controls.innerHTML = '<a class="tool-parent" href="calculator-tools.html#home">‹ All categories</a>' +
+      '<input type="search" placeholder="Search calculators and converters" aria-label="Search all calculators and converters" autocomplete="off">' +
+      '<div class="tool-matches" hidden></div>';
+    header.parentNode.insertBefore(controls, header.nextSibling);
+    var parent = document.querySelector(".tool-page-breadcrumb a:last-of-type");
+    if (parent && parent.hash.indexOf("#tools/") === 0) {
+      var back = controls.querySelector("a");
+      back.href = parent.href;
+      back.textContent = "‹ " + parent.textContent.trim();
+    }
+    if (tool) {
+      var title = document.querySelector("h1");
+      var row = document.createElement("div");
+      row.className = "app-title-row";
+      title.parentNode.insertBefore(row, title);
+      row.appendChild(title);
+      var favorite = document.createElement("button");
+      favorite.className = "app-icon";
+      favorite.type = "button";
+      row.appendChild(favorite);
+      star(favorite, read("favorites", []).indexOf(tool[0]) !== -1, tool[1]);
+      favorite.addEventListener("click", function () { star(favorite, toggleFavorite(tool[0]), tool[1]); });
+    }
+    var input = controls.querySelector("input");
+    var results = controls.querySelector(".tool-matches");
+    function search() {
+      var term = input.value.toLowerCase().trim();
+      results.textContent = "";
+      results.hidden = !term;
+      if (!term) return;
+      window.toolCatalog.forEach(function (group) {
+        group.items.forEach(function (sub) {
+          sub.items.forEach(function (item) {
+            if ([item.name, group.name, sub.name].join(" ").toLowerCase().indexOf(term) < 0) return;
+            var link = document.createElement("a");
+            link.href = item.url + (item.mode ? "#mode-" + item.mode : "");
+            link.textContent = item.name;
+            results.appendChild(link);
+          });
+        });
+      });
+      if (!results.childElementCount) results.textContent = "No matching tools";
+    }
+    var script = document.createElement("script");
+    script.src = "assets/js/tool-catalog.js";
+    script.onload = function () {
+      input.addEventListener("input", search);
+      search();
+    };
+    document.head.appendChild(script);
+  }
+
   function navigation(onToolPage) {
     var el = document.createElement("nav");
     el.className = "app-nav";
@@ -165,7 +222,7 @@
       icon.setAttribute("aria-hidden", "true");
       link.appendChild(icon);
       link.appendChild(document.createTextNode(tab[2]));
-      if (onToolPage && tab[0] === "tools") link.setAttribute("aria-current", "page");
+      if (onToolPage && tab[0] === "home") link.setAttribute("aria-current", "page");
       el.appendChild(link);
     });
     document.body.appendChild(el);
@@ -184,7 +241,14 @@
       if (link.hash === "#" + page) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     });
-    if (page === "home" || page === "tools") {
+    var detail = page === "settings" && route.length === 2 && document.getElementById("settings-" + route[1]);
+    if (detail && detail.content) {
+      screen.innerHTML = '<a class="settings-back" href="#settings">‹ Back to Settings</a><article class="settings-detail"></article>';
+      screen.querySelector("article").appendChild(detail.content.cloneNode(true));
+      var title = screen.querySelector("h1");
+      title.tabIndex = -1;
+      title.focus();
+    } else if (page === "home") {
       screen.innerHTML = '<section id="app-catalog"></section>';
       window.mountToolCatalog(document.getElementById("app-catalog"), true, function (item) {
         var button = document.createElement("button");
@@ -196,14 +260,22 @@
         });
         return button;
       });
-      var recent = history()[0];
-      if (page === "home" && recent) {
+      var back = screen.querySelector(".catalog-back");
+      if (back.hash === "#tools") back.href = "#home";
+      var recent = history().slice(0, 3);
+      if (back.hidden && recent.length) {
         var section = document.createElement("section");
-        section.innerHTML = '<div class="section-heading"><h2>Recent tools</h2><a href="#history">View all ›</a></div><a class="recent-tool"></a>';
-        var link = section.querySelector(".recent-tool");
-        link.href = recent[0];
-        link.textContent = recent[1];
-        screen.appendChild(section);
+        section.id = "app-recent";
+        section.innerHTML = '<div class="section-heading"><h2>Recently used</h2><a href="#history">View all ›</a></div>';
+        recent.forEach(function (tool) {
+          var link = document.createElement("a");
+          link.href = tool[0];
+          link.textContent = tool[1];
+          section.appendChild(link);
+        });
+        var search = screen.querySelector(".catalog-heading input");
+        search.insertAdjacentElement("afterend", section);
+        search.addEventListener("input", function () { section.hidden = !!search.value.trim(); });
       }
     } else if (page === "history" || page === "favorites") {
       screen.innerHTML = '<h1>' + (page === "history" ? "History" : "Favorites") + '</h1><div id="app-tools"></div>';
@@ -213,7 +285,7 @@
       screen.innerHTML = '<h1>Settings</h1><section class="app-settings"><label for="appearance"><strong>Appearance</strong><small>Choose the app color mode</small></label>' +
         '<select id="appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></section>' +
         '<button class="app-settings" id="clear-history" type="button">Clear tool history</button>' +
-        '<p id="app-status" role="status"></p><a class="app-settings" href="android-privacy.html">Privacy policy ›</a><a class="app-settings" href="about.html">About ›</a><a class="app-settings" href="contact.html">Contact ›</a><a class="app-settings" href="disclaimer.html">Disclaimer ›</a>';
+        '<p id="app-status" role="status"></p><a class="app-settings" href="#settings/privacy">Privacy policy ›</a><a class="app-settings" href="#settings/about">About ›</a><a class="app-settings" href="#settings/contact">Contact ›</a><a class="app-settings" href="#settings/disclaimer">Disclaimer ›</a>';
       var selector = document.getElementById("appearance");
       selector.value = read("appearance", "system");
       selector.addEventListener("change", function () {
@@ -251,6 +323,9 @@
     screen = document.getElementById("screen");
     if (screen) {
       nav = navigation(false);
+      window.addEventListener("pageshow", function (event) {
+        if (event.persisted) render();
+      });
       render();
       window.addEventListener("hashchange", function () { render(); window.scrollTo(0, 0); });
       return;
@@ -258,6 +333,7 @@
     var file = location.pathname.split("/").pop();
     if (file === "air-pollution-control-calculators.html" || file === "engineering-calculators-directory.html") {
       document.body.classList.add("app-tool");
+      installToolHeader(document.querySelector(".public-header"), null);
       navigation(true);
       return;
     }
@@ -270,24 +346,8 @@
       var actions = document.querySelector(".transition-actions");
       var lengths = document.querySelector(".transition-lengths");
       lengths.parentNode.insertBefore(actions, lengths);
-      var menu = header.querySelector(".public-menu-toggle");
-      var destinations = header.querySelector(".public-nav");
-      menu.addEventListener("click", function () {
-        var open = destinations.getAttribute("data-open") !== "true";
-        destinations.setAttribute("data-open", String(open));
-        menu.setAttribute("aria-expanded", String(open));
-      });
-      navigation(true);
-      return;
     }
-    header.className = "app-bar";
-    header.innerHTML = '<a class="app-icon" href="calculator-tools.html#tools" aria-label="Back to tools">‹</a><img class="app-brand-mark" src="assets/brand/industrial-calculation-hub-mark.svg" alt=""><strong></strong><button class="app-icon end" type="button"></button>';
-    header.querySelector("strong").textContent = tool[1];
-    var parent = document.querySelector(".tool-page-breadcrumb a:last-of-type");
-    if (parent) header.querySelector("a").href = parent.getAttribute("href");
-    var favorite = header.querySelector("button");
-    star(favorite, read("favorites", []).indexOf(file) !== -1, tool[1]);
-    favorite.addEventListener("click", function () { star(favorite, toggleFavorite(file), tool[1]); });
+    installToolHeader(header, tool);
     if (file === "duct-flow-calculator.html") {
       ["mode", "ductType"].forEach(function (id) {
         document.getElementById(id).addEventListener("change", function () {

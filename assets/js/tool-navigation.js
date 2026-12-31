@@ -52,8 +52,10 @@
   function mount(root, app, favorite) {
     const directory = root.hasAttribute("data-directory");
     root.className = "catalog";
-    root.innerHTML = '<a class="catalog-back"></a><div class="catalog-heading"><div><h2 id="tools-title"></h2><p aria-live="polite"></p></div><input type="search" placeholder="Search calculators and converters" aria-label="Search all calculators and converters"></div><div class="catalog-grid"></div>';
-    const search = root.querySelector("input");
+    const headerSearch = !app && !directory && document.getElementById("hub-search");
+    const filter = headerSearch ? "" : '<input type="search" placeholder="Search calculators and converters" aria-label="Search all calculators and converters">';
+    root.innerHTML = '<a class="catalog-back"></a><div class="catalog-heading"><div><h2 id="tools-title"></h2><p aria-live="polite"></p></div>' + filter + '</div><div class="catalog-grid"></div>';
+    const search = headerSearch || root.querySelector("input");
     const grid = root.querySelector(".catalog-grid");
     const back = root.querySelector(".catalog-back");
     const route = app ? "#tools" : "calculator-tools.html#tools";

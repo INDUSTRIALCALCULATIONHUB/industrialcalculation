@@ -48,7 +48,7 @@
     return value.toLocaleString(undefined, { maximumSignificantDigits: 7 });
   }
 
-  function renderFields() {
+  function renderFields(previousValue) {
     fields.textContent = "";
     inputs = active.fields.map(function (field, index) {
       var wrapper = add(fields, "div");
@@ -70,6 +70,7 @@
       label.htmlFor = input.id;
       return input;
     });
+    if (active.quantity && previousValue != null) inputs[0].value = previousValue;
     if (formula) formula.textContent = active.formula;
     calculate();
   }
@@ -88,6 +89,10 @@
     });
     if (invalid >= 0) {
       var field = active.fields[invalid];
+      if (active.quantity && invalid === 0) {
+        error.textContent = "Enter a valid number for " + active.quantity.toLowerCase() + ".";
+        return;
+      }
       error.textContent = field.label + " " + (field.options ? "requires a selection." : rules[field.rule][1]);
       return;
     }
@@ -95,6 +100,18 @@
       var rows = active.calculate.apply(null, values);
       if (rows.some(function (row) { return !Number.isFinite(row.value); })) {
         throw new Error("These inputs produce a result outside the supported numeric range.");
+      }
+      if (active.quantity) {
+        var quantity = active.quantity.toLowerCase();
+        window.ICHConverterResults.render(results, {
+          rows: rows,
+          title: active.quantity.charAt(0) + quantity.slice(1) + " conversion results",
+          quantityLabel: active.quantity,
+          context: "All values represent the same " + quantity + " as the value entered above.",
+          unitColumn: "Unit",
+          valueColumn: "Equivalent value"
+        });
+        return;
       }
       var list = add(results, "dl");
       list.className = "apc-output";
@@ -110,7 +127,11 @@
   function update(event) {
     if (event.target === selector) {
       var next = modes[selector.selectedIndex];
-      if (next && next !== active) { active = next; renderFields(); }
+      if (next && next !== active) {
+        var previousValue = active.quantity ? inputs[0].value : null;
+        active = next;
+        renderFields(previousValue);
+      }
     } else {
       calculate();
     }

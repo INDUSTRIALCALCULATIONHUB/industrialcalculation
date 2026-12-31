@@ -18,7 +18,8 @@
   </script>
 <script defer src="assets/js/site-search.js?v=20260824-level3"></script><link rel="stylesheet" href="assets/css/tool-navigation.css">
   <script defer src="assets/js/tool-catalog.js"></script>
-  <script defer src="assets/js/tool-navigation.js"></script>
+  <script defer src="assets/js/tool-navigation.js?v=single-search"></script>
+  <link rel="stylesheet" href="assets/css/home-domains.css?v=hero-banner">
 </head>
 <body class="public-page hub-home">
   <div class="site-frame">
@@ -35,7 +36,13 @@
         <a href="#reference-data">Reference Data</a>
         <a href="about.html">About</a>
       </nav>
-      <a class="header-search" href="#knowledge" aria-label="Browse topics, tools and articles"><span>Search topics, tools, articles...</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6"/><path d="m16 16 5 5"/></svg></a>
+      <form class="header-search" action="search.html" method="get" role="search" aria-label="Search engineering resources">
+        <label class="sr-only" for="hub-search">Search calculators, converters and engineering topics</label>
+        <input id="hub-search" name="q" type="search" placeholder="Search tools and topics" required>
+        <button type="submit" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 5 5"/></svg>
+        </button>
+      </form>
     </header>
 
     <main class="portal-main">
@@ -51,13 +58,6 @@
         </div>
         <div class="portal-hero__art">
           <img src="assets/illustrations/hero-industrial-blueprint-v2.png" alt="Original technical blueprint illustration of an industrial process plant and engineering gear">
-          <form class="hub-hero-search" action="search.html" method="get" role="search" aria-label="Search engineering resources">
-            <label class="sr-only" for="hub-search">Search calculators, converters and engineering topics</label>
-            <input id="hub-search" name="q" type="search" placeholder="Search calculators, converters and topics" required>
-            <button type="submit" aria-label="Search">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 5 5"/></svg>
-            </button>
-          </form>
         </div>
       </section>
 
@@ -69,19 +69,19 @@
         <div class="portal-domain-grid">
           <a class="portal-domain-card" id="engineering" href="engineering.html">
             <h3>Engineering</h3><p>Engineering fundamentals, mechanics, materials, fluid flow, thermal systems and more.</p>
-            <img src="assets/illustrations/domain-engineering-beam-v2.png" alt="Structural beam under uniformly distributed load illustration"><span>Explore knowledge →</span>
+            <div class="domain-art"><img src="assets/illustrations/domain-engineering-beam-v2.png" alt="Structural beam under uniformly distributed load illustration"></div><span>Explore knowledge →</span>
           </a>
           <a class="portal-domain-card" id="industrial-equipment" href="industrial-equipment.html">
             <h3>Industrial Equipment</h3><p>Pumps, compressors, heat exchangers, boilers, valves and equipment design.</p>
-            <img src="assets/illustrations/domain-equipment-pumps-v3.png" alt="Isometric centrifugal pump and motor on a base frame illustration"><span>Explore knowledge →</span>
+            <div class="domain-art"><img src="assets/illustrations/domain-equipment-pumps-v3.png" alt="Isometric centrifugal pump and motor on a base frame illustration"></div><span>Explore knowledge →</span>
           </a>
           <a class="portal-domain-card" id="industrial-processes" href="industrial-processes.html">
             <h3>Industrial Processes</h3><p>Process calculations, mass and energy balances, P&amp;ID and process design.</p>
-            <img src="assets/illustrations/domain-process-vessels-v2.png" alt="Connected industrial process vessels and pipes illustration"><span>Explore knowledge →</span>
+            <div class="domain-art"><img src="assets/illustrations/domain-process-vessels-v2.png" alt="Connected industrial process vessels and pipes illustration"></div><span>Explore knowledge →</span>
           </a>
           <a class="portal-domain-card" id="reference-data" href="engineering-reference-data.html">
             <h3>Engineering Reference Data</h3><p>Physical properties, standards, materials, fasteners, pipes and dimensional data.</p>
-            <img src="assets/illustrations/domain-reference-data-v2.png" alt="Engineering reference table and fastener illustration"><span>Explore reference data →</span>
+            <div class="domain-art"><img src="assets/illustrations/domain-reference-data-v2.png" alt="Engineering reference table and fastener illustration"></div><span>Explore reference data →</span>
           </a>
         </div>
       </section>
@@ -92,9 +92,9 @@
           <h2 id="knowledge-title">Latest Articles</h2>
           <p class="portal-card__intro">In-depth articles and guides from the engineering knowledge base.</p>
           <div class="article-list--compact">
-            <a href="pipe-flow-basics.html"><span class="article-list__sketch"></span><span><strong>Pipe Flow Basics</strong><small>Fluid mechanics</small></span></a>
-            <a href="heat-transfer-explained.html"><span class="article-list__sketch"></span><span><strong>Heat Transfer: Principles and Applications</strong><small>Thermal engineering</small></span></a>
-            <a href="reynolds-number-explained.html"><span class="article-list__sketch"></span><span><strong>Reynolds Number: Laminar and Turbulent Flow</strong><small>Fluid mechanics</small></span></a>
+            <a href="pipe-flow-basics.html"><svg class="article-list__sketch" width="100%" viewBox="0 0 72 44" aria-hidden="true" fill="none" stroke="#14574d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#bfdfd6" d="M8 12H64V32H8Z"/><path fill="#fff" d="M5 8h6v28H5zM61 8h6v28h-6z"/><path d="M14 16h44v12H14" stroke="none" fill="#edfffc"/><path stroke="#027e87" stroke-width="2" d="M16 22h14m-4-4 4 4-4 4m11-4h16m-4-4 4 4-4 4"/></svg><span><strong>Pipe Flow Basics</strong><small>Fluid mechanics</small></span></a>
+            <a href="heat-transfer-explained.html"><svg class="article-list__sketch" width="100%" viewBox="0 0 72 44" aria-hidden="true" fill="none" stroke="#14574d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="15" height="32" rx="3" fill="#ffe1c6" stroke="#b34b20"/><rect x="51" y="6" width="15" height="32" rx="3" fill="#b9e6f0" stroke="#166d88"/><path stroke="#bd5226" d="M11 13v18m5-18v18M26 12h19m-4-4 4 4-4 4M26 22h19m-4-4 4 4-4 4M26 32h19m-4-4 4 4-4 4"/><path stroke="#166d88" d="M56 13v18m5-18v18"/></svg><span><strong>Heat Transfer: Principles and Applications</strong><small>Thermal engineering</small></span></a>
+            <a href="reynolds-number-explained.html"><svg class="article-list__sketch" width="100%" viewBox="0 0 72 44" aria-hidden="true" fill="none" stroke="#14574d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h62M5 20h62M5 24h62M5 40h62"/><path stroke="#128c9a" d="M6 8h60M6 12h60M6 16h60M6 30q10-7 17 2t15 0 15 0 13-2M6 35q9 5 16-3t16 0 15 0 13 3"/><path d="M6 32c14 1 11-6 22-4s5 12 16 8 12-9 22-8"/></svg><span><strong>Reynolds Number: Laminar and Turbulent Flow</strong><small>Fluid mechanics</small></span></a>
           </div>
         </section>
         <section class="portal-card knowledge-library" aria-labelledby="knowledge-library-title">
@@ -446,7 +446,7 @@
         </section>
         <div class="portal-bottom-grid">
           <section class="portal-card portal-card--soft book-card" aria-labelledby="books-title">
-            <img class="book-card__art" src="assets/illustrations/book-reference-v2.png" alt="Open engineering reference book illustration">
+            <div class="domain-art book-panel"><img class="book-card__art" src="assets/illustrations/book-reference-v2.png" alt="Open engineering reference book illustration"></div>
             <div><h3 id="books-title">Fundamental Book Reference</h3><p>New knowledge pages use fundamental books as their primary source base. Source details will be shown on each technical page.</p><a class="inline-link" href="about.html">Read our content approach →</a></div>
           </section>
           <aside class="review-card" aria-label="Content review and quality">
@@ -471,6 +471,17 @@
   <script>
     const publicMenuToggle = document.querySelector('.public-menu-toggle');
     const publicNavigation = document.querySelector('.public-nav');
+    function updateCurrentSection() {
+      const links = Array.from(publicNavigation.querySelectorAll('a'));
+      const current = links.find(link => link.hash && link.hash === location.hash) || links[0];
+      for (const link of links) {
+        if (link === current) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      }
+    }
+    updateCurrentSection();
+    window.addEventListener('hashchange', updateCurrentSection);
+    window.addEventListener('pageshow', updateCurrentSection);
     publicMenuToggle?.addEventListener('click', () => {
       const isOpen = publicNavigation.dataset.open === 'true';
       publicNavigation.dataset.open = String(!isOpen);

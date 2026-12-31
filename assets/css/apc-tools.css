@@ -16,3 +16,7 @@
 .apc-inputs select, .apc-mode select { display: block; width: 100%; min-height: 44px; padding: .55rem; font: inherit; color: var(--ink-strong); background: var(--surface, white); border: 1px solid var(--edge); border-radius: .45rem; }
 .apc-mode { display: block; max-width: 24rem; margin-bottom: 1rem; font-weight: 650; }
 [data-theme="dark"] .apc-inputs select, [data-theme="dark"] .apc-mode select { color: var(--app-text); background: var(--app-panel); border-color: var(--app-line); }
+.advanced-converter .apc-inputs { grid-template-columns: minmax(0, 1fr); }
+.advanced-converter .apc-inputs > div { min-width: 0; }
+.advanced-converter .apc-inputs select { max-width: 100%; }
+.advanced-converter .converter-results__value { -webkit-user-select: all; user-select: all; cursor: text; }

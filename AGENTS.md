@@ -1,5 +1,7 @@
 # Repository Instructions
 
+After each development change, start or verify local previews using `python review_local.py` and provide links for desktop (http://127.0.0.1:8765/), mobile (http://127.0.0.1:8765/mobile) and Android browser preview (http://127.0.0.1:8766/). Keep the Android web assets current for affected tools. Identify native features that require device testing. Do not generate APKs unless requested.
+
 When creating, modifying, reviewing, or testing any plate-development calculator page in this repository, read and follow [PLATE-DEVELOPMENT-PAGE-RULES.md](PLATE-DEVELOPMENT-PAGE-RULES.md) before editing the implementation.
 
 Treat that file as the shared baseline for plate-development inputs, mid-surface geometry, orthographic views, complete developed patterns, dimensions, DXF, print/PDF, colours, annotations, local review, and acceptance checks. A later explicit instruction from the user overrides the baseline for the affected page.

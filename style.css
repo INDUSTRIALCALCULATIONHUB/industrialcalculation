@@ -564,47 +564,6 @@ button:hover { background: var(--copper-dark); }
     background: linear-gradient(180deg, rgba(8, 97, 73, .14), rgba(20, 51, 44, .62));
     pointer-events: none;
   }
-  .hub-hero-search {
-    position: absolute;
-    z-index: 1;
-    bottom: 16px;
-    left: 16px;
-    right: 16px;
-    display: flex;
-    align-items: center;
-    min-height: 48px;
-    padding: 0 4px 0 15px;
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-radius: 26px;
-    box-shadow: 0 4px 15px rgba(var(--shadow-rgb), .12);
-  }
-  .hub-hero-search:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
-  .hub-hero-search input {
-    flex: 1;
-    width: 0;
-    min-width: 0;
-    padding: 8px 0;
-    color: var(--ink-strong);
-    background: transparent;
-    border: 0;
-    outline: none;
-  }
-  .hub-hero-search input:focus-visible { outline: none; }
-  .hub-hero-search button {
-    display: grid;
-    place-items: center;
-    flex: 0 0 44px;
-    min-height: 44px;
-    padding: 0;
-    color: var(--teal);
-    background: transparent;
-    border: 0;
-    border-radius: 50%;
-    cursor: pointer;
-  }
-  .hub-hero-search svg { width: 21px; height: 21px; }
-
   .hub-home .portal-domain-card,
   .hub-home .tool-directory__group,
   .hub-tools-directory .tool-directory__group {

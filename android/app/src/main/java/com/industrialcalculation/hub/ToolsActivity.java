@@ -276,6 +276,10 @@ public final class ToolsActivity extends Activity {
     @Override
     public void onBackPressed() {
         String current = web.getUrl();
+        if (current != null && current.startsWith(HOME_PAGE + "#settings/")) {
+            web.loadUrl(HOME_PAGE + "#settings");
+            return;
+        }
         if (current != null && !HOME_PAGE.equals(current) && !(HOME_PAGE + "#home").equals(current)) {
             web.loadUrl(HOME_PAGE);
             return;

@@ -1,0 +1,22 @@
+<!doctype html>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Explore by Domain | Design preview</title>
+<style>
+body{margin:0;background:#e6f2ed;display:grid;place-items:center;height:100dvh}iframe{border:0;width:100%;height:100dvh}
+#mobile:target{width:min(390px,100%);height:min(844px,100dvh)}
+</style>
+
+<iframe id="mobile" title="Homepage design preview"></iframe>
+<script>
+const frame=document.querySelector('iframe');
+frame.onload=()=>{
+ const doc=frame.contentDocument;
+ if(!doc || !doc.querySelector('.hub-home'))return;
+ doc.documentElement.style.scrollBehavior='auto';
+ doc.querySelector('#domains-title').scrollIntoView();
+};
+frame.src='index.html';
+</script>
+
+
+

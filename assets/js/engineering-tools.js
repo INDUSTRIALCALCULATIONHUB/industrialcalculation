@@ -24,45 +24,51 @@
   function calculator(id, slug, title, description, fields, formula, calculate, note) {
     add(id, slug, title + " Calculator", description, [mode("", fields, formula, calculate)], note);
   }
-  function unitSelect(label, units, example) {
-    return { label: label, options: units.map(function (unit) { return unit[0]; }), example: example };
-  }
-  function conversionMode(label, units) {
-    return mode(label, [signed("Value", "", 1), unitSelect("From unit", units, 0), unitSelect("To unit", units, 1)],
-      "Result = value × source SI factor ÷ destination SI factor",
-      function (value, from, to) {
-        return [result("Converted value", units[to][0], value * units[from][1] / units[to][1])];
+  function conversionMode(quantity, units) {
+    var names = units.map(function (unit) { return unit[2] + " (" + unit[0] + ")"; });
+    var conversion = mode(quantity, [
+      signed("Enter " + quantity.replace(" viscosity", " Viscosity") + " Value", "", quantity === "Velocity" ? 20 : 1),
+      { label: "Select Input Unit", options: names, example: 0 }
+    ], "Equivalent value = input value × input SI factor ÷ output SI factor",
+    function (value, from) {
+      return units.map(function (unit, index) {
+        var equivalent = index === from ? value : value * (units[from][1] / unit[1]);
+        if (value !== 0 && equivalent === 0) throw new Error("The value is too small to convert accurately.");
+        return result(quantity, names[index], equivalent);
       });
+    });
+    conversion.quantity = quantity;
+    return conversion;
   }
   function converter(id, slug, title, units, note) {
     add(id, slug, title + " Conversion", "Convert " + title.toLowerCase() + " between common units.",
-      [conversionMode("", units)], note);
+      [conversionMode(title, units)], note);
   }
 
   converter("01.02.01", "velocity-conversion", "Velocity",
-    [["m/s",1],["km/h",1/3.6],["ft/s",.3048],["ft/min",.3048/60],["mph",.44704],["kn",1852/3600],["cm/s",.01]]);
+    [["m/s",1,"Metre per Second"],["km/h",1/3.6,"Kilometre per Hour"],["ft/s",.3048,"Foot per Second"],["ft/min",.3048/60,"Foot per Minute"],["mph",.44704,"Mile per Hour"],["kn",1852/3600,"Knot"],["cm/s",.01,"Centimetre per Second"]]);
   converter("01.02.02", "volumetric-flow-conversion", "Volumetric Flow",
-    [["m³/s",1],["m³/h",1/3600],["L/s",.001],["L/min",.001/60],["ft³/min",.028316846592/60],
-      ["US gal/min",.003785411784/60],["Imp gal/min",.00454609/60],["ft³/s",.028316846592]],
+    [["m³/s",1,"Cubic Metre per Second"],["m³/h",1/3600,"Cubic Metre per Hour"],["L/s",.001,"Litre per Second"],["L/min",.001/60,"Litre per Minute"],["ft³/min",.028316846592/60,"Cubic Foot per Minute"],
+      ["US gal/min",.003785411784/60,"US Gallon per Minute"],["Imp gal/min",.00454609/60,"Imperial Gallon per Minute"],["ft³/s",.028316846592,"Cubic Foot per Second"]],
     "Use the same gas temperature, pressure and moisture basis for both units.");
   converter("01.02.03", "mass-flow-conversion", "Mass Flow",
-    [["kg/s",1],["kg/h",1/3600],["t/h",1000/3600],["g/s",.001],["lb/min",.45359237/60],
-      ["lb/h",.45359237/3600],["lb/s",.45359237]]);
+    [["kg/s",1,"Kilogram per Second"],["kg/h",1/3600,"Kilogram per Hour"],["t/h",1000/3600,"Tonne per Hour"],["g/s",.001,"Gram per Second"],["lb/min",.45359237/60,"Pound per Minute"],
+      ["lb/h",.45359237/3600,"Pound per Hour"],["lb/s",.45359237,"Pound per Second"]]);
   converter("01.02.04", "power-conversion", "Power",
-    [["W",1],["kW",1000],["MW",1e6],["hp (mechanical)",745.6998715822702],["PS (metric hp)",735.49875],
-      ["BTU IT/h",1055.05585262/3600],["kcal IT/h",4186.8/3600]]);
+    [["W",1,"Watt"],["kW",1000,"Kilowatt"],["MW",1e6,"Megawatt"],["hp",745.6998715822702,"Mechanical Horsepower"],["PS",735.49875,"Metric Horsepower"],
+      ["BTU IT/h",1055.05585262/3600,"British Thermal Unit per Hour"],["kcal IT/h",4186.8/3600,"Kilocalorie per Hour"]]);
   converter("01.02.05", "energy-conversion", "Energy",
-    [["J",1],["kJ",1000],["MJ",1e6],["Wh",3600],["kWh",3.6e6],["MWh",3.6e9],
-      ["BTU IT",1055.05585262],["kcal IT",4186.8],["ft·lbf",1.3558179483314]]);
+    [["J",1,"Joule"],["kJ",1000,"Kilojoule"],["MJ",1e6,"Megajoule"],["Wh",3600,"Watt-hour"],["kWh",3.6e6,"Kilowatt-hour"],["MWh",3.6e9,"Megawatt-hour"],
+      ["BTU IT",1055.05585262,"British Thermal Unit"],["kcal IT",4186.8,"Kilocalorie"],["ft·lbf",1.3558179483314,"Foot-pound Force"]]);
   converter("01.02.06", "density-conversion", "Density",
-    [["kg/m³",1],["g/cm³",1000],["g/L",1],["kg/L",1000],["lb/ft³",.45359237/.028316846592],
-      ["lb/US gal",.45359237/.003785411784],["lb/Imp gal",.45359237/.00454609]]);
+    [["kg/m³",1,"Kilogram per Cubic Metre"],["g/cm³",1000,"Gram per Cubic Centimetre"],["g/L",1,"Gram per Litre"],["kg/L",1000,"Kilogram per Litre"],["lb/ft³",.45359237/.028316846592,"Pound per Cubic Foot"],
+      ["lb/US gal",.45359237/.003785411784,"Pound per US Gallon"],["lb/Imp gal",.45359237/.00454609,"Pound per Imperial Gallon"]]);
   add("01.02.07", "viscosity-conversion", "Viscosity Conversion", "Convert dynamic or kinematic viscosity units.", [
-    conversionMode("Dynamic viscosity", [["Pa·s",1],["mPa·s",.001],["cP",.001],["P",.1],["lb/(ft·s)",.45359237/.3048]]),
-    conversionMode("Kinematic viscosity", [["m²/s",1],["mm²/s",1e-6],["cSt",1e-6],["St",1e-4],["ft²/s",.09290304]])
+    conversionMode("Dynamic viscosity", [["Pa·s",1,"Pascal-second"],["mPa·s",.001,"Millipascal-second"],["cP",.001,"Centipoise"],["P",.1,"Poise"],["lb/(ft·s)",.45359237/.3048,"Pound per Foot-second"]]),
+    conversionMode("Kinematic viscosity", [["m²/s",1,"Square Metre per Second"],["mm²/s",1e-6,"Square Millimetre per Second"],["cSt",1e-6,"Centistokes"],["St",1e-4,"Stokes"],["ft²/s",.09290304,"Square Foot per Second"]])
   ], "For conversion between dynamic and kinematic viscosity, use the fluid-properties calculator with density.");
   converter("01.02.08", "torque-conversion", "Torque",
-    [["N·m",1],["N·mm",.001],["kN·m",1000],["lbf·ft",1.3558179483314],["lbf·in",.1129848290276],["kgf·m",g]]);
+    [["N·m",1,"Newton-metre"],["N·mm",.001,"Newton-millimetre"],["kN·m",1000,"Kilonewton-metre"],["lbf·ft",1.3558179483314,"Pound-force Foot"],["lbf·in",.1129848290276,"Pound-force Inch"],["kgf·m",g,"Kilogram-force Metre"]]);
 
   var length = field("Length", "m", 5);
   var width = field("Width", "m", 3);

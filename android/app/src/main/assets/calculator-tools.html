@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Industrial Calculation</title>
+  <title>Industrial Calculation Hub</title>
   <link rel="stylesheet" href="assets/css/shared-typography.css">
   <link rel="stylesheet" href="app.css">
   <script src="assets/js/apc-tools.js"></script>
@@ -16,11 +16,40 @@
 </head>
 <body class="app-home">
   <header class="app-bar">
-    <a class="app-icon" href="#tools" aria-label="Browse tools">☰</a>
     <img class="app-brand-mark" src="assets/brand/industrial-calculation-hub-mark.svg" alt="">
-    <strong>Industrial<br>Calculation</strong>
-    <a class="app-icon end" href="#settings" aria-label="Settings">⚙</a>
+    <strong>Industrial Calculation Hub</strong>
   </header>
   <main id="screen" class="app-content"></main>
+  <template id="settings-about">
+    <h1>About</h1>
+    <p>Industrial Calculation Hub provides engineering calculators and unit converters for learning and preliminary estimates. The built-in tools work offline.</p>
+    <h2>Finding a tool</h2>
+    <p>Search by name on Home or browse a category. Tap the star beside a calculator to save it in Favorites.</p>
+    <p>History lists tools you opened, with the three most recent shown on Home. Clearing history leaves your favorites in place.</p>
+  </template>
+  <template id="settings-contact">
+    <h1>Contact</h1>
+    <p>For questions, suggestions or privacy requests, email Industrial Calculation Hub.</p>
+    <a class="support-email" href="mailto:contact@industrialcalculation.com">contact@industrialcalculation.com</a>
+    <p>Tap the address to open your email app, or copy it if you use webmail.</p>
+    <h2>Reporting a calculation issue</h2>
+    <p>Include the tool name, sample inputs and units, the result shown and the result you expected. Leave out confidential project details.</p>
+  </template>
+  <template id="settings-privacy">
+    <h1>Privacy policy</h1>
+    <h2>Android app</h2>
+    <p>The app processes calculator inputs and results on your device. It does not send them to Industrial Calculation Hub or third parties. It uses no accounts, ads or analytics.</p>
+    <p>Your appearance preference, favorites and tool history are stored on your device. Clear history in Settings or tap a saved star to remove a favorite.</p>
+    <h2>Website and support</h2>
+    <p>The website privacy policy applies when you visit industrialcalculation.com. If you email us, we receive your email address and message. We use them to respond and retain them as needed to handle your request and meet applicable obligations.</p>
+    <p>For privacy questions or requests, email <a class="support-email" href="mailto:contact@industrialcalculation.com">contact@industrialcalculation.com</a>.</p>
+  </template>
+  <template id="settings-disclaimer">
+    <h1>Disclaimer</h1>
+    <p>Use these calculators, conversions and drawings for learning, reference and preliminary estimates.</p>
+    <h2>Before using a result</h2>
+    <p>Check the inputs, units, assumptions and formula limits. Verify results independently against project requirements and applicable standards.</p>
+    <p>Calculator output does not certify code compliance or authorize fabrication, installation or operation. Obtain qualified engineering review before relying on results for a final design or safety-critical decision.</p>
+  </template>
 </body>
 </html>

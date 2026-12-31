@@ -46,6 +46,9 @@ def websiteAssets = tasks.register('bundleWebsiteTools', Sync) {
                         .replace('</head>', '<link rel="stylesheet" href="app.css"><script src="app.js"></script></head>')
             }
         }
+        filesMatching('android-privacy.html') {
+            filter { String line -> line.replaceAll(/<footer class="site-footer">.*?<\/footer>/, '') }
+        }
         filesMatching('assets/js/transition-geometry.js') {
             filter { String line ->
                 // Android 7's original WebView supports array spread, but lacks object spread.
