@@ -678,3 +678,16 @@ button:hover { background: var(--copper-dark); }
   .has-mobile-quick-nav .site-footer { padding-inline: 62px; }
 }
 @media print { .scroll-top-button, .mobile-quick-nav { display: none !important; } }
+
+/* Knowledge collections and narrow-screen search */
+.library-domain { border-top: 1px solid var(--line); }
+.library-domain summary { cursor: pointer; padding: 16px 4px; font-weight: 700; color: var(--copper-dark); }
+.library-domain[open] .knowledge-library__grid { margin-bottom: 20px; }
+.topic-collections { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 16px 0; }
+@media (max-width: 540px) {
+  .search-page__form { grid-template-columns: minmax(0, 1fr); }
+  .search-page__form input, .search-page__form button { width: 100%; min-width: 0; }
+}
+@media print {
+  .library-domain > .knowledge-library__grid { display: grid; }
+}
