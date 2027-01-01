@@ -34,7 +34,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/brand/industrial-calculation-hub-mark.svg?v=20260824-colors">
 
 <!-- GLOBAL CSS -->
-<link rel="stylesheet" href="style.css?v=app-v17">
+<link rel="stylesheet" href="style.css?v=tool-links-1">
 
 <!-- Google Funding Choices (CMP) -->
 <script async src="https://fundingchoicesmessages.google.com/i/pub-1658062441623612?ers=1"></script>
@@ -44,6 +44,7 @@
 crossorigin="anonymous"></script>
 
 <script defer src="assets/js/site-search.js?v=20260825-tools"></script>
+  <script defer src="assets/js/tool-catalog.js"></script>
 </head>
 
 <body class="public-page hub-tool-page">
@@ -65,18 +66,17 @@ crossorigin="anonymous"></script>
   </header>
     <main class="tool-page-main">
       <section class="tool-page-hero" aria-labelledby="converter-title">
-        <p class="tool-page-breadcrumb"><a href="index.html">Home</a> / <a href="calculator-tools.html">Tools</a> / <a href="calculator-tools.html#tools/1">Unit Conversion</a> / <a href="calculator-tools.html#tools/1/1">Basic units</a> / Volume Conversion Calculator</p>
-        <div class="tool-page-hero__grid">
+        <p class="tool-page-breadcrumb"><a href="index.html">Home</a> / <a href="calculator-tools.html">Tools</a> / <a href="calculator-tools.html#tools/1">Unit Conversion</a> / Volume Converter</p>
+        <div class="tool-page-hero__grid unit-intro">
           <div>
             <p class="tool-page-kicker">Engineering unit converter</p>
-            <h1 id="converter-title">Volume Conversion Calculator</h1>
-            <p class="tool-page-summary">Convert cubic metre (m³), litre (L), millilitre (mL), cubic feet (ft³), cubic inches (in³), gallons and other engineering volume units for tanks, vessels, piping, process systems, HVAC and industrial applications.</p>
-            <p class="tool-page-meta">Interface updated: 25 August 2026</p>
+            <h1 id="converter-title">Volume Converter</h1>
+            <p class="tool-page-summary">Convert volumes between cubic metres, litres, cubic feet and other units.</p>
           </div>
-          <aside class="tool-page-trust" aria-label="Converter use guidance">
-            <div class="tool-symbol-art" aria-hidden="true">m³</div><strong>Use with engineering judgment</strong>
-            <p>Results update instantly. Confirm units, conditions and project requirements before using any result for design, procurement or construction.</p>
-          </aside>
+          <figure class="unit-example">
+            <svg aria-hidden="true" viewBox="0 0 260 108" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M79 29l51-21 51 21v49l-51 22-51-22Z" fill="var(--diagram-fill)" stroke-width="2"/><path d="M79 29l51 22 51-22M130 51v49" fill="none" stroke-width="2"/><path d="M72 36l-9 0v49l51 22M187 35h9v43h-9M58 36h10M58 85h10" fill="none" stroke-width="1.3"/></svg>
+            <figcaption><span>Example</span> 1 m³ = 1,000 L</figcaption>
+          </figure>
         </div>
       </section>
       <div class="tool-workspace">
@@ -132,17 +132,16 @@ crossorigin="anonymous"></script>
 
 
 
+        <aside class="unit-guidance">
+            <strong>Use with engineering judgment</strong>
+            <p>Confirm units, operating conditions and project requirements before using results for design, procurement or construction.</p>
+          </aside>
         </section>
-        <aside class="converter-sidebar" aria-labelledby="related-converters-title">
-          <h2 id="related-converters-title">All Unit Converters</h2>
-          <p>Move directly to another currently available converter.</p>
-          <nav class="converter-related" aria-label="Related unit converters"><a href="area-conversion.html"><span>□</span>Area Converter</a>
-<a href="length-conversion.html"><span>↔</span>Length Converter</a>
-<a href="pressure-conversion.html"><span>◌</span>Pressure Converter</a>
-<a href="temperature-conversion.html"><span>°</span>Temperature Converter</a>
-<span class="converter-related__current"><span>◫</span>Volume Converter</span>
-<a href="weight-conversion.html"><span>⚖</span>Weight &amp; Force Converter</a>
-          </nav>
+        <aside class="converter-sidebar" aria-label="Unit converters">
+          <details class="unit-switcher" open>
+            <summary>All Unit Converters</summary>
+            <nav class="converter-related" aria-label="All unit converters"></nav>
+          </details>
           <a class="inline-link converter-sidebar__guide" href="unit-conversion-explained.html#volume-measurement">Read the volume guide →</a>
         </aside>
       </div>

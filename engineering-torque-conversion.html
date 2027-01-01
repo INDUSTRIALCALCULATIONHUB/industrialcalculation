@@ -12,7 +12,8 @@
   <script defer src="assets/js/converter-results.js"></script>
   <script defer src="assets/js/engineering-tools.js?v=all-units"></script>
   <script defer src="assets/js/apc-calculator.js?v=all-units"></script>
-<script defer src="assets/js/site-search.js?v=tool-catalog"></script></head>
+<script defer src="assets/js/site-search.js?v=tool-catalog"></script>  <script defer src="assets/js/tool-catalog.js"></script>
+</head>
 <body class="public-page">
   <div class="site-frame">
     <header class="public-header">
@@ -32,8 +33,18 @@
     </header>
     <main class="tool-page-main">
       <section class="tool-page-hero">
-        <p class="tool-page-breadcrumb"><a href="index.html">Home</a> / <a href="calculator-tools.html">Tools</a> / <a href="calculator-tools.html#tools/1">Unit Conversion</a> / <a href="calculator-tools.html#tools/1/2">Advanced units</a> / Torque Conversion</p><div class="tool-page-hero__grid catalog-intro"><div><p class="tool-page-kicker">Advanced units</p><h1>Torque Conversion</h1>
-        <p class="tool-page-summary">Convert torque between common units.</p></div><div class="tool-symbol-art" aria-hidden="true">N·m</div></div></section>
+        <p class="tool-page-breadcrumb"><a href="index.html">Home</a> / <a href="calculator-tools.html">Tools</a> / <a href="calculator-tools.html#tools/1">Unit Conversion</a> / Torque Converter</p><div class="tool-page-hero__grid unit-intro">
+          <div>
+            <p class="tool-page-kicker">Engineering unit converter</p>
+            <h1 id="converter-title">Torque Converter</h1>
+            <p class="tool-page-summary">Convert torque between newton-metres, pound-force feet and other units.</p>
+          </div>
+          <figure class="unit-example">
+            <svg aria-hidden="true" viewBox="0 0 260 108" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M80 32h94a15 22 0 0 1 0 44H80Z" fill="var(--diagram-fill)" stroke-width="2"/><path d="M80 32a15 22 0 1 0 .01 0M45 54h171M122 15a31 39 0 1 1-29 52M88 80l5-13 12 8" fill="none" stroke-width="2"/><circle cx="80" cy="54" r="3" fill="currentColor" stroke="none"/></svg>
+            <figcaption><span>Example</span> 1 N·m = 1,000 N·mm</figcaption>
+          </figure>
+        </div>
+      </section>
       <div class="tool-workspace">
         <section class="section converter-panel advanced-converter" aria-label="Conversion inputs and results">
           <form id="apc-form">
@@ -42,8 +53,16 @@
           <p class="apc-error" id="apc-error" role="status"></p>
           <div id="apc-results" class="result-box"></div>
           <noscript><p>Enable JavaScript to use the calculator.</p></noscript>
+        <aside class="unit-guidance">
+            <strong>Use with engineering judgment</strong>
+            <p>Confirm units, operating conditions and project requirements before using results for design, procurement or construction.</p>
+          </aside>
         </section>
-        <aside class="converter-sidebar calculator-sidebar" aria-labelledby="basis-heading">
+        <aside class="converter-sidebar calculator-sidebar" aria-label="Unit converters and calculation basis">
+          <details class="unit-switcher" open>
+            <summary>All Unit Converters</summary>
+            <nav class="converter-related" aria-label="All unit converters"></nav>
+          </details>
           <section class="calculator-sidebar__section">
             <h2 id="basis-heading">Calculation basis</h2>
             <span class="apc-formula" id="engineering-formula">Result = value × source SI factor ÷ destination SI factor</span>

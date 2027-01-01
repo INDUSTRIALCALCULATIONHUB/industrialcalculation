@@ -52,7 +52,7 @@
 
 <!-- GLOBAL CSS -->
 
-<link rel="stylesheet" href="style.css?v=app-v17">
+<link rel="stylesheet" href="style.css?v=tool-links-1">
 
 
 <!-- Google Funding Choices (CMP) -->
@@ -67,6 +67,7 @@ crossorigin="anonymous"></script>
 
 
 <script defer src="assets/js/site-search.js?v=20260825-tools"></script>
+  <script defer src="assets/js/tool-catalog.js"></script>
 </head>
 
 <body class="public-page hub-tool-page">
@@ -88,18 +89,17 @@ crossorigin="anonymous"></script>
   </header>
     <main class="tool-page-main">
       <section class="tool-page-hero" aria-labelledby="converter-title">
-        <p class="tool-page-breadcrumb"><a href="index.html">Home</a> / <a href="calculator-tools.html">Tools</a> / <a href="calculator-tools.html#tools/1">Unit Conversion</a> / <a href="calculator-tools.html#tools/1/1">Basic units</a> / Mass, Weight and Force Conversion Calculator</p>
-        <div class="tool-page-hero__grid">
+        <p class="tool-page-breadcrumb"><a href="index.html">Home</a> / <a href="calculator-tools.html">Tools</a> / <a href="calculator-tools.html#tools/1">Unit Conversion</a> / Mass, Weight &amp; Force Converter</p>
+        <div class="tool-page-hero__grid unit-intro">
           <div>
             <p class="tool-page-kicker">Engineering unit converter</p>
-            <h1 id="converter-title">Mass, Weight and Force Conversion Calculator</h1>
-            <p class="tool-page-summary">Convert mass values and their standard-gravity weight-force equivalents, including kilogram mass (kg), gram mass (g), tonne mass (t), pound-force (lbf), Newton (N), kilonewton (kN), and kilogram-force (kgf).</p>
-            <p class="tool-page-meta">Interface updated: 25 August 2026</p>
+            <h1 id="converter-title">Mass, Weight &amp; Force Converter</h1>
+            <p class="tool-page-summary">Convert mass and force units, or calculate weight using gravity.</p>
           </div>
-          <aside class="tool-page-trust" aria-label="Converter use guidance">
-            <div class="tool-symbol-art" aria-hidden="true">kg/N</div><strong>Use with engineering judgment</strong>
-            <p>Results update instantly. Confirm units, conditions and project requirements before using any result for design, procurement or construction.</p>
-          </aside>
+          <figure class="unit-example">
+            <svg aria-hidden="true" viewBox="0 0 260 108" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M130 10v80M50 26h160M93 96h74l-10-7h-54ZM66 26l-30 46h60ZM194 26l-30 46h60Z" fill="none" stroke-width="2"/><path d="M36 72q30 32 60 0ZM164 72q30 32 60 0Z" fill="var(--diagram-fill)" stroke-width="2"/><circle cx="130" cy="26" r="6" fill="currentColor" stroke="none"/></svg>
+            <figcaption><span>Example</span> 1 kg = 1,000 g</figcaption>
+          </figure>
         </div>
       </section>
       <div class="tool-workspace">
@@ -153,17 +153,16 @@ crossorigin="anonymous"></script>
 
 
 
+        <aside class="unit-guidance">
+            <strong>Use with engineering judgment</strong>
+            <p>Confirm units, operating conditions and project requirements before using results for design, procurement or construction.</p>
+          </aside>
         </section>
-        <aside class="converter-sidebar" aria-labelledby="related-converters-title">
-          <h2 id="related-converters-title">All Unit Converters</h2>
-          <p>Move directly to another currently available converter.</p>
-          <nav class="converter-related" aria-label="Related unit converters"><a href="area-conversion.html"><span>□</span>Area Converter</a>
-<a href="length-conversion.html"><span>↔</span>Length Converter</a>
-<a href="pressure-conversion.html"><span>◌</span>Pressure Converter</a>
-<a href="temperature-conversion.html"><span>°</span>Temperature Converter</a>
-<a href="volume-conversion.html"><span>◫</span>Volume Converter</a>
-<span class="converter-related__current"><span>⚖</span>Weight &amp; Force Converter</span>
-          </nav>
+        <aside class="converter-sidebar" aria-label="Unit converters">
+          <details class="unit-switcher" open>
+            <summary>All Unit Converters</summary>
+            <nav class="converter-related" aria-label="All unit converters"></nav>
+          </details>
           <a class="inline-link converter-sidebar__guide" href="unit-conversion-explained.html#mass-weight-force">Read the mass, weight and force guide →</a>
         </aside>
       </div>

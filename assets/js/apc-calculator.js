@@ -113,6 +113,37 @@
         });
         return;
       }
+      if (rows[0].scenario || tool.id === "07.02.02") {
+        var details;
+        rows.forEach(function (row, index) {
+          var digits = row.scenario || tool.id === "07.02.05" || row.label === "Area per bag" || row.unit === "m³/min/m²" ? 4 : row.unit === "Nos." ? 0 : 2;
+          var value = digits && (row.value >= 1e10 || (row.value > 0 && row.value < Math.pow(10, -digits)))
+            ? row.value.toExponential(5)
+            : row.value.toLocaleString(undefined, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+          if (index === 0 || row.scenario) {
+            var summary = add(results, "div");
+            summary.className = "bag-ratio";
+            if (row.scenario) add(summary, "div", row.scenario);
+            add(summary, "strong", row.label);
+            var number = add(summary, "output", value);
+            add(number, "small", " " + row.unit);
+            details = null;
+          } else {
+            if (!details) {
+              details = add(results, "dl");
+              details.className = "bag-details";
+            }
+            add(details, "dt", row.label);
+            add(details, "dd", value + " " + row.unit);
+          }
+        });
+        if (rows[0].scenario && values[values.length - 1] === 1) {
+          add(results, "p", tool.id === "07.02.04"
+            ? "N − 1 · 0 chambers in service · 0 m² available"
+            : "N − 1 is unavailable because no chamber would remain in service.");
+        }
+        return;
+      }
       var list = add(results, "dl");
       list.className = "apc-output";
       rows.forEach(function (row) {

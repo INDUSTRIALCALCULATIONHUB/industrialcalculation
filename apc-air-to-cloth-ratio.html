@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Air-to-Cloth Ratio Calculator | Industrial Calculation Hub</title>
-  <meta name="description" content="Find filtration velocity from actual flow and active cloth area.">
+  <meta name="description" content="Calculate filtration velocity from actual gas flow, bag dimensions and active bag count.">
   <link rel="canonical" href="https://industrialcalculation.com/apc-air-to-cloth-ratio.html">
   <link rel="icon" href="assets/brand/industrial-calculation-hub-mark.svg">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="assets/css/apc-tools.css">
-  <script defer src="assets/js/apc-tools.js"></script>
-  <script defer src="assets/js/apc-calculator.js"></script>
-<script defer src="assets/js/site-search.js?v=tool-catalog"></script></head>
+  <link rel="stylesheet" href="assets/css/apc-tools.css?v=bag-filter-2">
+  <script defer src="assets/js/apc-tools.js?v=bag-filter-2"></script>
+  <script defer src="assets/js/apc-calculator.js?v=bag-filter-2"></script>
+<script defer src="assets/js/site-search.js?v=bag-filter-2"></script></head>
 <body class="public-page">
   <div class="site-frame">
     <header class="public-header">
@@ -29,17 +29,16 @@
       </nav>
       <a class="header-search" href="search.html" aria-label="Browse topics, tools and articles"><span>Search topics, tools, articles...</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6"/><path d="m16 16 5 5"/></svg></a>
     </header>
-    <main class="tool-page-main">
+    <main class="tool-page-main bag-filter-ratio">
       <section class="tool-page-hero">
         <p class="tool-page-breadcrumb"><a href="index.html">Home</a> / <a href="calculator-tools.html">Tools</a> / <a href="calculator-tools.html#tools/7">Air Pollution Control</a> / <a href="calculator-tools.html#tools/7/2">Bag Filter</a> / Air-to-Cloth Ratio Calculator</p><div class="tool-page-hero__grid catalog-intro"><div><p class="tool-page-kicker">Bag Filter</p><h1>Air-to-Cloth Ratio Calculator</h1>
-        <p class="tool-page-summary">Find filtration velocity from actual flow and active cloth area.</p></div><div class="tool-symbol-art" aria-hidden="true">A/C</div></div></section>
+        <p class="tool-page-summary">Calculate filtration velocity from actual gas flow, bag dimensions and active bag count.</p></div><div class="tool-symbol-art" aria-hidden="true">A/C</div></div></section>
       <div class="tool-workspace">
         <section class="section converter-panel calculator-panel" aria-labelledby="inputs-heading">
-          <h2 id="inputs-heading">Inputs</h2>
-          <p>Replace the example values with your data.</p>
+          <h2 class="sr-only" id="inputs-heading">Inputs</h2>
+          <p class="chamber-note">Use identical chambers with the same number of bags in each. N − 1 means one chamber is offline. Total gas flow stays constant and is shared equally by the active chambers.</p>
           <form id="apc-form">
             <div id="apc-inputs" class="apc-inputs"></div>
-            <button class="apc-reset" type="reset">Reset example</button>
           </form>
           <p class="apc-error" id="apc-error" role="status"></p>
           <div id="apc-results" class="result-box" aria-live="polite" aria-atomic="true"></div>
@@ -48,8 +47,13 @@
         <aside class="converter-sidebar calculator-sidebar" aria-labelledby="basis-heading">
           <section class="calculator-sidebar__section">
             <h2 id="basis-heading">Calculation basis</h2>
-            <span class="apc-formula">Air-to-cloth ratio = Q ÷ (60A)</span>
-            <p>Use net active cloth area and actual gas flow. Select the design ratio for the dust, fabric and cleaning method.</p>
+            <svg viewBox="0 0 300 175" width="100%" role="img" aria-label="Filter bag outer diameter D and height H">
+<g fill="#d6f2e8" stroke="#06715a" stroke-width="2"><path d="M95 44v105a25 7 0 0 0 50 0V44"/><ellipse cx="120" cy="44" rx="25" ry="7"/></g>
+<path d="M95 34V19m50 15V19M95 23h50m8 21h36m-36 105h36m-6 0V44" fill="none" stroke="currentColor"/>
+<g fill="currentColor"><path d="M95 23l7-3v6zM145 23l-7-3v6zM183 44l-3 7h6zM183 149l-3-7h6z"/><text x="120" y="15" text-anchor="middle" font-size="13">Outer diameter D</text><text x="191" y="101" font-size="13">Height H</text></g></svg>
+            <p>Total area (m²) = π × D × H × bags per chamber × active chambers ÷ 1,000,000</p>
+            <p>Air-to-cloth ratio = (actual gas flow ÷ 60) ÷ total area</p>
+            <p>Use the active cloth height and enter the bag count for one chamber. The area excludes bag ends.</p>
             <p>Use for preliminary engineering estimates.</p>
             <a class="inline-link" href="https://www.epa.gov/sites/default/files/2020-07/documents/c_allchs.pdf#page=567">EPA Air Pollution Control Cost Manual</a>
           </section>

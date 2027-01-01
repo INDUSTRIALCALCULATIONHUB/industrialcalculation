@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200">
+<title>Right triangle with slope angle, circle radius and cylinder height</title>
+<g fill="none" stroke="#166958" stroke-linecap="round" stroke-linejoin="round">
+ <g stroke-dasharray="4 5" opacity=".38">
+  <path d="M8 151H468M150 12V187M239 26V169M167 97H313M385 10V185M385 38V151"/>
+ </g>
+ <g stroke-width="2.6" fill="#dcf6ed">
+  <path d="M20 151L150 51V151Z"/>
+  <circle cx="239" cy="97" r="54"/>
+  <path d="M335 38a50 18 0 0 1 100 0v113a50 18 0 0 1-100 0Z"/>
+  <ellipse cx="385" cy="38" rx="50" ry="18" fill="#f3fcf8"/>
+ </g>
+ <g stroke-width="1.7">
+  <path d="M335 151a50 18 0 0 1 100 0M385 38V151M185 97h108M239 43v108" stroke-dasharray="5 5" opacity=".52"/>
+  <path d="M134 151v-16h16M60 120a50 50 0 0 1 10 31M20 162v20M150 162v20M20 173h130M29 169l-9 4 9 4M141 169l9 4-9 4"/>
+  <path d="M239 97l38-38-10 3m10-3-3 10M443 38h22M443 151h22M453 38v113M449 47l4-9 4 9M449 142l4 9 4-9"/>
+ </g>
+ <circle cx="239" cy="97" r="3" fill="#166958"/>
+</g>
+<g fill="#116354" font-family="Georgia,serif" font-style="italic" font-size="20">
+ <text x="77" y="141">θ</text><text x="81" y="193">b</text><text x="245" y="71">r</text><text x="459" y="102">h</text>
+</g></svg>

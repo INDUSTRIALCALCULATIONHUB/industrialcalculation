@@ -2,7 +2,7 @@
 
 Use these IDs for development on the website and Android. Sections 01–13 follow the supplied tree. Section 14 records the three Plate Development tools requested alongside it.
 
-Of the 171 entries, 168 have tool pages on both platforms and three are modes inside shared calculators.
+Of the 170 entries, 167 have tool pages on both platforms and three are modes inside shared calculators.
 
 - **Available** means a working tool page exists in the website repository. Live deployment is separate.
 - **Bundled** means the tool is included in the Android v2.4 catalog.
@@ -207,11 +207,10 @@ Of the 171 entries, 168 have tool pages on both platforms and three are modes in
 | ID | Tool | Website | Android | Implementation |
 | --- | --- | --- | --- | --- |
 | 07.02.01 | Air-to-Cloth Ratio Calculator | Available | Bundled | [Calculator](apc-air-to-cloth-ratio.html) |
-| 07.02.02 | Bag Filter Sizing Calculator | Available | Bundled | [Calculator](apc-bag-filter-sizing.html) |
-| 07.02.03 | Filter Bag Quantity Calculator | Available | Bundled | [Calculator](apc-filter-bag-quantity.html) |
+| 07.02.02 | Bag Filter Sizing – Single Chamber | Available | Bundled | [Calculator](apc-bag-filter-sizing.html) |
+| 07.02.08 | Bag Filter Sizing – Multiple Chambers | Available | Bundled | [Calculator](apc-bag-filter-sizing-multiple.html) |
 | 07.02.04 | Filtration Area Calculator | Available | Bundled | [Calculator](apc-filtration-area.html) |
 | 07.02.05 | Can Velocity Calculator | Available | Bundled | [Calculator](apc-can-velocity.html) |
-| 07.02.06 | Interbag Velocity Calculator | Available | Bundled | [Calculator](apc-interbag-velocity.html) |
 | 07.02.07 | Dust Loading Calculator | Available | Bundled | [Calculator](apc-dust-loading.html) |
 
 ### 07.03 Cyclone Separator

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 200">
+<title>Engineering calculator and unit conversion</title>
+<defs>
+ <pattern id="ticks" width="24" height="22" patternUnits="userSpaceOnUse" y="143">
+  <path d="M0 0v18M6 0v7M12 0v11M18 0v7" stroke="#146b60" stroke-width="1.6"/>
+ </pattern>
+ <g id="keys" fill="#f4fff9" stroke="#248675" stroke-width="1.5">
+  <rect width="23" height="21" rx="4"/><rect x="31" width="23" height="21" rx="4"/><rect x="62" width="23" height="21" rx="4"/>
+ </g>
+</defs>
+<g fill="none" stroke="#5cae9e" stroke-width="1" opacity=".6" stroke-dasharray="4 5">
+ <path d="M8 37H450M8 174H450M24 6V194M432 8V194M168 12V193M300 12V193"/>
+</g>
+<g stroke="#116859" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+ <rect x="24" y="14" width="123" height="172" rx="13" fill="#95d6c4"/>
+ <rect x="24" y="10" width="123" height="171" rx="13" fill="#dcf5eb"/>
+ <rect x="36" y="24" width="99" height="38" rx="5" fill="#12584f"/>
+ <path d="M37 72h97" stroke-width="1"/>
+ <use href="#keys" x="43" y="82"/><use href="#keys" x="43" y="112"/><use href="#keys" x="43" y="142"/>
+ <path d="M50 92h9m-4.5-4.5v9M81 92h9M112 88l9 9m0-9-9 9M50 122h9m-4.5-5v.1m0 10v.1M80 122l4 5 7-11M112 119h9m-9 6h9M50 156l9-9m-9 1v.1m9 8v.1M85 153v.1M112 153h9m-4-4 4 4-4 4" fill="none"/>
+ <path d="M168 143h264v31H168z" fill="#c7efe0"/>
+ <path d="M168 143h264v25H168z" fill="url(#ticks)" stroke="none"/>
+ <path d="M168 126V96m264 30V96M168 111h264m-254-5-10 5 10 5m244-10 10 5-10 5M255 52h65l-9-8M320 73h-65l9 8" fill="none"/>
+</g>
+<g font-family="Arial,sans-serif" font-weight="bold" font-size="26" fill="#116859">
+ <text x="124" y="52" fill="#e5fff8" text-anchor="end" font-family="monospace">1000</text>
+ <text x="184" y="71">1 m</text><text x="332" y="71">1000 mm</text>
+</g></svg>

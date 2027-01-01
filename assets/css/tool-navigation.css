@@ -40,7 +40,7 @@
 }
 .directory-intro h1 { margin: 0 0 10px; line-height: 1.2; }
 .directory-intro p { margin: 0; max-width: 65ch; color: var(--muted); }
-.directory-intro img { width: 100%; height: clamp(145px, 15vw, 210px); object-fit: contain; background: white; border: 1px solid var(--line); border-radius: 12px; }
+.directory-intro img { width: 100%; height: clamp(145px, 15vw, 210px); object-fit: contain; mix-blend-mode: multiply; }
 [data-directory] .catalog-heading p { margin: 0; }
 [data-directory] .catalog-heading input { width: min(100%, 510px); }
 @media (max-width: 940px) {
@@ -51,3 +51,11 @@
   .directory-intro { grid-template-columns: 1fr; gap: 12px; }
   .directory-intro img { height: 132px; }
 }
+
+.catalog-grid .catalog-section-title {
+  grid-column: 1 / -1;
+  font-size: 1.12rem;
+  margin: 12px 0 2px;
+  color: inherit;
+}
+.catalog-grid .catalog-section-title:first-child { margin-top: 0; }

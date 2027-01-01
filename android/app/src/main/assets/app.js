@@ -1,6 +1,13 @@
 (function () {
   "use strict";
 
+  // Resolve old saved calculator links without erasing the original device data.
+  function currentTool(file) {
+    if (file === "apc-filter-bag-quantity.html") return "apc-bag-filter-sizing.html";
+    if (file === "apc-interbag-velocity.html") return "apc-can-velocity.html";
+    return file;
+  }
+
   var platePage = /^\/(?:rectangle-to-round-transition|rectangle-to-rectangle-transition|round-to-round-reducer)\.html$/.test(location.pathname);
   if (platePage && !Array.prototype.flatMap) {
     Object.defineProperty(Array.prototype, "flatMap", {
@@ -73,7 +80,14 @@
   var nav;
 
   function read(key, fallback) {
-    try { return JSON.parse(localStorage.getItem("ich-" + key)) || fallback; }
+    try {
+      var value = JSON.parse(localStorage.getItem("ich-" + key)) || fallback;
+      if (key !== "history" && key !== "favorites") return value;
+      if (!Array.isArray(value)) return fallback;
+      return value.map(currentTool).filter(function (file, index, all) {
+        return all.indexOf(file) === index;
+      });
+    }
     catch (error) { return fallback; }
   }
 
@@ -129,7 +143,9 @@
       var icon = document.createElement("span");
       icon.className = "tool-glyph";
       icon.setAttribute("aria-hidden", "true");
-      icon.textContent = tool[3];
+      var entry = window.toolIcons.find(tool[0]);
+      if (entry) icon.appendChild(window.toolIcons.drawing(entry.drawing));
+      else icon.textContent = tool[3];
       var copy = document.createElement("span");
       var name = document.createElement("strong");
       name.textContent = tool[1];
@@ -156,11 +172,8 @@
   function installToolHeader(header, tool) {
     header.className = "app-bar";
     header.innerHTML = '<img class="app-brand-mark" src="assets/brand/industrial-calculation-hub-mark.svg" alt=""><strong>Industrial Calculation Hub</strong>';
-    var controls = document.createElement("div");
-    controls.className = "tool-navigation";
-    controls.innerHTML = '<a class="tool-parent" href="calculator-tools.html#home">‹ All categories</a>' +
-      '<input type="search" placeholder="Search calculators and converters" aria-label="Search all calculators and converters" autocomplete="off">' +
-      '<div class="tool-matches" hidden></div>';
+    var controls = toolSearch();
+    controls.insertAdjacentHTML("beforeend", '<a class="tool-parent" href="calculator-tools.html#home">‹ All categories</a>');
     header.parentNode.insertBefore(controls, header.nextSibling);
     var parent = document.querySelector(".tool-page-breadcrumb a:last-of-type");
     if (parent && parent.hash.indexOf("#tools/") === 0) {
@@ -181,6 +194,13 @@
       star(favorite, read("favorites", []).indexOf(tool[0]) !== -1, tool[1]);
       favorite.addEventListener("click", function () { star(favorite, toggleFavorite(tool[0]), tool[1]); });
     }
+  }
+
+  function toolSearch() {
+    var controls = document.createElement("div");
+    controls.className = "tool-navigation";
+    controls.innerHTML = '<input type="search" placeholder="Search calculators and converters" aria-label="Search all calculators and converters" autocomplete="off">' +
+      '<div class="tool-matches" hidden></div>';
     var input = controls.querySelector("input");
     var results = controls.querySelector(".tool-matches");
     function search() {
@@ -194,20 +214,26 @@
             if ([item.name, group.name, sub.name].join(" ").toLowerCase().indexOf(term) < 0) return;
             var link = document.createElement("a");
             link.href = item.url + (item.mode ? "#mode-" + item.mode : "");
-            link.textContent = item.name;
+            link.append(window.toolIcons.drawing(item.drawing), " ");
+            link.appendChild(document.createTextNode(item.name));
             results.appendChild(link);
           });
         });
       });
       if (!results.childElementCount) results.textContent = "No matching tools";
     }
-    var script = document.createElement("script");
-    script.src = "assets/js/tool-catalog.js";
-    script.onload = function () {
+    function bindSearch() {
       input.addEventListener("input", search);
       search();
-    };
-    document.head.appendChild(script);
+    }
+    if (window.toolCatalog) bindSearch();
+    else {
+      var script = document.createElement("script");
+      script.src = "assets/js/tool-catalog.js";
+      script.onload = bindSearch;
+      document.head.appendChild(script);
+    }
+    return controls;
   }
 
   function navigation(onToolPage) {
@@ -261,7 +287,19 @@
         return button;
       });
       var back = screen.querySelector(".catalog-back");
+      screen.querySelector(".catalog-heading input").after(back);
       if (back.hash === "#tools") back.href = "#home";
+      var category = window.toolCatalog[Number(route[1]) - 1];
+      if (back.hidden || (category && category.inlineSections)) {
+        var art = document.createElement("img");
+        art.src = "assets/illustrations/" + (back.hidden ? "tools-directory.svg" : category.image);
+        art.alt = "";
+        art.className = "app-directory-image";
+        screen.querySelector(".catalog-heading").appendChild(art);
+        screen.querySelector(".catalog-heading input").addEventListener("input", function () {
+          art.hidden = !!this.value.trim();
+        });
+      }
       var recent = history().slice(0, 3);
       if (back.hidden && recent.length) {
         var section = document.createElement("section");
@@ -270,7 +308,9 @@
         recent.forEach(function (tool) {
           var link = document.createElement("a");
           link.href = tool[0];
-          link.textContent = tool[1];
+          var entry = window.toolIcons.find(tool[0]);
+          if (entry) link.appendChild(window.toolIcons.drawing(entry.drawing));
+          link.appendChild(document.createTextNode(tool[1]));
           section.appendChild(link);
         });
         var search = screen.querySelector(".catalog-heading input");
@@ -297,6 +337,50 @@
         document.getElementById("app-status").textContent = "Tool history cleared.";
       });
     }
+    if (page !== "home") screen.prepend(toolSearch());
+  }
+
+  function installBackToTop() {
+    if (document.querySelector(".scroll-top-button")) return;
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "scroll-top-button";
+    button.setAttribute("aria-label", "Back to top of page");
+    button.title = "Back to top";
+    button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11l6-6 6 6M12 5v14"/></svg>';
+    document.body.appendChild(button);
+    function update() {
+      var distance = document.documentElement.scrollHeight - window.innerHeight;
+      button.hidden = distance <= 0 || window.pageYOffset < Math.min(360, distance / 2);
+    }
+    function position() {
+      var tabs = document.querySelector(".app-nav");
+      button.style.bottom = ((tabs ? tabs.offsetHeight : 0) + 14) + "px";
+      update();
+    }
+    button.addEventListener("click", function () {
+      var header = document.querySelector(".app-bar");
+      if (header) {
+        header.tabIndex = -1;
+        header.focus({ preventScroll: true });
+      }
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+          !("scrollBehavior" in document.documentElement.style)) {
+        window.scrollTo(0, 0);
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", position);
+    window.addEventListener("pageshow", position);
+    if (window.ResizeObserver) {
+      var observer = new ResizeObserver(position);
+      observer.observe(document.body);
+      var tabs = document.querySelector(".app-nav");
+      if (tabs) observer.observe(tabs);
+    }
+    position();
   }
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -320,6 +404,10 @@
         return [entry.file, entry.title, entry.description, categories[7][1], 7, apcGroups[Number(entry.id.split(".")[1]) - 1]];
       }));
     }
+    if (window.unitConverters) tools.forEach(function (entry) {
+      var unit = window.unitConverters.find(entry[0]);
+      if (unit) entry[1] = unit.name;
+    });
     screen = document.getElementById("screen");
     if (screen) {
       nav = navigation(false);
@@ -357,4 +445,5 @@
     }
     navigation(true);
   });
+  document.addEventListener("DOMContentLoaded", installBackToTop);
 }());

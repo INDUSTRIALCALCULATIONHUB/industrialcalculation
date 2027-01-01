@@ -3,15 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bag Filter Sizing Calculator | Industrial Calculation Hub</title>
-  <meta name="description" content="Size cloth area and installed bags with an offline allowance.">
+  <title>Bag Filter Sizing – Single Chamber | Industrial Calculation Hub</title>
+  <meta name="description" content="Calculate the minimum bag count from actual gas flow, design air-to-cloth ratio and effective bag dimensions.">
   <link rel="canonical" href="https://industrialcalculation.com/apc-bag-filter-sizing.html">
   <link rel="icon" href="assets/brand/industrial-calculation-hub-mark.svg">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="assets/css/apc-tools.css">
-  <script defer src="assets/js/apc-tools.js"></script>
-  <script defer src="assets/js/apc-calculator.js"></script>
-<script defer src="assets/js/site-search.js?v=tool-catalog"></script></head>
+  <link rel="stylesheet" href="assets/css/apc-tools.css?v=bag-filter-2">
+  <script defer src="assets/js/apc-tools.js?v=bag-filter-2"></script>
+<link rel="stylesheet" href="assets/css/bag-filter-sizing.css?v=bag-filter-2">
+  <script defer src="assets/js/bag-filter-sizing.js?v=bag-filter-2"></script>
+<script defer src="assets/js/site-search.js?v=bag-filter-2"></script></head>
 <body class="public-page">
   <div class="site-frame">
     <header class="public-header">
@@ -29,27 +30,37 @@
       </nav>
       <a class="header-search" href="search.html" aria-label="Browse topics, tools and articles"><span>Search topics, tools, articles...</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6"/><path d="m16 16 5 5"/></svg></a>
     </header>
-    <main class="tool-page-main">
+    <main class="tool-page-main bag-filter-ratio">
       <section class="tool-page-hero">
-        <p class="tool-page-breadcrumb"><a href="index.html">Home</a> / <a href="calculator-tools.html">Tools</a> / <a href="calculator-tools.html#tools/7">Air Pollution Control</a> / <a href="calculator-tools.html#tools/7/2">Bag Filter</a> / Bag Filter Sizing Calculator</p><div class="tool-page-hero__grid catalog-intro"><div><p class="tool-page-kicker">Bag Filter</p><h1>Bag Filter Sizing Calculator</h1>
-        <p class="tool-page-summary">Size cloth area and installed bags with an offline allowance.</p></div><div class="tool-symbol-art" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h20M4 4v13q2 5 4 0V4m2 0v13q2 5 4 0V4m2 0v13q2 5 4 0V4"/></svg></div></div></section>
-      <div class="tool-workspace">
+        <p class="tool-page-breadcrumb"><a href="index.html">Home</a> / <a href="calculator-tools.html">Tools</a> / <a href="calculator-tools.html#tools/7">Air Pollution Control</a> / <a href="calculator-tools.html#tools/7/2">Bag Filter</a> / Bag Filter Sizing – Single Chamber</p><div class="tool-page-hero__grid catalog-intro"><div><p class="tool-page-kicker">Bag Filter</p><h1>Bag Filter Sizing – Single Chamber</h1>
+        <p class="tool-page-summary">Calculate the minimum bag count from actual gas flow, design air-to-cloth ratio and effective bag dimensions.</p></div><div class="tool-symbol-art" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h20M4 4v13q2 5 4 0V4m2 0v13q2 5 4 0V4m2 0v13q2 5 4 0V4"/></svg></div></div></section>
+      <nav class="sizing-switch" aria-label="Sizing method"><a href="apc-bag-filter-sizing.html" aria-current="page">Single chamber</a><a href="apc-bag-filter-sizing-multiple.html">Multiple chambers</a></nav><div class="tool-workspace">
         <section class="section converter-panel calculator-panel" aria-labelledby="inputs-heading">
-          <h2 id="inputs-heading">Inputs</h2>
-          <p>Replace the example values with your data.</p>
-          <form id="apc-form">
-            <div id="apc-inputs" class="apc-inputs"></div>
-            <button class="apc-reset" type="reset">Reset example</button>
-          </form>
-          <p class="apc-error" id="apc-error" role="status"></p>
-          <div id="apc-results" class="result-box" aria-live="polite" aria-atomic="true"></div>
-          <noscript><p>Enable JavaScript to use the calculator.</p></noscript>
+          <form id="design" novalidate>
+  <h2 id="inputs-heading">Design inputs</h2>
+  <p>Enter the maximum gas flow and design air-to-cloth ratio (ACR). PSV denotes a pulse valve here.</p>
+  <div class="apc-inputs" id="conditions"></div>
+  <p class="apc-error" role="status" id="design-error"></p>
+  <div id="bag-count" aria-live="polite"></div>
+  <h2>Minimum bag requirement</h2>
+  <div id="minimum" aria-live="polite"></div>
+  <h2>Selected arrangement</h2>
+  <div id="selected" aria-live="polite"></div>
+  <button type="reset">Reset example</button>
+</form>
         </section>
         <aside class="converter-sidebar calculator-sidebar" aria-labelledby="basis-heading">
           <section class="calculator-sidebar__section">
             <h2 id="basis-heading">Calculation basis</h2>
-            <span class="apc-formula">A = Q ÷ (60r); installed bags = ceil[ceil(A ÷ πDL) ÷ (1 − offline/100)]</span>
-            <p>Uses cylindrical bag sides. Round the layout up further if compartments or rows require it.</p>
+            <svg viewBox="0 0 300 175" width="100%" role="img" aria-label="Filter bag outer diameter D and height H">
+<g fill="#d6f2e8" stroke="#06715a" stroke-width="2"><path d="M95 44v105a25 7 0 0 0 50 0V44"/><ellipse cx="120" cy="44" rx="25" ry="7"/></g>
+<path d="M95 34V19m50 15V19M95 23h50m8 21h36m-36 105h36m-6 0V44" fill="none" stroke="currentColor"/>
+<g fill="currentColor"><path d="M95 23l7-3v6zM145 23l-7-3v6zM183 44l-3 7h6zM183 149l-3-7h6z"/><text x="120" y="15" text-anchor="middle" font-size="13">Outer diameter D</text><text x="191" y="101" font-size="13">Height H</text></g></svg>
+            <p>Required cloth area = (actual gas flow ÷ 60) ÷ design ratio.</p>
+            <p>Area per bag (m²) = π × D × H ÷ 1,000,000.</p>
+            <p>Divide the required area by the area per bag and round up to a whole bag. Installed area uses the selected bag count.</p>
+            <p>Actual air-to-cloth ratio = (actual gas flow ÷ 60) ÷ total filtration area.</p>
+            <p>Selected bags = pulse valve quantity × bags per PSV. All bags are assumed to be in service. Only the cylindrical surface is included.</p>
             <p>Use for preliminary engineering estimates.</p>
             <a class="inline-link" href="https://www.epa.gov/sites/default/files/2020-07/documents/c_allchs.pdf#page=567">EPA Air Pollution Control Cost Manual</a>
           </section>

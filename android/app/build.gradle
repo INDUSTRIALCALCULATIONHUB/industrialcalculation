@@ -14,14 +14,17 @@ def websiteAssets = tasks.register('bundleWebsiteTools', Sync) {
     filteringCharset = 'UTF-8'
     from(rootProject.projectDir.parentFile) {
         include toolPages
+        include 'assets/js/bag-filter-sizing.js', 'assets/css/bag-filter-sizing.css'
         include 'assets/css/tool-navigation.css', 'assets/js/tool-catalog.js', 'assets/js/tool-navigation.js'
         include 'apc-*.html', 'air-pollution-control-calculators.html'
+        // The app supplies a redirect for old bookmarks instead of the website calculator.
+        exclude 'apc-filter-bag-quantity.html'
         include 'engineering-*.html', 'fabrication-bom-creator.html'
         exclude 'engineering-reference-data.html'
         include 'android-privacy.html', 'style.css', 'favicon.png',
                 'assets/js/converter-results.js', 'assets/js/transition-geometry.js',
                 'assets/js/rectangle-round-transition.js', 'assets/js/secondary-transition-tools.js',
-                'assets/js/apc-tools.js', 'assets/js/apc-calculator.js', 'assets/js/engineering-tools.js',
+                'assets/js/apc-tools.js', 'assets/js/apc-calculator.js', 'assets/js/engineering-tools.js', 'assets/js/area-guide.js',
                 'assets/js/fabrication-bom.js',
                 'assets/css/shared-typography.css', 'assets/css/apc-tools.css',
                 'assets/fonts/inter.ttf', 'assets/fonts/inter-OFL.txt',
@@ -37,6 +40,7 @@ def websiteAssets = tasks.register('bundleWebsiteTools', Sync) {
                 'assets/illustrations/pump-motor-selection-calculator-v1.png',
                 'assets/illustrations/silo-bunker-sizing-calculator-v2.png',
                 'assets/illustrations/thermal-expansion-calculator-v1.png',
+                'assets/illustrations/tools-directory.svg', 'assets/illustrations/geometry-math.svg',
                 'assets/illustrations/hero-industrial-blueprint-v2.png'
         filesMatching(toolPages + ['apc-*.html', 'air-pollution-control-calculators.html', 'engineering-*.html', 'fabrication-bom-creator.html']) {
             filter { String line ->

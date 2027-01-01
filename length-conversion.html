@@ -34,7 +34,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/brand/industrial-calculation-hub-mark.svg?v=20260824-colors">
 
 <!-- Global CSS -->
-<link rel="stylesheet" href="style.css?v=app-v17">
+<link rel="stylesheet" href="style.css?v=tool-links-1">
 
 <!-- Google Funding Choices (CMP) -->
 <script async src="https://fundingchoicesmessages.google.com/i/pub-1658062441623612?ers=1"></script>
@@ -44,6 +44,7 @@
 crossorigin="anonymous"></script>
 
 <script defer src="assets/js/site-search.js?v=20260825-tools"></script>
+  <script defer src="assets/js/tool-catalog.js"></script>
 </head>
 
 <body class="public-page hub-tool-page">
@@ -65,18 +66,17 @@ crossorigin="anonymous"></script>
   </header>
     <main class="tool-page-main">
       <section class="tool-page-hero" aria-labelledby="converter-title">
-        <p class="tool-page-breadcrumb"><a href="index.html">Home</a> / <a href="calculator-tools.html">Tools</a> / <a href="calculator-tools.html#tools/1">Unit Conversion</a> / <a href="calculator-tools.html#tools/1/1">Basic units</a> / Length Conversion Calculator</p>
-        <div class="tool-page-hero__grid">
+        <p class="tool-page-breadcrumb"><a href="index.html">Home</a> / <a href="calculator-tools.html">Tools</a> / <a href="calculator-tools.html#tools/1">Unit Conversion</a> / Length Converter</p>
+        <div class="tool-page-hero__grid unit-intro">
           <div>
             <p class="tool-page-kicker">Engineering unit converter</p>
-            <h1 id="converter-title">Length Conversion Calculator</h1>
-            <p class="tool-page-summary">Convert millimetres, centimetres, metres, kilometres, inches, feet, yards, miles, nautical miles, and other engineering length units instantly.</p>
-            <p class="tool-page-meta">Interface updated: 25 August 2026</p>
+            <h1 id="converter-title">Length Converter</h1>
+            <p class="tool-page-summary">Convert between metric and imperial length units, including millimetres, metres, inches and feet.</p>
           </div>
-          <aside class="tool-page-trust" aria-label="Converter use guidance">
-            <div class="tool-symbol-art" aria-hidden="true">mm</div><strong>Use with engineering judgment</strong>
-            <p>Results update instantly. Confirm units, conditions and project requirements before using any result for design, procurement or construction.</p>
-          </aside>
+          <figure class="unit-example">
+            <svg aria-hidden="true" viewBox="0 0 260 108" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M25 46H235V89H25Z" fill="var(--diagram-fill)" stroke-width="2"/><path d="M25 46v22 M32 46v8 M39 46v8 M46 46v8 M53 46v8 M60 46v15 M67 46v8 M74 46v8 M81 46v8 M88 46v8 M95 46v22 M102 46v8 M109 46v8 M116 46v8 M123 46v8 M130 46v15 M137 46v8 M144 46v8 M151 46v8 M158 46v8 M165 46v22 M172 46v8 M179 46v8 M186 46v8 M193 46v8 M200 46v15 M207 46v8 M214 46v8 M221 46v8 M228 46v8 M235 46v22" fill="none" stroke-width="1.4"/><path d="M25 38V14M235 38V14M25 24H235M34 20l-9 4 9 4M226 20l9 4-9 4" fill="none" stroke-width="1.5"/></svg>
+            <figcaption><span>Example</span> 1 m = 1,000 mm ≈ 3.28084 ft</figcaption>
+          </figure>
         </div>
       </section>
       <div class="tool-workspace">
@@ -102,17 +102,16 @@ crossorigin="anonymous"></script>
     <div id="output" class="result-box"></div>
 
 
+        <aside class="unit-guidance">
+            <strong>Use with engineering judgment</strong>
+            <p>Confirm units, operating conditions and project requirements before using results for design, procurement or construction.</p>
+          </aside>
         </section>
-        <aside class="converter-sidebar" aria-labelledby="related-converters-title">
-          <h2 id="related-converters-title">All Unit Converters</h2>
-          <p>Move directly to another currently available converter.</p>
-          <nav class="converter-related" aria-label="Related unit converters"><a href="area-conversion.html"><span>□</span>Area Converter</a>
-<span class="converter-related__current"><span>↔</span>Length Converter</span>
-<a href="pressure-conversion.html"><span>◌</span>Pressure Converter</a>
-<a href="temperature-conversion.html"><span>°</span>Temperature Converter</a>
-<a href="volume-conversion.html"><span>◫</span>Volume Converter</a>
-<a href="weight-conversion.html"><span>⚖</span>Weight &amp; Force Converter</a>
-          </nav>
+        <aside class="converter-sidebar" aria-label="Unit converters">
+          <details class="unit-switcher" open>
+            <summary>All Unit Converters</summary>
+            <nav class="converter-related" aria-label="All unit converters"></nav>
+          </details>
           <a class="inline-link converter-sidebar__guide" href="unit-conversion-explained.html#length-measurement">Read the length guide →</a>
         </aside>
       </div>

@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Can Velocity Calculator | Industrial Calculation Hub</title>
-  <meta name="description" content="Find upward velocity below the bags from gross chamber area.">
+  <meta name="description" content="Calculate upward gas velocity between filter bags and below the bag array in a rectangular chamber.">
   <link rel="canonical" href="https://industrialcalculation.com/apc-can-velocity.html">
   <link rel="icon" href="assets/brand/industrial-calculation-hub-mark.svg">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="assets/css/apc-tools.css">
-  <script defer src="assets/js/apc-tools.js"></script>
-  <script defer src="assets/js/apc-calculator.js"></script>
-<script defer src="assets/js/site-search.js?v=tool-catalog"></script></head>
+  <link rel="stylesheet" href="assets/css/apc-tools.css?v=bag-filter-2">
+  <script defer src="assets/js/apc-tools.js?v=bag-filter-2"></script>
+  <script defer src="assets/js/apc-calculator.js?v=bag-filter-2"></script>
+<script defer src="assets/js/site-search.js?v=bag-filter-2"></script></head>
 <body class="public-page">
   <div class="site-frame">
     <header class="public-header">
@@ -29,17 +29,16 @@
       </nav>
       <a class="header-search" href="search.html" aria-label="Browse topics, tools and articles"><span>Search topics, tools, articles...</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6"/><path d="m16 16 5 5"/></svg></a>
     </header>
-    <main class="tool-page-main">
+    <main class="tool-page-main bag-filter-ratio">
       <section class="tool-page-hero">
         <p class="tool-page-breadcrumb"><a href="index.html">Home</a> / <a href="calculator-tools.html">Tools</a> / <a href="calculator-tools.html#tools/7">Air Pollution Control</a> / <a href="calculator-tools.html#tools/7/2">Bag Filter</a> / Can Velocity Calculator</p><div class="tool-page-hero__grid catalog-intro"><div><p class="tool-page-kicker">Bag Filter</p><h1>Can Velocity Calculator</h1>
-        <p class="tool-page-summary">Find upward velocity below the bags from gross chamber area.</p></div><div class="tool-symbol-art" aria-hidden="true">v↑</div></div></section>
+        <p class="tool-page-summary">Calculate upward gas velocity between filter bags and below the bag array in a rectangular chamber.</p></div><div class="tool-symbol-art" aria-hidden="true">v↑</div></div></section>
       <div class="tool-workspace">
         <section class="section converter-panel calculator-panel" aria-labelledby="inputs-heading">
-          <h2 id="inputs-heading">Inputs</h2>
-          <p>Replace the example values with your data.</p>
+          <h2 class="sr-only" id="inputs-heading">Inputs</h2>
+          <p class="chamber-note">Use identical chambers with the same number of bags in each. N − 1 means one chamber is offline. Total gas flow stays constant and is shared equally by the active chambers.</p>
           <form id="apc-form">
             <div id="apc-inputs" class="apc-inputs"></div>
-            <button class="apc-reset" type="reset">Reset example</button>
           </form>
           <p class="apc-error" id="apc-error" role="status"></p>
           <div id="apc-results" class="result-box" aria-live="polite" aria-atomic="true"></div>
@@ -48,8 +47,11 @@
         <aside class="converter-sidebar calculator-sidebar" aria-labelledby="basis-heading">
           <section class="calculator-sidebar__section">
             <h2 id="basis-heading">Calculation basis</h2>
-            <span class="apc-formula">v = Q ÷ (3600A)</span>
-            <p>Use flow through the chamber being assessed. Use the Interbag Velocity tool within the bag array.</p>
+            <p>Use total gas flow Q and the bag count per chamber. Enter inside dimensions A and B and outside diameter D in mm.</p>
+            <p>Total chamber area = active chambers × A × B ÷ 1,000,000 m²</p>
+            <p>Free area = active chambers × (A × B − bags per chamber × π × D² ÷ 4) ÷ 1,000,000 m²</p>
+            <p>Between bags (interbag velocity), divide Q by 3,600 and then by the free area. Below the bags (gross can velocity), use the total chamber area.</p>
+            <p>Assumes vertical cylindrical bags. Check bag spacing and other obstructions separately.</p>
             <p>Use for preliminary engineering estimates.</p>
             <a class="inline-link" href="https://www.epa.gov/sites/default/files/2020-07/documents/c_allchs.pdf#page=567">EPA Air Pollution Control Cost Manual</a>
           </section>

@@ -140,11 +140,10 @@
     {"title":"ESP Passages Calculator","href":"apc-esp-passages.html","type":"Tools and converters","description":"Find parallel gas passages required at a target gas velocity."},
     {"title":"T/R Set Preliminary Sizing Calculator","href":"apc-tr-set-sizing.html","type":"Tools and converters","description":"Estimate DC current and power from collecting area and current density."},
     {"title":"Air-to-Cloth Ratio Calculator","href":"apc-air-to-cloth-ratio.html","type":"Tools and converters","description":"Find filtration velocity from actual flow and active cloth area."},
-    {"title":"Bag Filter Sizing Calculator","href":"apc-bag-filter-sizing.html","type":"Tools and converters","description":"Size cloth area and installed bags with an offline allowance."},
-    {"title":"Filter Bag Quantity Calculator","href":"apc-filter-bag-quantity.html","type":"Tools and converters","description":"Count cylindrical bags needed to provide active cloth area."},
+    {"title":"Bag Filter Sizing – Single Chamber","href":"apc-bag-filter-sizing.html","type":"Tools and converters","description":"Calculate the minimum bag count from actual gas flow, design air-to-cloth ratio and effective bag dimensions."},
+    {"title":"Bag Filter Sizing – Multiple Chambers","href":"apc-bag-filter-sizing-multiple.html","type":"Tools and converters","description":"Size bags and pulse valves for N and N−1 operating conditions."},
     {"title":"Filtration Area Calculator","href":"apc-filtration-area.html","type":"Tools and converters","description":"Calculate effective cloth area from the installed bag geometry."},
-    {"title":"Can Velocity Calculator","href":"apc-can-velocity.html","type":"Tools and converters","description":"Find upward velocity below the bags from gross chamber area."},
-    {"title":"Interbag Velocity Calculator","href":"apc-interbag-velocity.html","type":"Tools and converters","description":"Estimate upward velocity through the free area between bags."},
+    {"title":"Can Velocity Calculator","href":"apc-can-velocity.html","type":"Tools and converters","description":"Calculate upward gas velocity between filter bags and below the bag array in a rectangular chamber."},
     {"title":"Dust Loading Calculator","href":"apc-dust-loading.html","type":"Tools and converters","description":"Convert inlet dust concentration and gas flow to mass loading."},
     {"title":"Cyclone Preliminary Sizing Calculator","href":"apc-cyclone-sizing.html","type":"Tools and converters","description":"Estimate cyclone diameter from flow, inlet velocity and chosen inlet proportions."},
     {"title":"Cyclone Pressure Drop Calculator","href":"apc-cyclone-pressure-drop.html","type":"Tools and converters","description":"Estimate pressure drop using a geometry-specific velocity-head coefficient."},
@@ -263,7 +262,7 @@
         catalogIndex.push({
           title: tool.name,
           href: tool.url + (tool.mode ? "#mode-" + tool.mode : ""),
-          description: group.name + " / " + sub.name,
+          description: group.flat ? group.name : group.name + " / " + sub.name,
           type: "Calculator"
         });
       }
@@ -294,7 +293,7 @@
     const input = document.createElement("input");
     input.type = "search";
     input.name = "q";
-    input.placeholder = "Search topics, tools, articles...";
+    input.placeholder = "Search tools and topics";
     input.autocomplete = "off";
     input.setAttribute("aria-label", "Search topics, tools and articles");
 
@@ -369,7 +368,10 @@
 
         const link = document.createElement("a");
         link.href = item.href;
-        link.textContent = item.title.replace(/ \| Industrial Calculation Hub$/i, "");
+        const unit = window.unitConverters && window.unitConverters.find(item.href);
+        const entry = window.toolIcons && window.toolIcons.find(item.href);
+        if (entry) link.append(window.toolIcons.drawing(entry.drawing), " ", unit ? unit.name : entry.name);
+        else link.textContent = item.title.replace(/ \| Industrial Calculation Hub$/i, "");
 
         const description = document.createElement("p");
         description.textContent = item.description || "Open this page to explore the available engineering content.";
@@ -432,13 +434,27 @@
   const installSiteNavigationEnhancements = () => {
     const header = document.querySelector(".public-header");
     if (!header) return;
-    const toggle = header.querySelector("[data-catalog-menu]");
-    if (toggle) {
-      const menu = header.querySelector(".public-nav");
-      toggle.addEventListener("click", () => {
-        const open = menu.dataset.open !== "true";
+    const toggle = header.querySelector(".public-menu-toggle, [data-catalog-menu]");
+    const menu = header.querySelector(".public-nav");
+    if (toggle && menu) {
+      const setOpen = open => {
         menu.dataset.open = String(open);
         toggle.setAttribute("aria-expanded", String(open));
+      };
+      // Other pages already bind their own toggle. All links should dismiss the menu,
+      // including a repeated click on the current section with no hash change.
+      if (toggle.hasAttribute("data-catalog-menu")) {
+        toggle.addEventListener("click", () => setOpen(menu.dataset.open !== "true"));
+      }
+      document.addEventListener("click", event => {
+        if (menu.dataset.open !== "true" || toggle.contains(event.target)) return;
+        if (!menu.contains(event.target) || event.target.closest("a[href]")) setOpen(false);
+      });
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && menu.dataset.open === "true") {
+          setOpen(false);
+          toggle.focus();
+        }
       });
     }
 
@@ -449,15 +465,20 @@
       topButton.setAttribute("aria-label", "Back to top of page");
       topButton.setAttribute("title", "Back to top");
       topButton.innerHTML = icon('<path d="m6 14 6-6 6 6"></path><path d="M12 8v11"></path>');
-      topButton.addEventListener("click", () => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }));
+      topButton.addEventListener("click", () => {
+        header.tabIndex = -1;
+        header.focus({ preventScroll: true });
+        window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+      });
       document.body.append(topButton);
       const updateTopButton = () => {
         const distance = document.documentElement.scrollHeight - window.innerHeight;
-        const visible = window.scrollY > 0 && window.scrollY >= Math.min(360, distance / 2);
+        const visible = distance > 0 && window.scrollY > 0 && window.scrollY >= Math.min(360, distance / 2);
         topButton.classList.toggle("is-visible", visible);
         topButton.tabIndex = visible ? 0 : -1;
         topButton.setAttribute("aria-hidden", String(!visible));
       };
+      window.addEventListener("pageshow", updateTopButton);
       window.addEventListener("resize", updateTopButton);
       window.addEventListener("scroll", updateTopButton, { passive: true });
       updateTopButton();

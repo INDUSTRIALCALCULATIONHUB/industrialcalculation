@@ -9,10 +9,12 @@
   <link rel="icon" href="assets/brand/industrial-calculation-hub-mark.svg">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="assets/css/apc-tools.css">
+  <script defer src="assets/js/tool-catalog.js"></script>
   <script defer src="assets/js/engineering-tools.js"></script>
   <script defer src="assets/js/apc-calculator.js"></script>
+<script defer src="assets/js/area-guide.js"></script>
 <script defer src="assets/js/site-search.js?v=tool-catalog"></script></head>
-<body class="public-page">
+<body class="public-page area-page">
   <div class="site-frame">
     <header class="public-header">
       <a class="brand" href="index.html" aria-label="Industrial Calculation Hub home">
@@ -31,14 +33,23 @@
     </header>
     <main class="tool-page-main">
       <section class="tool-page-hero">
-        <p class="tool-page-breadcrumb"><a href="index.html">Home</a> / <a href="calculator-tools.html">Tools</a> / <a href="calculator-tools.html#tools/2">Basic Engineering &amp; Geometry</a> / <a href="calculator-tools.html#tools/2/1">Geometry</a> / Area Calculator</p><div class="tool-page-hero__grid catalog-intro"><div><p class="tool-page-kicker">Geometry</p><h1>Area Calculator</h1>
-        <p class="tool-page-summary">Calculate the area of common plane shapes.</p></div><div class="tool-symbol-art" aria-hidden="true">A</div></div></section>
+        <p class="tool-page-breadcrumb"><a href="index.html">Home</a> / <a href="calculator-tools.html">Tools</a> / <a href="calculator-tools.html#tools/2">Basic Engineering &amp; Geometry</a> / Area Calculator</p><div class="tool-page-hero__grid unit-intro"><div><p class="tool-page-kicker">Geometry</p><h1>Area Calculator</h1>
+        <p class="tool-page-summary">Choose a shape and enter its dimensions in metres to find the area in square metres.</p></div>
+        <figure class="area-sketch">
+          <svg viewBox="0 0 340 178" aria-hidden="true" stroke="currentColor" fill="none">
+            <path id="area-shape" stroke-width="2.5" fill="currentColor" fill-opacity=".11"/>
+            <path id="area-lines" stroke-width="1.4"/>
+            <g id="area-marks" text-anchor="middle" stroke="none" fill="currentColor" font-size="18" font-style="italic"></g>
+          </svg>
+          <figcaption id="area-caption"></figcaption>
+          <small>Schematic · not to scale</small>
+        </figure></div></section>
       <div class="tool-workspace">
         <section class="section converter-panel calculator-panel" aria-labelledby="inputs-heading">
           <h2 id="inputs-heading">Inputs</h2>
           <p>Replace the example values with your data.</p>
           <form id="apc-form">
-            <label class="apc-mode" for="engineering-mode">Mode
+            <label class="apc-mode" for="engineering-mode">Shape
               <select id="engineering-mode">
                 <option value="0">Rectangle</option>
                 <option value="1">Square</option>
@@ -52,12 +63,29 @@
           </form>
           <p class="apc-error" id="apc-error" role="status"></p>
           <div id="apc-results" class="result-box" aria-live="polite" aria-atomic="true"></div>
+          <aside class="unit-guidance"><strong>Check your dimensions</strong>
+            <p>Use metres for every length. Divide millimetres by 1,000 before entering them. Check the drawing and units before ordering material.</p>
+          </aside>
           <noscript><p>Enable JavaScript to use the calculator.</p></noscript>
         </section>
-        <aside class="converter-sidebar calculator-sidebar" aria-labelledby="basis-heading">
-          <section class="calculator-sidebar__section">
+        <aside class="converter-sidebar calculator-sidebar" aria-label="Related calculators and calculation basis">
+          <details class="geometry-switcher" open>
+            <summary>All Basic Engineering &amp; Geometry Calculators</summary>
+            <nav id="geometry-links" class="converter-related" aria-label="Basic Engineering and Geometry calculators"></nav>
+          </details>
+          <section class="calculator-sidebar__section area-basis">
             <h2 id="basis-heading">Calculation basis</h2>
-            <span class="apc-formula" id="engineering-formula">A = LW</span>
+            <p id="area-why"></p>
+            <strong class="apc-formula" id="engineering-formula"></strong>
+            <h3>Variables and units</h3>
+            <ul id="area-definitions"></ul>
+            <h3>Calculation using your values</h3>
+            <p id="area-step"></p>
+            <strong id="area-answer"></strong>
+            <h3>Assumptions and limitations</h3>
+            <p id="area-limit"></p>
+            <h3>Engineering application</h3>
+            <p id="area-use"></p>
           </section>
         </aside>
       </div>

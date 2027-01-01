@@ -8,10 +8,10 @@
   <link rel="canonical" href="https://industrialcalculation.com/apc-filtration-area.html">
   <link rel="icon" href="assets/brand/industrial-calculation-hub-mark.svg">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="assets/css/apc-tools.css">
-  <script defer src="assets/js/apc-tools.js"></script>
-  <script defer src="assets/js/apc-calculator.js"></script>
-<script defer src="assets/js/site-search.js?v=tool-catalog"></script></head>
+  <link rel="stylesheet" href="assets/css/apc-tools.css?v=bag-filter-2">
+  <script defer src="assets/js/apc-tools.js?v=bag-filter-2"></script>
+  <script defer src="assets/js/apc-calculator.js?v=bag-filter-2"></script>
+<script defer src="assets/js/site-search.js?v=bag-filter-2"></script></head>
 <body class="public-page">
   <div class="site-frame">
     <header class="public-header">
@@ -37,8 +37,9 @@
         <section class="section converter-panel calculator-panel" aria-labelledby="inputs-heading">
           <h2 id="inputs-heading">Inputs</h2>
           <p>Replace the example values with your data.</p>
+          <p class="chamber-note">Use identical chambers with the same number of bags in each. N − 1 means one chamber is offline.</p>
           <form id="apc-form">
-            <div id="apc-inputs" class="apc-inputs"></div>
+            <div id="apc-inputs" class="apc-inputs filtration-inputs"></div>
             <button class="apc-reset" type="reset">Reset example</button>
           </form>
           <p class="apc-error" id="apc-error" role="status"></p>
@@ -48,8 +49,9 @@
         <aside class="converter-sidebar calculator-sidebar" aria-labelledby="basis-heading">
           <section class="calculator-sidebar__section">
             <h2 id="basis-heading">Calculation basis</h2>
-            <span class="apc-formula">A = nπDL</span>
-            <p>Enter the number of active bags if you need net operating area.</p>
+            <span class="apc-formula">A (m²) = active chambers × bags per chamber × π × D × H ÷ 1,000,000</span>
+            <p>Use outside diameter (D) and effective cloth height (H). Both dimensions are in mm. The area excludes bag ends.</p>
+            <p>Use the same effective cloth height for all bags.</p>
             <p>Use for preliminary engineering estimates.</p>
             <a class="inline-link" href="https://www.epa.gov/sites/default/files/2020-07/documents/c_allchs.pdf#page=567">EPA Air Pollution Control Cost Manual</a>
           </section>

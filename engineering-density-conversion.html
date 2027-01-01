@@ -12,7 +12,8 @@
   <script defer src="assets/js/converter-results.js"></script>
   <script defer src="assets/js/engineering-tools.js?v=all-units"></script>
   <script defer src="assets/js/apc-calculator.js?v=all-units"></script>
-<script defer src="assets/js/site-search.js?v=tool-catalog"></script></head>
+<script defer src="assets/js/site-search.js?v=tool-catalog"></script>  <script defer src="assets/js/tool-catalog.js"></script>
+</head>
 <body class="public-page">
   <div class="site-frame">
     <header class="public-header">
@@ -32,8 +33,18 @@
     </header>
     <main class="tool-page-main">
       <section class="tool-page-hero">
-        <p class="tool-page-breadcrumb"><a href="index.html">Home</a> / <a href="calculator-tools.html">Tools</a> / <a href="calculator-tools.html#tools/1">Unit Conversion</a> / <a href="calculator-tools.html#tools/1/2">Advanced units</a> / Density Conversion</p><div class="tool-page-hero__grid catalog-intro"><div><p class="tool-page-kicker">Advanced units</p><h1>Density Conversion</h1>
-        <p class="tool-page-summary">Convert density between common units.</p></div><div class="tool-symbol-art" aria-hidden="true">kg/m³</div></div></section>
+        <p class="tool-page-breadcrumb"><a href="index.html">Home</a> / <a href="calculator-tools.html">Tools</a> / <a href="calculator-tools.html#tools/1">Unit Conversion</a> / Density Converter</p><div class="tool-page-hero__grid unit-intro">
+          <div>
+            <p class="tool-page-kicker">Engineering unit converter</p>
+            <h1 id="converter-title">Density Converter</h1>
+            <p class="tool-page-summary">Convert mass per unit volume between metric and imperial units.</p>
+          </div>
+          <figure class="unit-example">
+            <svg aria-hidden="true" viewBox="0 0 260 108" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M79 29l51-21 51 21v49l-51 22-51-22Z" fill="var(--diagram-fill)" stroke-width="2"/><path d="M79 29l51 22 51-22M130 51v49" fill="none" stroke-width="2"/><circle cx="89" cy="44" r="2.6" fill="currentColor" stroke="none"/><circle cx="171" cy="44" r="2.6" fill="currentColor" stroke="none"/><circle cx="89" cy="58" r="2.6" fill="currentColor" stroke="none"/><circle cx="171" cy="58" r="2.6" fill="currentColor" stroke="none"/><circle cx="89" cy="72" r="2.6" fill="currentColor" stroke="none"/><circle cx="171" cy="72" r="2.6" fill="currentColor" stroke="none"/><circle cx="105" cy="51" r="2.6" fill="currentColor" stroke="none"/><circle cx="155" cy="51" r="2.6" fill="currentColor" stroke="none"/><circle cx="105" cy="65" r="2.6" fill="currentColor" stroke="none"/><circle cx="155" cy="65" r="2.6" fill="currentColor" stroke="none"/><circle cx="105" cy="79" r="2.6" fill="currentColor" stroke="none"/><circle cx="155" cy="79" r="2.6" fill="currentColor" stroke="none"/><circle cx="121" cy="58" r="2.6" fill="currentColor" stroke="none"/><circle cx="139" cy="58" r="2.6" fill="currentColor" stroke="none"/><circle cx="121" cy="72" r="2.6" fill="currentColor" stroke="none"/><circle cx="139" cy="72" r="2.6" fill="currentColor" stroke="none"/><circle cx="121" cy="86" r="2.6" fill="currentColor" stroke="none"/><circle cx="139" cy="86" r="2.6" fill="currentColor" stroke="none"/></svg>
+            <figcaption><span>Example</span> 1 g/cm³ = 1,000 kg/m³</figcaption>
+          </figure>
+        </div>
+      </section>
       <div class="tool-workspace">
         <section class="section converter-panel advanced-converter" aria-label="Conversion inputs and results">
           <form id="apc-form">
@@ -42,8 +53,16 @@
           <p class="apc-error" id="apc-error" role="status"></p>
           <div id="apc-results" class="result-box"></div>
           <noscript><p>Enable JavaScript to use the calculator.</p></noscript>
+        <aside class="unit-guidance">
+            <strong>Use with engineering judgment</strong>
+            <p>Confirm units, operating conditions and project requirements before using results for design, procurement or construction.</p>
+          </aside>
         </section>
-        <aside class="converter-sidebar calculator-sidebar" aria-labelledby="basis-heading">
+        <aside class="converter-sidebar calculator-sidebar" aria-label="Unit converters and calculation basis">
+          <details class="unit-switcher" open>
+            <summary>All Unit Converters</summary>
+            <nav class="converter-related" aria-label="All unit converters"></nav>
+          </details>
           <section class="calculator-sidebar__section">
             <h2 id="basis-heading">Calculation basis</h2>
             <span class="apc-formula" id="engineering-formula">Result = value × source SI factor ÷ destination SI factor</span>

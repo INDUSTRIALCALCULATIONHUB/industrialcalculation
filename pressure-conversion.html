@@ -34,7 +34,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/brand/industrial-calculation-hub-mark.svg?v=20260824-colors">
 
 <!-- Global CSS -->
-<link rel="stylesheet" href="style.css?v=app-v17">
+<link rel="stylesheet" href="style.css?v=tool-links-1">
 
 <!-- Google Funding Choices (CMP) -->
 <script async src="https://fundingchoicesmessages.google.com/i/pub-1658062441623612?ers=1"></script>
@@ -44,6 +44,7 @@
 crossorigin="anonymous"></script>
 
 <script defer src="assets/js/site-search.js?v=20260825-tools"></script>
+  <script defer src="assets/js/tool-catalog.js"></script>
 </head>
 
 <body class="public-page hub-tool-page">
@@ -65,18 +66,17 @@ crossorigin="anonymous"></script>
   </header>
     <main class="tool-page-main">
       <section class="tool-page-hero" aria-labelledby="converter-title">
-        <p class="tool-page-breadcrumb"><a href="index.html">Home</a> / <a href="calculator-tools.html">Tools</a> / <a href="calculator-tools.html#tools/1">Unit Conversion</a> / <a href="calculator-tools.html#tools/1/1">Basic units</a> / Pressure Conversion Calculator</p>
-        <div class="tool-page-hero__grid">
+        <p class="tool-page-breadcrumb"><a href="index.html">Home</a> / <a href="calculator-tools.html">Tools</a> / <a href="calculator-tools.html#tools/1">Unit Conversion</a> / Pressure Converter</p>
+        <div class="tool-page-hero__grid unit-intro">
           <div>
             <p class="tool-page-kicker">Engineering unit converter</p>
-            <h1 id="converter-title">Pressure Conversion Calculator</h1>
-            <p class="tool-page-summary">Convert Pascal (Pa), kilopascal (kPa), megapascal (MPa), bar, psi, atmosphere (atm), mmWC, mmHg, kgf/cm², and other engineering pressure units instantly.</p>
-            <p class="tool-page-meta">Interface updated: 25 August 2026</p>
+            <h1 id="converter-title">Pressure Converter</h1>
+            <p class="tool-page-summary">Convert pressure between pascals, bar, psi and other pressure units.</p>
           </div>
-          <aside class="tool-page-trust" aria-label="Converter use guidance">
-            <div class="tool-symbol-art" aria-hidden="true">Pa</div><strong>Use with engineering judgment</strong>
-            <p>Results update instantly. Confirm units, conditions and project requirements before using any result for design, procurement or construction.</p>
-          </aside>
+          <figure class="unit-example">
+            <svg aria-hidden="true" viewBox="0 0 260 108" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M97 89a47 47 0 1 1 66 0ZM120 89v10h20V89" fill="var(--diagram-fill)" stroke-width="2"/><path d="M96.83 80.10l6.47 -4.70M89.73 63.68l7.86 -1.50M90.29 45.80l7.75 1.99M98.41 29.87l6.16 5.10M112.54 18.90l3.41 7.24M130.00 15.00l0.00 8.00M147.46 18.90l-3.41 7.24M161.59 29.87l-6.16 5.10M169.71 45.80l-7.75 1.99M170.27 63.68l-7.86 -1.50M163.17 80.10l-6.47 -4.70M130 56l22-21M116 76h28" fill="none" stroke-width="2"/><circle cx="130" cy="56" r="5" fill="currentColor" stroke="none"/></svg>
+            <figcaption><span>Example</span> 1 bar = 100 kPa</figcaption>
+          </figure>
         </div>
       </section>
       <div class="tool-workspace">
@@ -105,17 +105,16 @@ crossorigin="anonymous"></script>
 <div id="output" class="result-box"></div>
 
 
+        <aside class="unit-guidance">
+            <strong>Use with engineering judgment</strong>
+            <p>Confirm units, operating conditions and project requirements before using results for design, procurement or construction.</p>
+          </aside>
         </section>
-        <aside class="converter-sidebar" aria-labelledby="related-converters-title">
-          <h2 id="related-converters-title">All Unit Converters</h2>
-          <p>Move directly to another currently available converter.</p>
-          <nav class="converter-related" aria-label="Related unit converters"><a href="area-conversion.html"><span>□</span>Area Converter</a>
-<a href="length-conversion.html"><span>↔</span>Length Converter</a>
-<span class="converter-related__current"><span>◌</span>Pressure Converter</span>
-<a href="temperature-conversion.html"><span>°</span>Temperature Converter</a>
-<a href="volume-conversion.html"><span>◫</span>Volume Converter</a>
-<a href="weight-conversion.html"><span>⚖</span>Weight &amp; Force Converter</a>
-          </nav>
+        <aside class="converter-sidebar" aria-label="Unit converters">
+          <details class="unit-switcher" open>
+            <summary>All Unit Converters</summary>
+            <nav class="converter-related" aria-label="All unit converters"></nav>
+          </details>
           <a class="inline-link converter-sidebar__guide" href="unit-conversion-explained.html#pressure-measurement">Read the pressure guide →</a>
         </aside>
       </div>
